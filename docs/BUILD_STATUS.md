@@ -17,10 +17,12 @@ Stage 2 - database and identity foundation (in progress).
 - Preserved the supplied PRD (Markdown and DOCX), implementation guide, project instructions and master build spec in `docs/source/`; working copies are in `docs/` and root `AGENTS.md`.
 - Added initial architecture, ADR, data model, access control, threat, privacy, API, testing, operations and methodology documentation.
 - Added real, openly licensed local photography with visible credit links, a peace-led public homepage, and a navigable workspace with screens for all eight product modules plus sources, maps, publications and governance.
+- Added one distinct, real community photograph to each workspace module; module images are compact, keep captions free of place names and link to source and licence credits.
 - Filled each module screen with its purpose, intended users, capabilities, human-led workflow and safeguards. Workspace pages are informative prototypes; they do not accept or store records.
 
 ## Checks run
 
+- Latest photo update: Prettier check, web lint, web type-check and web production build passed. The production build generated every workspace module route; `/workspace/administration` and a new local image both returned HTTP 200 from the preview. No test suite was run for this visual-only update.
 - Confirmed Git 2.55.0.windows.2 and Node.js 24.15.0 are available. Bootstrapped pnpm 12.18.0 in an ignored local tool cache.
 - Formatting, lint, workspace type-check, tests, and production builds for contracts, database, API, and web all passed after the final code changes.
 - Tests passed: 9 API configuration/readiness tests and 2 shared contract tests. UI and database packages currently have no tests.

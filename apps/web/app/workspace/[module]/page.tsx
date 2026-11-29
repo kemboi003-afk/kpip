@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DashboardPanel } from '../dashboard-panel';
@@ -24,10 +25,21 @@ export default async function WorkspaceModulePage({
 
   return (
     <>
-      <section className="module-page-heading">
-        <span className="workspace-eyebrow">{moduleInfo.eyebrow}</span>
-        <h1>{moduleInfo.title}</h1>
-        <p>{moduleInfo.description}</p>
+      <section className="module-page-intro">
+        <div className="module-page-heading">
+          <span className="workspace-eyebrow">{moduleInfo.eyebrow}</span>
+          <h1>{moduleInfo.title}</h1>
+          <p>{moduleInfo.description}</p>
+        </div>
+        <figure className="module-photo">
+          <Image
+            src={moduleInfo.photo.src}
+            alt={moduleInfo.photo.alt}
+            fill
+            sizes="(max-width: 680px) 100vw, 220px"
+          />
+          <figcaption>{moduleInfo.photo.caption}</figcaption>
+        </figure>
       </section>
 
       <section className="module-purpose-grid">

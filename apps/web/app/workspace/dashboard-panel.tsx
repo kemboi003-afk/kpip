@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { workspaceModules } from './modules';
 
@@ -17,6 +18,15 @@ export function DashboardPanel() {
           Move from community listening to careful understanding and peaceful action—with people and
           context at the centre.
         </p>
+        <figure className="workspace-heading-photo">
+          <Image
+            src="/images/children-community-play.jpg"
+            alt="Children jump rope and play together outdoors"
+            fill
+            sizes="(max-width: 680px) 100vw, 240px"
+          />
+          <figcaption>Peace grows where children can play.</figcaption>
+        </figure>
       </section>
 
       <div className="workspace-preview-note">

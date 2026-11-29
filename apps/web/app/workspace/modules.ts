@@ -1,3 +1,117 @@
+const photo = (
+  src: string,
+  alt: string,
+  caption: string,
+  creator: string,
+  file: string,
+  license: string,
+) => ({
+  src: `/images/${src}`,
+  alt,
+  caption,
+  creator,
+  sourceUrl: `https://commons.wikimedia.org/wiki/File:${file}`,
+  license,
+  licenseUrl: `https://creativecommons.org/licenses/${license.toLowerCase().replaceAll(' ', '-')}/`,
+});
+
+const childrenPhoto = photo(
+  'children-community-play.jpg',
+  'Children and young people play together outdoors',
+  'Every child deserves room to play',
+  'Xinqing Lu',
+  'Long_rope_jumping_at_Mathare_slum,_Kenya.jpg',
+  'CC BY-SA 4.0',
+);
+const cityPhoto = photo(
+  'city-market.jpg',
+  'People move through a busy open-air market',
+  'Community life, in motion',
+  'Asmahan Musa',
+  'Local_market-_Kenya-Nairobi.jpg',
+  'CC BY-SA 4.0',
+);
+const meetingPhoto = photo(
+  'community-meeting.jpg',
+  'Women gather for a community discussion',
+  'Listening builds understanding',
+  'Judzie7',
+  'Community_meeting,_central_Kenya.jpg',
+  'CC BY-SA 4.0',
+);
+const peaceForumPhoto = photo(
+  'women-peace-forum.jpg',
+  'Women leaders share ideas around a table',
+  'Peace grows through dialogue',
+  'Pete Muller for the Institute for Inclusive Security',
+  'Security_Conference_Discussing_Women_and_Peace_in_Africa.jpg',
+  'CC BY 2.0',
+);
+const communityPhoto = photo(
+  'community-life.jpg',
+  'Neighbours share a daily routine along a community street',
+  'People and place are connected',
+  'Biva2017',
+  'Slum_life.jpg',
+  'CC BY-SA 4.0',
+);
+const dialoguePhoto = photo(
+  'community-dialogue.jpg',
+  'A woman speaks with other participants at a gathering',
+  'Every voice can help shape peace',
+  'Mark Myles Mugambi',
+  'Maasai_woman_leading_community_discussion_in_Kajiado_County.jpg',
+  'CC BY-SA 4.0',
+);
+const workingWomenPhoto = photo(
+  'women-at-workshop.jpg',
+  'Two women share a warm moment together',
+  'Strength is shared',
+  'DorahMalemba',
+  'Working_women_in_Nairobi,_Kenya.jpg',
+  'CC BY-SA 4.0',
+);
+const womanLeaderPhoto = photo(
+  'woman-at-work.jpg',
+  'A woman addresses a group of community members',
+  'Leadership begins with being heard',
+  'Vendeeelaaa',
+  'Flowerbed_working_woman.jpg',
+  'CC BY-SA 4.0',
+);
+const womenMeetingPhoto = photo(
+  'women-learning.jpg',
+  'Women take part in a learning meeting',
+  'Shared learning makes stronger communities',
+  'Blessed +254',
+  'Women_meeting.jpg',
+  'CC BY-SA 4.0',
+);
+const panelPhoto = photo(
+  'women-panel.jpg',
+  'Women take part in a panel discussion',
+  'Ideas grow when people meet',
+  'Cmwaura',
+  'Art_%26_Feminism_in_Kenya_(Panel_and_User_Group_Members.jpg',
+  'CC BY-SA 4.0',
+);
+const leadershipPhoto = photo(
+  'women-leadership.jpg',
+  'Women gather outdoors for a community session',
+  'A future built together',
+  'Mark Myles Mugambi',
+  'Large_gathering_of_Maasai_women_during_community_session_in_Kajiado_County.jpg',
+  'CC BY-SA 4.0',
+);
+const wellbeingPhoto = photo(
+  'shared-food.jpg',
+  'A person serves food at a local counter',
+  'Wellbeing starts with everyday needs',
+  'Kabukasteven',
+  'Food_in_the_City_of_Nairobi.jpg',
+  'CC BY-SA 4.0',
+);
+
 export type WorkspaceModule = {
   slug: string;
   shortName: string;
@@ -9,6 +123,15 @@ export type WorkspaceModule = {
   capabilities: string[];
   steps: string[];
   safeguards: string[];
+  photo: {
+    src: string;
+    alt: string;
+    caption: string;
+    creator: string;
+    sourceUrl: string;
+    license: string;
+    licenseUrl: string;
+  };
 };
 
 export const workspaceModules: WorkspaceModule[] = [
@@ -38,6 +161,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'No reporter identities',
       'No precise sensitive locations',
     ],
+    photo: childrenPhoto,
   },
   {
     slug: 'incidents',
@@ -65,6 +189,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'Restricted locations stay out of public views',
       'Every consequential change requires an attributable reviewer',
     ],
+    photo: cityPhoto,
   },
   {
     slug: 'reports',
@@ -93,6 +218,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'Never ask a reporter to approach danger',
       'Do not promise anonymity without a verified technical basis',
     ],
+    photo: meetingPhoto,
   },
   {
     slug: 'verification',
@@ -120,6 +246,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'AI cannot verify or reject a report',
       'Reviewer identity and reasoning belong in the audit trail',
     ],
+    photo: peaceForumPhoto,
   },
   {
     slug: 'sources',
@@ -147,6 +274,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'Protect confidential source identities',
       'Log sensitive source and evidence access',
     ],
+    photo: workingWomenPhoto,
   },
   {
     slug: 'maps',
@@ -175,6 +303,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'No unreviewed external boundary data',
       'Sensitive areas can be generalized or suppressed',
     ],
+    photo: communityPhoto,
   },
   {
     slug: 'early-warning',
@@ -203,6 +332,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'No individual or community threat scores',
       'Every assessment needs a reviewer, methodology and expiry',
     ],
+    photo: womanLeaderPhoto,
   },
   {
     slug: 'responses',
@@ -230,6 +360,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'No automated dispatch to security forces',
       'Partner-specific information remains access controlled',
     ],
+    photo: dialoguePhoto,
   },
   {
     slug: 'humanitarian',
@@ -258,6 +389,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'Suppress small or sensitive aggregates',
       'Collect only what has an approved purpose',
     ],
+    photo: wellbeingPhoto,
   },
   {
     slug: 'research',
@@ -285,6 +417,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'No unreviewed AI-generated findings',
       'Keep analysis reproducible and attributable',
     ],
+    photo: womenMeetingPhoto,
   },
   {
     slug: 'publications',
@@ -312,6 +445,7 @@ export const workspaceModules: WorkspaceModule[] = [
       'Every product states its period and sources',
       'Corrections remain traceable',
     ],
+    photo: panelPhoto,
   },
   {
     slug: 'administration',
@@ -340,5 +474,6 @@ export const workspaceModules: WorkspaceModule[] = [
       'No identity provider is configured',
       'Never use this reference page to enter personal data',
     ],
+    photo: leadershipPhoto,
   },
 ];
