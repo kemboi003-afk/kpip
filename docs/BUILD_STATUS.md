@@ -16,6 +16,8 @@ Stage 2 - database and identity foundation (in progress).
 - Added an initial reviewed SQL migration and a local migration runner that refuses production/staging and non-loopback database hosts.
 - Preserved the supplied PRD (Markdown and DOCX), implementation guide, project instructions and master build spec in `docs/source/`; working copies are in `docs/` and root `AGENTS.md`.
 - Added initial architecture, ADR, data model, access control, threat, privacy, API, testing, operations and methodology documentation.
+- Added real, openly licensed local photography with visible credit links, a peace-led public homepage, and a navigable workspace with screens for all eight product modules plus sources, maps, publications and governance.
+- Filled each module screen with its purpose, intended users, capabilities, human-led workflow and safeguards. Workspace pages are informative prototypes; they do not accept or store records.
 
 ## Checks run
 
@@ -23,14 +25,15 @@ Stage 2 - database and identity foundation (in progress).
 - Formatting, lint, workspace type-check, tests, and production builds for contracts, database, API, and web all passed after the final code changes.
 - Tests passed: 9 API configuration/readiness tests and 2 shared contract tests. UI and database packages currently have no tests.
 - `node --check` passed for the local migration runner.
-- Local preview returned HTTP 200 at `http://localhost:3000`.
+- Local preview returned HTTP 200 at `http://localhost:3000`; `/workspace/incidents` also returned HTTP 200 and rendered its module heading.
+- Formatting, lint, workspace type-check and the web production build passed with all workspace routes statically generated.
 - API `/api/v1/health` returned HTTP 200 with `status: ok`; `/api/v1/health/ready` returned HTTP 503 because no local database is configured. This is the expected fail-closed state.
 - Docker is not installed, so PostGIS, SQL migration application and live database readiness could not be tested.
 
 ## Known gaps and risks
 
 - OIDC login and server-side authorization guards/policies are not implemented. Role/permission tables have no seeded grants, and no authentication policy is active.
-- Incident/report workflows, database-backed dashboard metrics, map queries and analytics are not implemented. The preview displays explicit unavailable states and no invented incident data.
+- Authentication, server-enforced authorization, data-backed incident/report workflows, dashboard metrics, map queries and analytics are not implemented. The workspace screens describe the intended workflows and contain no live or fabricated incident records.
 - The identity/audit migration has not been applied. No live or personal data belongs in this repository.
 - No identity provider, object storage, map tile source, external dataset, hosting provider or paid service has been selected.
 - Checks ran under Node.js 24.15.0, while the repository and CI baseline is Node.js 26.13.1. Re-run under Node 26 before declaring the foundation complete.
@@ -41,4 +44,4 @@ Stage 2 - database and identity foundation (in progress).
 1. Verify the repository under the declared Node.js 26.13.1 runtime.
 2. Start PostGIS with Docker and verify migration plus API readiness against a local database.
 3. Review role-to-permission policy before adding grants or authorization guards; evaluate OIDC providers without selecting a paid/external service.
-4. Implement report and incident records and API workflows after the schema/access boundaries are reviewed.
+4. Continue Stage 3 with synthetic-only report/incident API workflows after identity and access policy are implemented and tested.

@@ -1,10 +1,47 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 const modules = [
-  { name: 'Community listening', detail: 'Make space for lived experience and local voices.' },
-  { name: 'Careful verification', detail: 'Understand what is known, what is not, and why.' },
-  { name: 'Early understanding', detail: 'Notice change early, with people and context in view.' },
-  { name: 'Peaceful response', detail: 'Help connect insight to thoughtful, local action.' },
+  {
+    slug: 'dashboard',
+    name: 'Intelligence dashboard',
+    detail: 'See approved, aggregated information in context.',
+  },
+  {
+    slug: 'incidents',
+    name: 'Incident management',
+    detail: 'Keep structured records and review history together.',
+  },
+  {
+    slug: 'reports',
+    name: 'Community reporting',
+    detail: 'Design safe intake for authorized peace monitors.',
+  },
+  {
+    slug: 'verification',
+    name: 'Verification',
+    detail: 'Assess evidence, provenance and uncertainty.',
+  },
+  {
+    slug: 'early-warning',
+    name: 'Early warning',
+    detail: 'Notice patterns through transparent indicators.',
+  },
+  {
+    slug: 'responses',
+    name: 'Peace response',
+    detail: 'Coordinate and review thoughtful follow-up.',
+  },
+  {
+    slug: 'humanitarian',
+    name: 'Humanitarian impact',
+    detail: 'Understand community needs through aggregates.',
+  },
+  {
+    slug: 'research',
+    name: 'Research & publications',
+    detail: 'Share sourced analysis with context and limits.',
+  },
 ];
 
 function PeaceMark({ className = '' }: { className?: string }) {
@@ -51,9 +88,9 @@ export default function HomePage() {
           <a href="#promise">Our promise</a>
           <a href="#work">How we work</a>
         </nav>
-        <a className="header-link" href="#work">
-          A shared future <Arrow />
-        </a>
+        <Link className="header-link" href="/workspace">
+          Explore the platform <Arrow />
+        </Link>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -158,18 +195,18 @@ export default function HomePage() {
             KPIP helps people and organisations understand community safety and work together for
             peace.
           </p>
-          <div className="work-mark">
+          <Link className="work-mark" href="/workspace">
             <PeaceMark />
             <span>
-              TRUST
+              EXPLORE
               <br />
-              BUILDS PEACE
+              THE PLATFORM
             </span>
-          </div>
+          </Link>
         </div>
         <div className="work-list">
           {modules.map((module, index) => (
-            <article className="work-row" key={module.name}>
+            <Link className="work-row" href={`/workspace/${module.slug}`} key={module.name}>
               <span className="work-number">0{index + 1}</span>
               <div>
                 <h3>{module.name}</h3>
@@ -178,7 +215,7 @@ export default function HomePage() {
               <span className="work-arrow" aria-hidden="true">
                 ↗
               </span>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
