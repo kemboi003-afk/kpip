@@ -3,225 +3,351 @@ import { ApiConnection } from './components/api-connection';
 export const dynamic = 'force-dynamic';
 
 const metrics = [
-  { label: 'Recorded incidents', note: 'All workflow states' },
-  { label: 'Verified incidents', note: 'Human reviewed' },
-  { label: 'Awaiting verification', note: 'Staff review queue' },
-  { label: 'Active warnings', note: 'Approved and in date' },
+  { label: 'Community reports', detail: 'Received across the pilot' },
+  { label: 'Verified events', detail: 'Reviewed by trained analysts' },
+  { label: 'Signals to review', detail: 'Awaiting human assessment' },
+  { label: 'Peace responses', detail: 'Follow-up and coordination' },
 ];
 
 const modules = [
   {
     id: 'incidents',
-    name: 'Incident management',
-    detail: 'Structured event records and review history',
+    mark: '01',
+    name: 'Incident records',
+    detail: 'Document events with a clear evidence trail.',
   },
-  { id: 'reports', name: 'Community reports', detail: 'Safe intake for authorized monitors' },
-  { id: 'verification', name: 'Verification', detail: 'Source assessment and decision trail' },
-  { id: 'warnings', name: 'Early warning', detail: 'Analyst-reviewed indicators and bulletins' },
-  { id: 'responses', name: 'Peace responses', detail: 'Authorized referrals and follow-up' },
+  {
+    id: 'reports',
+    mark: '02',
+    name: 'Community reports',
+    detail: 'A safer path from local signal to analyst review.',
+  },
+  {
+    id: 'verification',
+    mark: '03',
+    name: 'Verification',
+    detail: 'Assess sources, confidence and corroboration.',
+  },
+  {
+    id: 'warnings',
+    mark: '04',
+    name: 'Early warning',
+    detail: 'Surface indicators for careful human review.',
+  },
+  {
+    id: 'responses',
+    mark: '05',
+    name: 'Peace responses',
+    detail: 'Connect insight with appropriate local action.',
+  },
   {
     id: 'humanitarian',
-    name: 'Humanitarian impact',
-    detail: 'Aggregated community impact monitoring',
+    mark: '06',
+    name: 'Community impact',
+    detail: 'Understand needs through protected aggregates.',
   },
   {
     id: 'research',
-    name: 'Research and publications',
-    detail: 'Sourced analysis and approval workflow',
+    mark: '07',
+    name: 'Research & learning',
+    detail: 'Turn evidence into accountable analysis.',
   },
 ];
 
+function PeaceMark({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" stroke="currentColor" strokeWidth="1.4" />
+      <path
+        d="M19 42c8-2 13-8 17-19 2 8 6 13 12 15-7 2-12 1-17-3-3 4-7 6-12 7Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M24 37c5 0 10 2 14 6M29 31c4 0 8 1 11 4M34 25c3 0 6 1 9 3"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M18 46c8-3 15-10 20-22"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
+
 export default function HomePage() {
   return (
-    <div className="workspace">
-      <aside className="sidebar">
-        <a className="brand" href="#overview" aria-label="KPIP dashboard home">
-          <span className="brand-mark">K</span>
-          <span>
+    <main className="site-shell" id="top">
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="KPIP home">
+          <span className="brand-seal">
+            <PeaceMark />
+          </span>
+          <span className="brand-words">
             <strong>KPIP</strong>
-            <small>Peace intelligence</small>
+            <small>KENYA PEACE INTELLIGENCE PLATFORM</small>
           </span>
         </a>
-        <div className="pilot-switcher">
-          <span className="switcher-label">ACTIVE WORKSPACE</span>
-          <strong>Nairobi County</strong>
-          <span className="pilot-tag">
-            <i /> Controlled pilot
-          </span>
-        </div>
-        <nav aria-label="Workspace navigation" className="side-nav">
-          <a className="nav-link active" href="#overview">
-            <span className="nav-icon">◫</span>Overview
+        <nav className="main-nav" aria-label="Main navigation">
+          <a className="current" href="#overview">
+            The observatory
           </a>
-          <div className="nav-section-label">INTELLIGENCE</div>
-          <a className="nav-link" href="#incidents">
-            <span className="nav-icon">⌑</span>Incidents
-          </a>
-          <a className="nav-link" href="#reports">
-            <span className="nav-icon">▤</span>Reports
-          </a>
-          <a className="nav-link" href="#verification">
-            <span className="nav-icon">✓</span>Verification
-          </a>
-          <a className="nav-link" href="#warnings">
-            <span className="nav-icon">⌁</span>Early warning
-          </a>
-          <div className="nav-section-label">COORDINATION</div>
-          <a className="nav-link" href="#responses">
-            <span className="nav-icon">↗</span>Peace responses
-          </a>
-          <a className="nav-link" href="#humanitarian">
-            <span className="nav-icon">H</span>Humanitarian
-          </a>
-          <a className="nav-link" href="#research">
-            <span className="nav-icon">▧</span>Research
-          </a>
+          <a href="#approach">Our approach</a>
+          <a href="#modules">Platform</a>
         </nav>
-        <div className="sidebar-footer">
-          <span className="avatar">D</span>
-          <span className="profile-copy">
-            <strong>Development workspace</strong>
-            <small>Local preview · no sign-in</small>
+        <div className="header-meta">
+          <span className="pilot-label">
+            <i /> NAIROBI PILOT
           </span>
-          <span className="profile-menu" aria-hidden="true">
-            ···
+          <ApiConnection />
+        </div>
+      </header>
+
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-texture" aria-hidden="true" />
+        <div className="hero-copy">
+          <p className="hero-kicker">
+            <span /> AN OBSERVATORY FOR PEACE
+          </p>
+          <h1 id="hero-title">
+            See the signals.
+            <br />
+            <em>Strengthen the ties.</em>
+          </h1>
+          <p className="hero-intro">
+            A locally grounded view of community safety and the work that helps prevent harm. Built
+            to support people who listen, verify and act for peace.
+          </p>
+          <div className="hero-actions">
+            <a className="button-light" href="#overview">
+              Enter the observatory <Arrow />
+            </a>
+            <a className="hero-link" href="#approach">
+              How we work <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+          <div className="orbit orbit-three" />
+          <div className="hero-emblem">
+            <PeaceMark />
+          </div>
+          <span className="art-caption caption-one">LISTEN</span>
+          <span className="art-caption caption-two">UNDERSTAND</span>
+          <span className="art-caption caption-three">CONNECT</span>
+          <div className="hero-stamp">
+            <span>PEACE IS</span>
+            <strong>
+              LOCAL
+              <br />
+              WORK
+            </strong>
+            <i>✳</i>
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <span>NAIROBI COUNTY · CONTROLLED PILOT</span>
+          <span>
+            01 — 03 <i />
           </span>
         </div>
-      </aside>
+      </section>
 
-      <main className="main-panel" id="overview">
-        <header className="topbar">
-          <div className="breadcrumbs">
-            <span>Workspace</span>
-            <b>/</b>
-            <strong>Overview</strong>
+      <section className="approach-strip" id="approach">
+        <div className="approach-heading">
+          <span className="section-index">A / THE PRINCIPLE</span>
+          <h2>
+            Peace is more than
+            <br />
+            the absence of conflict.
+          </h2>
+        </div>
+        <p>
+          It is the everyday work of trust, understanding and care. KPIP brings together carefully
+          reviewed information so local organisations can see patterns, learn from communities and
+          coordinate thoughtful responses.
+        </p>
+        <div className="approach-seal">
+          <PeaceMark />
+          <span>
+            PEOPLE
+            <br />
+            BEFORE DATA
+          </span>
+        </div>
+      </section>
+
+      <section className="observatory" id="overview">
+        <div className="section-heading">
+          <div>
+            <span className="section-index">B / THE OBSERVATORY</span>
+            <h2>
+              A clearer view,
+              <br />
+              <em>with care.</em>
+            </h2>
           </div>
-          <div className="topbar-right">
-            <span className="environment-chip">LOCAL PREVIEW</span>
-            <ApiConnection />
+          <div className="section-heading-right">
+            <span className="location-label">
+              <i /> NAIROBI COUNTY
+            </span>
+            <p>Information will appear here as reviewed data and approved sources are connected.</p>
           </div>
-        </header>
-        <div className="content-wrap">
-          <section className="page-heading">
-            <div>
-              <p className="eyebrow">INTELLIGENCE DASHBOARD</p>
-              <h1>Nairobi overview</h1>
-              <p className="heading-copy">
-                A measured view of reviewed information for the controlled pilot.
-              </p>
-            </div>
-            <div className="period-control" aria-label="Reporting period">
-              <span className="period-dot" />
-              Reporting period <strong>Last 30 days</strong>
-            </div>
-          </section>
-
-          <section className="connection-banner" aria-label="Data availability">
-            <div className="banner-symbol">i</div>
-            <div>
-              <strong>Dashboard metrics are not implemented yet</strong>
-              <p>
-                This workspace checks database readiness, but totals, review queues and map queries
-                are still under development. No demo incident figures are shown.
-              </p>
-            </div>
-            <span className="banner-state">AWAITING DATABASE</span>
-          </section>
-
-          <section className="metric-grid" aria-label="Incident metrics">
-            {metrics.map((metric) => (
-              <article className="metric-card" key={metric.label}>
-                <div className="metric-card-top">
-                  <span>{metric.label}</span>
-                  <span className="metric-glyph">—</span>
-                </div>
-                <div className="metric-value">—</div>
-                <div className="metric-note">
-                  <span className="muted-dot" />
-                  {metric.note}
-                  <span className="unavailable">Unavailable</span>
-                </div>
-              </article>
-            ))}
-          </section>
-
-          <div className="overview-grid">
-            <section className="panel map-panel">
-              <div className="panel-heading">
-                <div>
-                  <h2>Geographic overview</h2>
-                  <p>Aggregated incident information by area</p>
-                </div>
-                <button className="quiet-button" type="button" disabled>
-                  Map view <span>⌄</span>
-                </button>
-              </div>
-              <div className="map-placeholder">
-                <div className="map-lines" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="map-message">
-                  <span className="map-pin">⌖</span>
-                  <strong>Map data will appear here</strong>
-                  <p>Administrative boundaries and approved aggregates have not been connected.</p>
-                </div>
-                <div className="map-caption">
-                  <span className="legend-mark" />
-                  Approved aggregate locations only <span className="caption-divider" /> No precise
-                  coordinates displayed
-                </div>
-              </div>
-            </section>
-            <section className="panel queue-panel">
-              <div className="panel-heading">
-                <div>
-                  <h2>Review queue</h2>
-                  <p>Items requiring staff attention</p>
-                </div>
-                <span className="count-pill">—</span>
-              </div>
-              <div className="empty-queue">
-                <span className="empty-icon">☷</span>
-                <strong>Queue unavailable</strong>
-                <p>Connect the database to load reports awaiting screening and verification.</p>
-              </div>
-              <button className="text-action" type="button" disabled>
-                Open verification queue <span>→</span>
-              </button>
-            </section>
+        </div>
+        <div className="data-note">
+          <span className="note-mark">i</span>
+          <div>
+            <strong>This pilot workspace is still being prepared.</strong>
+            <p>
+              Live reports, incident totals and map layers are not connected. We will only show
+              information that has a clear source and has been reviewed. No sample incidents or
+              invented figures are used here.
+            </p>
           </div>
-
-          <section className="panel module-panel">
-            <div className="panel-heading module-heading">
+          <span className="note-status">DATA NOT CONNECTED</span>
+        </div>
+        <div className="metric-grid" aria-label="Workspace measures unavailable">
+          {metrics.map((metric, index) => (
+            <article className="metric-card" key={metric.label}>
+              <div className="metric-top">
+                <span>0{index + 1}</span>
+                <span className="metric-spark" aria-hidden="true">
+                  ⌁
+                </span>
+              </div>
+              <div className="metric-value">—</div>
+              <h3>{metric.label}</h3>
+              <p>{metric.detail}</p>
+              <span className="metric-state">AWAITING REVIEWED DATA</span>
+            </article>
+          ))}
+        </div>
+        <div className="lower-grid">
+          <section className="map-panel">
+            <div className="panel-title">
               <div>
-                <h2>Platform modules</h2>
-                <p>Connected workflows planned for the Nairobi pilot</p>
+                <span className="section-index">PLACE & CONTEXT</span>
+                <h3>Communities, in context</h3>
               </div>
-              <span className="module-count">7 supporting modules in roadmap</span>
+              <span className="map-status">MAP LAYERS PENDING</span>
             </div>
-            <div className="module-grid">
-              {modules.map((module) => (
-                <article className="module-card" id={module.id} key={module.id}>
-                  <div className="module-icon">{module.name.slice(0, 1)}</div>
-                  <div className="module-copy">
-                    <strong>{module.name}</strong>
-                    <p>{module.detail}</p>
-                  </div>
-                  <span className="status-tag">Planned</span>
-                </article>
-              ))}
+            <div
+              className="map-art"
+              aria-label="Map visualization unavailable until approved geographic data is connected"
+            >
+              <svg viewBox="0 0 720 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path
+                  d="M-25 192C86 121 135 168 218 107s136-52 213-13 126 66 310-15M-15 240c117-74 160-11 260-80s143-94 226-37 155 74 279 0M-23 144C86 73 143 116 221 59s147-72 230-19 124 64 305-17M-30 90C63 39 144 67 221 20s157-53 238 0 149 55 294-11"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M77 279c29-64 48-114 112-160S278 65 300 0M257 283c19-51 61-72 108-113S430 93 453 0M499 285c-39-75-32-136 24-185S610 46 634 0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="360"
+                  cy="137"
+                  r="54"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeDasharray="3 7"
+                />
+                <circle cx="360" cy="137" r="30" fill="none" stroke="currentColor" />
+                <circle cx="360" cy="137" r="4" fill="currentColor" />
+              </svg>
+              <div className="map-empty">
+                <span>⌖</span>
+                <strong>Place-based insight, when ready</strong>
+                <p>Approved area boundaries and aggregated data will live here.</p>
+              </div>
+              <span className="map-footnote">NO PRECISE LOCATIONS · COMMUNITY SAFETY FIRST</span>
             </div>
           </section>
-          <footer className="page-footer">
-            <span>KPIP · Nairobi County controlled pilot</span>
-            <span>Development preview · synthetic data only</span>
-          </footer>
+          <section className="review-panel">
+            <div className="panel-title">
+              <div>
+                <span className="section-index">HUMAN REVIEW</span>
+                <h3>Attention & care</h3>
+              </div>
+              <span className="review-number">—</span>
+            </div>
+            <div className="review-illustration">
+              <div className="review-ring ring-a" />
+              <div className="review-ring ring-b" />
+              <PeaceMark />
+            </div>
+            <p className="review-lead">Every signal deserves context.</p>
+            <p className="review-copy">
+              A trained person should assess source quality and uncertainty before information
+              becomes insight.
+            </p>
+            <div className="review-footer">
+              <span>VERIFICATION QUEUE</span>
+              <span>NOT CONNECTED</span>
+            </div>
+          </section>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="modules-section" id="modules">
+        <div className="modules-intro">
+          <span className="section-index">C / HOW THE WORK CONNECTS</span>
+          <h2>
+            From listening
+            <br />
+            to lasting action.
+          </h2>
+          <p>
+            One careful thread from community signals through verification, shared understanding and
+            response.
+          </p>
+          <a href="#top">
+            Back to the beginning <Arrow />
+          </a>
+        </div>
+        <div className="module-list">
+          {modules.map((module) => (
+            <article className="module-row" id={module.id} key={module.id}>
+              <span className="module-number">{module.mark}</span>
+              <div>
+                <h3>{module.name}</h3>
+                <p>{module.detail}</p>
+              </div>
+              <span className="module-planned">IN DEVELOPMENT</span>
+              <span className="module-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <a className="footer-brand" href="#top">
+          <PeaceMark />
+          <strong>KPIP</strong>
+        </a>
+        <p>
+          Kenya Peace Intelligence Platform
+          <br />A careful instrument for locally led peacebuilding.
+        </p>
+        <span>NAIROBI COUNTY · DEVELOPMENT PREVIEW</span>
+      </footer>
+    </main>
   );
 }
