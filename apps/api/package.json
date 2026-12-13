@@ -1,18 +1,19 @@
 {
-  "name": "@kpip/api",
+  "name": "@civicwatch/api",
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "pnpm --filter @kpip/database build",
+    "predev": "pnpm --filter @civicwatch/contracts build && pnpm --filter @civicwatch/database build",
     "dev": "nest start --watch",
-    "build": "pnpm --filter @kpip/database build && nest build",
+    "build": "pnpm --filter @civicwatch/contracts build && pnpm --filter @civicwatch/database build && nest build",
     "start": "node dist/main.js",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "test": "pnpm build && node --test test/*.test.js"
   },
   "dependencies": {
-    "@kpip/database": "workspace:*",
+    "@civicwatch/contracts": "workspace:*",
+    "@civicwatch/database": "workspace:*",
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",

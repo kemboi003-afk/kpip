@@ -3,18 +3,18 @@ services:
     image: postgis/postgis:18-3.7
     restart: unless-stopped
     environment:
-      POSTGRES_DB: kpip
-      POSTGRES_USER: kpip
+      POSTGRES_DB: civicwatch
+      POSTGRES_USER: civicwatch
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
     ports:
       - '127.0.0.1:5432:5432'
     volumes:
-      - kpip-postgres:/var/lib/postgresql
+      - civicwatch-postgres:/var/lib/postgresql
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U kpip -d kpip']
+      test: ['CMD-SHELL', 'pg_isready -U civicwatch -d civicwatch']
       interval: 5s
       timeout: 5s
       retries: 10
 
 volumes:
-  kpip-postgres:
+  civicwatch-postgres:

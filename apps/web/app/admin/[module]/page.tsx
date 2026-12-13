@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DashboardPanel } from '../dashboard-panel';
+import { AdminOverview } from '../admin-overview';
+import { ReportQueuePreview } from '../report-queue-preview';
 import { workspaceModules } from '../modules';
+import { SyntheticMapPreview } from '../../workspace/synthetic-map-preview';
 
 export const dynamicParams = false;
 
@@ -10,15 +12,11 @@ export function generateStaticParams() {
   return workspaceModules.map(({ slug }) => ({ module: slug }));
 }
 
-export default async function WorkspaceModulePage({
-  params,
-}: {
-  params: Promise<{ module: string }>;
-}) {
+export default async function AdminModulePage({ params }: { params: Promise<{ module: string }> }) {
   const { module: slug } = await params;
   const moduleInfo = workspaceModules.find((item) => item.slug === slug);
   if (!moduleInfo) notFound();
-  if (moduleInfo.slug === 'dashboard') return <DashboardPanel />;
+  if (moduleInfo.slug === 'dashboard') return <AdminOverview />;
 
   const index = workspaceModules.findIndex((item) => item.slug === moduleInfo.slug);
   const nextModule = workspaceModules[(index + 1) % workspaceModules.length]!;
@@ -41,6 +39,18 @@ export default async function WorkspaceModulePage({
           <figcaption>{moduleInfo.photo.caption}</figcaption>
         </figure>
       </section>
+
+      {moduleInfo.slug === 'reports' && <ReportQueuePreview />}
+
+      {moduleInfo.slug === 'area-analysis' && (
+        <section className="admin-synthetic-map-section" aria-label="Synthetic map preview">
+          <p>
+            Prototype only. Future maps must use reviewed, aggregated records and approved
+            boundaries.
+          </p>
+          <SyntheticMapPreview />
+        </section>
+      )}
 
       <section className="module-purpose-grid">
         <article className="module-purpose-card">
@@ -92,7 +102,7 @@ export default async function WorkspaceModulePage({
 
       <section className="safeguard-section">
         <div className="safeguard-mark" aria-hidden="true">
-          ✳
+          *
         </div>
         <div>
           <span className="workspace-eyebrow">PROTECT PEOPLE</span>
@@ -106,9 +116,13 @@ export default async function WorkspaceModulePage({
       </section>
 
       <div className="module-page-footer">
-        <span>This screen explains the workflow. It does not accept or store records.</span>
-        <Link href={`/workspace/${nextModule.slug}`}>
-          Next: {nextModule.shortName} <b>↗</b>
+        <span>
+          {moduleInfo.slug === 'reports'
+            ? 'Only a synthetic sample and temporary browser-session previews appear here. Nothing is sent or persisted.'
+            : 'This screen explains the workflow. It does not accept or store records.'}
+        </span>
+        <Link href={`/admin/${nextModule.slug}`}>
+          Next: {nextModule.shortName} <b aria-hidden="true">-&gt;</b>
         </Link>
       </div>
     </>

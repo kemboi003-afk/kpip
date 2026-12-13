@@ -1,0 +1,678 @@
+.home-redesign,
+.workspace-app {
+  --core-ink: #17383b;
+  --core-deep: #12363a;
+  --core-teal: #2f7772;
+  --core-coral: #d97555;
+  --core-sand: #e8c890;
+  --core-paper: #f7f4e9;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+.home-redesign,
+.workspace-app,
+.workspace-app.admin-app {
+  background-color: #15383b;
+  background-image:
+    linear-gradient(110deg, rgb(9 34 37 / 94%), rgb(18 55 57 / 73%) 58%, rgb(18 55 57 / 48%)),
+    url('/images/community-life.jpg');
+  background-position:
+    center,
+    center 42%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--core-ink);
+}
+
+.home-redesign h1,
+.home-redesign h2,
+.home-redesign h3,
+.home-redesign strong,
+.workspace-app h1,
+.workspace-app h2,
+.workspace-app h3,
+.workspace-app strong {
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+.home-redesign .home-header,
+.workspace-app .workspace-topbar {
+  border-bottom: 1px solid rgb(255 255 255 / 24%);
+  background: rgb(246 244 235 / 84%);
+  box-shadow: 0 10px 35px rgb(6 29 31 / 10%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.home-redesign .home-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 82px;
+  padding: 12px max(24px, calc((100vw - 1240px) / 2));
+}
+
+.home-redesign .community-brand,
+.workspace-app .workspace-brand {
+  color: var(--core-deep);
+}
+
+.home-redesign .civicwatch-mark,
+.workspace-app .workspace-brand-mark {
+  border: 0;
+  border-radius: 12px;
+  background: var(--core-deep);
+  color: #fff;
+  box-shadow: 0 8px 20px rgb(8 31 33 / 18%);
+}
+
+.home-redesign .community-brand strong,
+.workspace-app .workspace-brand strong {
+  color: var(--core-deep);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.home-redesign .community-brand small,
+.workspace-app .workspace-brand small {
+  color: #536c69;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.home-redesign .community-header-nav a {
+  color: #2b4e4c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-redesign .community-header-nav a:hover,
+.home-redesign .community-header-nav a:focus-visible {
+  background: rgb(255 255 255 / 58%);
+}
+
+.home-redesign .home-hero {
+  display: grid;
+  width: 100%;
+  min-height: calc(100svh - 82px);
+  grid-template-columns: minmax(0, 760px);
+  align-items: center;
+  margin: 0;
+  padding: clamp(72px, 10vh, 126px) max(24px, calc((100vw - 1240px) / 2)) 132px;
+  background: transparent;
+}
+
+.home-redesign .home-hero-copy,
+.workspace-app .workspace-heading,
+.workspace-app .module-page-intro {
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgb(10 38 41 / 79%), rgb(18 57 58 / 60%));
+  box-shadow: 0 24px 65px rgb(5 24 26 / 24%);
+  color: #fff;
+  backdrop-filter: blur(20px) saturate(125%);
+}
+
+.home-redesign .home-hero-copy {
+  width: min(100%, 760px);
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.home-redesign .home-eyebrow,
+.workspace-app .workspace-eyebrow {
+  color: var(--core-sand);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.home-redesign .home-hero-copy h1,
+.workspace-app .workspace-heading h1,
+.workspace-app .module-page-heading h1 {
+  color: #fffdf5;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(48px, 5vw, 68px);
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.home-redesign .home-hero-copy h1 em,
+.workspace-app .workspace-heading h1 em {
+  color: var(--core-sand);
+  font-style: normal;
+}
+
+.workspace-app .module-page-heading h1 {
+  font-size: clamp(42px, 4.3vw, 56px);
+}
+
+.home-redesign .home-hero-copy > p,
+.workspace-app .workspace-heading > p,
+.workspace-app .module-page-heading > p {
+  color: rgb(239 242 232 / 84%);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-redesign .home-primary-action,
+.workspace-app .preview-submit,
+.workspace-app .workspace-urgent-actions a:first-child {
+  border: 0;
+  border-radius: 999px;
+  background: var(--core-coral);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.home-redesign .home-primary-action:hover,
+.home-redesign .home-primary-action:focus-visible,
+.workspace-app .preview-submit:hover,
+.workspace-app .preview-submit:focus-visible,
+.workspace-app .workspace-urgent-actions a:first-child:hover {
+  background: #e78666;
+}
+
+.home-redesign .home-text-action {
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 9%);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.home-redesign .home-hero-note {
+  color: rgb(235 242 233 / 78%);
+  font-size: 12px;
+}
+
+.home-redesign .home-hero-footer {
+  right: max(24px, calc((100vw - 1240px) / 2));
+  bottom: 38px;
+  left: max(24px, calc((100vw - 1240px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 16px;
+  background: rgb(11 38 40 / 56%);
+  color: rgb(242 244 233 / 78%);
+  font-size: 9px;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  backdrop-filter: blur(14px);
+}
+
+.home-redesign .home-urgent-help,
+.workspace-app .workspace-urgent-help {
+  border: 1px solid rgb(255 255 255 / 29%);
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgb(246 240 221 / 88%), rgb(224 233 220 / 82%));
+  box-shadow: 0 20px 55px rgb(6 29 31 / 18%);
+  color: var(--core-ink);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.home-redesign .home-urgent-help h2,
+.workspace-app .workspace-urgent-help h2 {
+  color: var(--core-deep);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 680;
+}
+
+.home-redesign .home-urgent-help p,
+.workspace-app .workspace-urgent-help p {
+  color: #506863;
+}
+
+.home-redesign .home-services-section {
+  width: 100%;
+  padding: clamp(58px, 8vw, 92px) max(24px, calc((100vw - 1240px) / 2));
+  background: rgb(246 244 235 / 89%);
+  backdrop-filter: blur(16px);
+  color: var(--core-ink);
+}
+
+.home-redesign .home-services-heading h2,
+.workspace-app .workspace-services-heading h2,
+.workspace-app .admin-workflow-heading h2,
+.workspace-app .section-heading-workspace h2,
+.workspace-app .safeguard-section h2 {
+  color: var(--core-deep);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+}
+
+.home-redesign .home-service-card,
+.workspace-app .start-here-card,
+.workspace-app .resource-card,
+.workspace-app .help-contact-card,
+.workspace-app .admin-overview-card,
+.workspace-app .report-preview-card,
+.workspace-app .module-purpose-card,
+.workspace-app .module-role-card,
+.workspace-app .capability-card,
+.workspace-app .hotspot-status,
+.workspace-app .admin-workflow,
+.workspace-app .module-flow-section,
+.workspace-app .safeguard-section,
+.workspace-app .learning-note,
+.workspace-app .admin-synthetic-map-section {
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 18px;
+  background: rgb(255 254 248 / 82%);
+  box-shadow: 0 18px 52px rgb(8 31 33 / 14%);
+  color: var(--core-ink);
+  backdrop-filter: blur(18px) saturate(125%);
+}
+
+.home-redesign .home-service-card:hover,
+.home-redesign .home-service-card:focus-visible,
+.workspace-app .start-here-card:hover,
+.workspace-app .start-here-card:focus-visible,
+.workspace-app .resource-card:hover,
+.workspace-app .resource-card:focus-visible,
+.workspace-app .admin-overview-card:hover,
+.workspace-app .admin-overview-card:focus-visible {
+  border-color: rgb(47 119 114 / 45%);
+  background: rgb(255 254 248 / 93%);
+  box-shadow: 0 24px 60px rgb(8 31 33 / 20%);
+  transform: translateY(-4px);
+}
+
+.home-redesign .service-card-copy strong,
+.workspace-app .start-here-card strong,
+.workspace-app .resource-card h2,
+.workspace-app .help-contact-card h2,
+.workspace-app .admin-overview-card strong,
+.workspace-app .module-purpose-card h2,
+.workspace-app .module-role-card strong,
+.workspace-app .hotspot-status h2,
+.workspace-app .report-preview-card h2 {
+  color: var(--core-deep);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+
+.home-redesign .community-home-footer,
+.workspace-app .workspace-footer {
+  border-top: 1px solid rgb(255 255 255 / 25%);
+  background: rgb(241 239 226 / 84%);
+  box-shadow: 0 -12px 35px rgb(8 29 31 / 12%);
+  color: #47645f;
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.workspace-app .workspace-sidebar {
+  width: 252px;
+  border-right: 1px solid rgb(255 255 255 / 17%);
+  background: rgb(10 38 41 / 89%);
+  box-shadow: 18px 0 45px rgb(7 27 29 / 16%);
+  backdrop-filter: blur(22px) saturate(125%);
+}
+
+.workspace-app .workspace-main {
+  margin-left: 252px;
+  background: transparent;
+}
+
+.workspace-app .workspace-brand {
+  padding: 24px 22px;
+  color: #fff;
+}
+
+.workspace-app .workspace-brand-mark {
+  border: 1px solid rgb(255 255 255 / 25%);
+  background: var(--core-coral);
+  color: #fff;
+}
+
+.workspace-app .workspace-brand strong {
+  color: #fff;
+}
+
+.workspace-app .workspace-brand small,
+.workspace-app .workspace-side-label {
+  color: rgb(238 242 232 / 68%);
+}
+
+.workspace-app .workspace-nav-link {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: rgb(243 246 239 / 74%);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workspace-app .workspace-nav-link:hover,
+.workspace-app .workspace-nav-link:focus-visible,
+.workspace-app .workspace-nav-link[aria-current='page'] {
+  border-color: rgb(255 255 255 / 18%);
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.workspace-app .workspace-nav-link[aria-current='page'] {
+  box-shadow: inset 3px 0 0 var(--core-coral);
+}
+
+.workspace-app .workspace-home-link {
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 5%);
+  color: rgb(246 246 238 / 72%);
+}
+
+.workspace-app .workspace-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 38px clamp(24px, 4vw, 48px);
+  background: transparent;
+}
+
+.workspace-app .workspace-preview-note,
+.workspace-app .admin-access-notice,
+.workspace-app .help-preview-notice,
+.workspace-app .report-preview-warning {
+  border: 1px solid rgb(255 255 255 / 33%);
+  border-radius: 16px;
+  background: rgb(247 244 233 / 84%);
+  box-shadow: 0 14px 40px rgb(6 29 31 / 12%);
+  color: var(--core-ink);
+  backdrop-filter: blur(16px);
+}
+
+.workspace-app .preview-field input,
+.workspace-app .preview-field select,
+.workspace-app .preview-field textarea,
+.workspace-app .preview-upload-button {
+  border: 1px solid rgb(21 56 59 / 21%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 70%);
+  color: var(--core-ink);
+}
+
+.workspace-app .preview-field input:focus,
+.workspace-app .preview-field select:focus,
+.workspace-app .preview-field textarea:focus,
+.workspace-app .preview-upload-button:focus-within {
+  border-color: var(--core-teal);
+  box-shadow: 0 0 0 3px rgb(47 119 114 / 15%);
+  outline: none;
+}
+
+.workspace-app .module-photo {
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgb(5 24 26 / 24%);
+}
+
+.home-redesign .home-hero-copy,
+.workspace-app .workspace-heading,
+.workspace-app .module-page-intro {
+  animation: core-rise 420ms ease-out both;
+}
+
+.home-redesign .home-service-card,
+.workspace-app .start-here-card,
+.workspace-app .resource-card,
+.workspace-app .help-contact-card,
+.workspace-app .admin-overview-card,
+.workspace-app .report-preview-card,
+.workspace-app .module-purpose-card,
+.workspace-app .module-role-card,
+.workspace-app .capability-card {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.report-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.report-progress li {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: 1px solid rgb(21 56 59 / 13%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 56%);
+  color: #667a75;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.report-progress li > span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5ebe5;
+  color: #60736e;
+  font-size: 10px;
+}
+
+.report-progress li[aria-current='step'] {
+  border-color: rgb(47 119 114 / 34%);
+  background: rgb(234 241 235 / 82%);
+  color: var(--core-deep);
+}
+
+.report-progress li[aria-current='step'] > span {
+  background: var(--core-teal);
+  color: #fff;
+}
+
+.report-step-panel {
+  animation: core-step-in 220ms ease-out both;
+}
+
+.report-step-panel[hidden] {
+  display: none;
+}
+
+.report-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.report-step-back,
+.report-step-next {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.report-step-back {
+  border: 1px solid rgb(21 56 59 / 20%);
+  background: rgb(255 255 255 / 56%);
+  color: var(--core-deep);
+}
+
+.report-step-next {
+  border: 0;
+  background: var(--core-coral);
+  color: #fff;
+}
+
+.report-step-next:hover,
+.report-step-next:focus-visible {
+  background: #e78666;
+}
+
+@keyframes core-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes core-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 980px) {
+  .workspace-app .workspace-sidebar {
+    width: 235px;
+  }
+
+  .workspace-app .workspace-main {
+    margin-left: 235px;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-redesign,
+  .workspace-app,
+  .workspace-app.admin-app {
+    background-position:
+      center,
+      62% center;
+    background-attachment: scroll;
+  }
+
+  .home-redesign .home-header {
+    min-height: 72px;
+    padding: 9px 15px;
+  }
+
+  .home-redesign .home-hero {
+    min-height: calc(100svh - 72px);
+    padding: 48px 17px 112px;
+  }
+
+  .home-redesign .home-hero-copy,
+  .workspace-app .workspace-heading,
+  .workspace-app .module-page-intro {
+    padding: 24px 21px;
+    border-radius: 20px;
+  }
+
+  .home-redesign .home-hero-copy h1,
+  .workspace-app .workspace-heading h1,
+  .workspace-app .module-page-heading h1 {
+    font-size: clamp(40px, 11vw, 48px);
+  }
+
+  .home-redesign .home-hero-footer {
+    right: 17px;
+    bottom: 20px;
+    left: 17px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 15px;
+  }
+
+  .home-redesign .home-services-section {
+    padding: 52px 17px 58px;
+  }
+
+  .workspace-app .workspace-sidebar {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 17%);
+  }
+
+  .workspace-app.admin-app .workspace-sidebar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .workspace-app.admin-app .workspace-brand {
+    width: 100%;
+    padding: 0;
+  }
+
+  .workspace-app.admin-app .workspace-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 0;
+  }
+
+  .workspace-app.admin-app .workspace-quick-nav {
+    flex: 0 0 auto;
+  }
+
+  .workspace-app.admin-app .admin-module-nav {
+    flex: 1 1 220px;
+  }
+
+  .workspace-app.admin-app .workspace-nav-link {
+    min-height: 40px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .workspace-app.admin-app .workspace-side-label,
+  .workspace-app.admin-app .workspace-home-link,
+  .workspace-app .workspace-topbar .preview-pill,
+  .workspace-app .workspace-topbar .service-status {
+    display: none;
+  }
+
+  .workspace-app .workspace-main {
+    margin-left: 0;
+  }
+
+  .workspace-app .workspace-topbar {
+    position: relative;
+  }
+
+  .workspace-app .workspace-content {
+    padding: 25px 17px 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-redesign .home-primary-action,
+  .home-redesign .home-service-card,
+  .workspace-app .start-here-card,
+  .workspace-app .resource-card,
+  .workspace-app .admin-overview-card {
+    transition: none;
+  }
+
+  .home-redesign .home-hero-copy,
+  .workspace-app .workspace-heading,
+  .workspace-app .module-page-intro,
+  .report-step-panel {
+    animation: none;
+  }
+}

@@ -1,8 +1,8 @@
-# KPIP --- CODEX MASTER BUILD SPECIFICATION
+# CivicWatch --- CODEX MASTER BUILD SPECIFICATION
 
 **Document type:** Single master engineering and execution specification
 for Codex\
-**Project:** Kenya Peace Intelligence Platform (KPIP)\
+**Project:** CivicWatch\
 **Parent initiative:** Kenya Peace Intelligence Initiative (working
 institutional name; not legally finalized)\
 **Version:** 1.0\
@@ -15,8 +15,8 @@ build specification for Codex in this repository.
 
 # 0. EXECUTIVE DIRECTIVE TO CODEX
 
-You are the lead software architect and implementation agent for the
-Kenya Peace Intelligence Platform (KPIP).
+You are the lead software architect and implementation agent for
+CivicWatch.
 
 Your responsibility is to build one integrated, secure, maintainable web
 platform for responsible peace and conflict intelligence. This is not a
@@ -93,7 +93,7 @@ waiting.
 
 ## 1.1 Working identity
 
-- Product name: **Kenya Peace Intelligence Platform (KPIP)**.
+- Product name: **CivicWatch**.
 - Parent initiative: **Kenya Peace Intelligence Initiative** (working
   name only).
 - The institutional name is not finalized. Do not invent or treat a
@@ -384,7 +384,7 @@ Create or adapt this structure. Do not create empty folders without
 purpose; add meaningful README files only where they help.
 
 ```text
-kpip/
+civicwatch/
 ├── AGENTS.md
 ├── README.md
 ├── .gitignore

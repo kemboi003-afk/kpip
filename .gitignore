@@ -9,6 +9,7 @@ secrets/
 # Dependencies and build output
 node_modules/
 .pnpm-store/
+.local-tools/
 .corepack/
 .next/
 dist/

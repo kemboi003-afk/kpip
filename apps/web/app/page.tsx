@@ -1,297 +1,226 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-const modules = [
+const services = [
   {
-    slug: 'dashboard',
-    name: 'Intelligence dashboard',
-    detail: 'See approved, aggregated information in context.',
+    number: '01',
+    label: 'SHARE A CONCERN',
+    title: 'Report an incident',
+    detail: 'Use a short preview form to describe what happened and the general area.',
+    href: '/workspace/report',
+    action: 'Open report preview',
+    icon: 'report',
   },
   {
-    slug: 'incidents',
-    name: 'Incident management',
-    detail: 'Keep structured records and review history together.',
+    number: '02',
+    label: 'BUILD CONFIDENCE',
+    title: 'Learn first aid',
+    detail: 'Explore practical first-aid learning from established providers.',
+    href: '/workspace/learn',
+    action: 'Explore learning',
+    icon: 'learn',
   },
-  {
-    slug: 'reports',
-    name: 'Community reporting',
-    detail: 'Design safe intake for authorized peace monitors.',
-  },
-  {
-    slug: 'verification',
-    name: 'Verification',
-    detail: 'Assess evidence, provenance and uncertainty.',
-  },
-  {
-    slug: 'early-warning',
-    name: 'Early warning',
-    detail: 'Notice patterns through transparent indicators.',
-  },
-  {
-    slug: 'responses',
-    name: 'Peace response',
-    detail: 'Coordinate and review thoughtful follow-up.',
-  },
-  {
-    slug: 'humanitarian',
-    name: 'Humanitarian impact',
-    detail: 'Understand community needs through aggregates.',
-  },
-  {
-    slug: 'research',
-    name: 'Research & publications',
-    detail: 'Share sourced analysis with context and limits.',
-  },
-];
+] as const;
 
-function PeaceMark({ className = '' }: { className?: string }) {
+function CivicWatchMark() {
   return (
-    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="29" stroke="currentColor" strokeWidth="1.4" />
-      <path
-        d="M19 42c8-2 13-8 17-19 2 8 6 13 12 15-7 2-12 1-17-3-3 4-7 6-12 7Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M24 37c5 0 10 2 14 6M29 31c4 0 8 1 11 4M34 25c3 0 6 1 9 3M18 46c8-3 15-10 20-22"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-      />
+    <span className="civicwatch-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" />
+        <path d="M27.5 12.5c-8 1-13.5 6.5-15 15 8.5-1.5 14-7 15-15Z" />
+        <path d="M13 27c3.5-4.5 7.5-8 12-10.5" />
+      </svg>
+    </span>
+  );
+}
+
+function ServiceIcon({ kind }: { kind: (typeof services)[number]['icon'] }) {
+  if (kind === 'report') {
+    return (
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M9 5.5h9l5 5V26H9V5.5Z" />
+        <path d="M18 5.5v5h5M13 16h6M13 20h6" />
+        <path d="M7 9.5v18h14" />
+      </svg>
+    );
+  }
+  if (kind === 'learn') {
+    return (
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M5 8.5c4.5-1.8 8.2-.8 11 2v16c-2.8-2.8-6.5-3.8-11-2v-16ZM27 8.5c-4.5-1.8-8.2-.8-11 2v16c2.8-2.8 6.5-3.8 11-2v-16Z" />
+        <path d="M10 13h2M10 17h2M20 13h2M20 17h2" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 27s9-4.5 9-12V8l-9-3-9 3v7c0 7.5 9 12 9 12Z" />
+      <path d="M16 11v8M12 15h8" />
     </svg>
   );
 }
 
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
-
 export default function HomePage() {
   return (
-    <main className="site-shell" id="top">
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="KPIP home">
-          <span className="brand-seal">
-            <PeaceMark />
+    <div className="community-home home-redesign">
+      <header className="community-header home-header">
+        <Link className="community-brand" href="/" aria-label="CivicWatch home">
+          <CivicWatchMark />
+          <span>
+            <strong>CivicWatch</strong>
+            <small>COMMUNITY SAFETY</small>
           </span>
-          <span className="brand-words">
-            <strong>KPIP</strong>
-            <small>KENYA PEACE INTELLIGENCE PLATFORM</small>
-          </span>
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a className="current" href="#top">
-            Home
-          </a>
-          <a href="#promise">Our promise</a>
-          <a href="#work">How we work</a>
-        </nav>
-        <Link className="header-link" href="/workspace">
-          Explore the platform <Arrow />
         </Link>
+        <nav className="community-header-nav" aria-label="Site navigation">
+          <Link href="/workspace/help">Get help</Link>
+          <Link href="#community-services">Community services</Link>
+        </nav>
       </header>
 
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-texture" aria-hidden="true" />
-        <div className="hero-photo">
-          <Image
-            src="/images/children-playing.jpg"
-            alt="A child playing with a rolling tire"
-            fill
-            priority
-            sizes="(max-width: 680px) 100vw, 50vw"
-          />
-        </div>
-        <div className="hero-copy">
-          <p className="hero-kicker">
-            <span /> LISTEN · CONNECT · BUILD PEACE
-          </p>
-          <h1 id="hero-title">
-            Peace
-            <br />
-            <em>starts with us.</em>
-          </h1>
-          <p className="hero-intro">
-            Hear every voice. See the whole picture. Move forward together.
-          </p>
-          <a className="button-light" href="#promise">
-            Our promise <Arrow />
-          </a>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="orbit orbit-three" />
-          <div className="hero-emblem">
-            <PeaceMark />
-          </div>
-          <span className="art-caption caption-one">LISTEN</span>
-          <span className="art-caption caption-two">UNDERSTAND</span>
-          <span className="art-caption caption-three">CONNECT</span>
-        </div>
-        <div className="hero-bottom">
-          <span>PEOPLE · DIGNITY · POSSIBILITY</span>
-          <span>
-            KENYA <i />
-          </span>
-        </div>
-      </section>
-
-      <section className="community-section" id="promise">
-        <div className="community-heading">
-          <div>
-            <span className="section-index">PEOPLE FIRST</span>
-            <h2>
-              Peace is built
-              <br />
-              <em>in everyday life.</em>
-            </h2>
-          </div>
-          <p>
-            In the games we play, the work we share and the care we show each other. Every community
-            deserves to be seen with dignity.
-          </p>
-        </div>
-        <div className="photo-grid">
-          <figure className="photo-card photo-market">
-            <Image
-              src="/images/market-vendor.jpg"
-              alt="Women working at an outdoor food market"
-              fill
-              sizes="(max-width: 680px) 100vw, 30vw"
-            />
-            <figcaption>
-              <span>WORK · COMMUNITY</span>
-              <strong>Everyday strength.</strong>
-            </figcaption>
-          </figure>
-          <figure className="photo-card photo-neighborhood">
-            <Image
-              src="/images/neighborhood-street.jpg"
-              alt="Homes and paths in a close-knit neighborhood"
-              fill
-              sizes="(max-width: 680px) 100vw, 30vw"
-            />
-            <figcaption>
-              <span>HOME · BELONGING</span>
-              <strong>Every voice matters.</strong>
-            </figcaption>
-          </figure>
-        </div>
-        <p className="community-note">Real moments. Shared hopes. A future shaped together.</p>
-      </section>
-
-      <section className="work-section" id="work">
-        <div className="work-intro">
-          <span className="section-index">OUR COMMITMENT</span>
-          <h2>
-            Listen well.
-            <br />
-            <em>Act with care.</em>
-          </h2>
-          <p>
-            KPIP helps people and organisations understand community safety and work together for
-            peace.
-          </p>
-          <Link className="work-mark" href="/workspace">
-            <PeaceMark />
-            <span>
-              EXPLORE
-              <br />
-              THE PLATFORM
+      <main>
+        <section className="home-hero" aria-labelledby="home-heading">
+          <div className="home-hero-copy">
+            <span className="home-eyebrow">
+              <i aria-hidden="true" /> A COMMUNITY RESOURCE FOR NAIROBI
             </span>
-          </Link>
-        </div>
-        <div className="work-list">
-          {modules.map((module, index) => (
-            <Link className="work-row" href={`/workspace/${module.slug}`} key={module.name}>
-              <span className="work-number">0{index + 1}</span>
-              <div>
-                <h3>{module.name}</h3>
-                <p>{module.detail}</p>
-              </div>
-              <span className="work-arrow" aria-hidden="true">
-                ↗
+            <h1 id="home-heading">
+              A safer future starts <em>with us.</em>
+            </h1>
+            <p>
+              Find practical support, share a concern, and build the everyday knowledge that helps
+              communities look out for one another.
+            </p>
+            <div className="home-hero-actions">
+              <a className="home-primary-action" href="tel:112">
+                Call 112 for urgent help <span aria-hidden="true">→</span>
+              </a>
+              <a className="home-text-action" href="#community-services">
+                Browse community services <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div className="home-hero-note">
+              <span className="home-note-icon" aria-hidden="true">
+                i
               </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+              <span>
+                <strong>Start here, safely.</strong> This preview does not receive or store reports.
+              </span>
+            </div>
+          </div>
 
-      <section className="closing-message">
-        <PeaceMark />
-        <p>
-          Different voices.
-          <br />
-          <em>One peaceful future.</em>
-        </p>
-        <a href="#top" aria-label="Back to top">
-          ↑
-        </a>
-      </section>
+          <div className="home-hero-footer" aria-hidden="true">
+            <span>PEOPLE FIRST</span>
+            <span>LOCAL KNOWLEDGE</span>
+            <span>SHARED RESPONSIBILITY</span>
+          </div>
+        </section>
 
-      <footer className="site-footer">
-        <a className="footer-brand" href="#top">
-          <PeaceMark />
-          <strong>KPIP</strong>
-        </a>
-        <p>
-          Kenya Peace Intelligence Platform
-          <br />
-          Peace starts with us.
-        </p>
-        <details className="photo-credits">
+        <section className="home-urgent-help" aria-labelledby="urgent-help-heading">
+          <div className="urgent-help-symbol" aria-hidden="true">
+            !
+          </div>
+          <div className="urgent-help-copy">
+            <span className="home-eyebrow">IF SOMEONE IS IN IMMEDIATE DANGER</span>
+            <h2 id="urgent-help-heading">Contact emergency services directly.</h2>
+            <p>CivicWatch is not an emergency service and cannot send responders.</p>
+          </div>
+          <div className="urgent-help-actions">
+            <a href="tel:112">
+              Call 112 <span aria-hidden="true">↗</span>
+            </a>
+            <Link href="/workspace/help">Other official contacts</Link>
+          </div>
+        </section>
+        <section
+          className="home-services-section"
+          id="community-services"
+          aria-labelledby="services-heading"
+        >
+          <div className="home-services-heading">
+            <div>
+              <span className="home-eyebrow">A PLACE TO BEGIN</span>
+              <h2 id="services-heading">Choose a next step</h2>
+            </div>
+            <p>Choose a resource that fits what you need today. You can return here at any time.</p>
+          </div>
+
+          <div className="community-service-grid home-service-grid" aria-label="Community services">
+            {services.map((service) => (
+              <Link
+                className="community-service-card home-service-card"
+                href={service.href}
+                key={service.href}
+              >
+                <span className="home-service-top">
+                  <span className="home-service-icon">
+                    <ServiceIcon kind={service.icon} />
+                  </span>
+                  <span className="service-number">{service.number}</span>
+                </span>
+                <span className="service-card-copy">
+                  <span className="service-label">{service.label}</span>
+                  <strong>{service.title}</strong>
+                  <span>{service.detail}</span>
+                </span>
+                <span className="service-card-action">
+                  {service.action} <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="community-home-footer home-footer">
+        <Link className="home-footer-brand" href="/">
+          <CivicWatchMark />
+          <span>
+            <strong>CivicWatch</strong>
+            <small>COMMUNITY SAFETY</small>
+          </span>
+        </Link>
+        <span>Community safety &amp; peacebuilding / Nairobi County pilot preview</span>
+        <details className="photo-credits home-photo-credits">
           <summary>Photo credits</summary>
           <div>
-            <span>Children at play: </span>
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Play_is_excercise._Nairobi,_Kenya.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Job Wafula
-            </a>
-            <span> · </span>
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              CC BY-SA 4.0
-            </a>
-            <span>Market: </span>
-            <a
-              href="https://commons.wikimedia.org/wiki/File:A_woman_selling_dough_nuts.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Rotichjosphat
-            </a>
-            <span> · </span>
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              CC BY-SA 4.0
-            </a>
-            <span>Neighbourhood: </span>
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Kibera_rooftops_and_streets.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Genvessel
-            </a>
-            <span> · </span>
-            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">
-              CC BY 2.0
-            </a>
+            <span>
+              Community gathering:{' '}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Large_gathering_of_Maasai_women_during_community_session_in_Kajiado_County.jpg"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Mark Myles Mugambi
+              </a>{' '}
+              /{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                CC BY-SA 4.0
+              </a>
+            </span>
+            <span>
+              Community dialogue:{' '}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Maasai_woman_leading_community_discussion_in_Kajiado_County.jpg"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Mark Myles Mugambi
+              </a>{' '}
+              /{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                CC BY-SA 4.0
+              </a>
+            </span>
           </div>
         </details>
       </footer>
-    </main>
+    </div>
   );
 }

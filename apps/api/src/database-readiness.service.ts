@@ -1,5 +1,5 @@
 import type { OnApplicationShutdown } from '@nestjs/common';
-import type { DatabaseClient } from '@kpip/database';
+import type { DatabaseClient } from '@civicwatch/database';
 
 export type DatabaseState = 'available' | 'not-configured' | 'unavailable';
 

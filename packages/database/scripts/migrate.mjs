@@ -29,7 +29,7 @@ const pool = new Pool({ connectionString, max: 1, connectionTimeoutMillis: 3000 
 
 try {
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS kpip_schema_migrations (
+    CREATE TABLE IF NOT EXISTS civicwatch_schema_migrations (
       name text PRIMARY KEY,
       sha256 text NOT NULL,
       applied_at timestamptz NOT NULL DEFAULT now()
@@ -44,9 +44,10 @@ try {
   for (const file of files) {
     const sql = await readFile(resolve(migrationsDirectory, file), 'utf8');
     const sha256 = createHash('sha256').update(sql).digest('hex');
-    const previous = await pool.query('SELECT sha256 FROM kpip_schema_migrations WHERE name = $1', [
-      file,
-    ]);
+    const previous = await pool.query(
+      'SELECT sha256 FROM civicwatch_schema_migrations WHERE name = $1',
+      [file],
+    );
 
     if (previous.rowCount) {
       if (previous.rows[0].sha256 !== sha256) {
@@ -59,10 +60,10 @@ try {
     try {
       await client.query('BEGIN');
       await client.query(sql);
-      await client.query('INSERT INTO kpip_schema_migrations (name, sha256) VALUES ($1, $2)', [
-        file,
-        sha256,
-      ]);
+      await client.query(
+        'INSERT INTO civicwatch_schema_migrations (name, sha256) VALUES ($1, $2)',
+        [file, sha256],
+      );
       await client.query('COMMIT');
       console.log(`Applied ${file}`);
     } catch (error) {

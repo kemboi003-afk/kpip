@@ -11,7 +11,7 @@ export function createDatabaseClient(connectionString: string): DatabaseClient {
     max: 10,
     connectionTimeoutMillis: 3000,
     idleTimeoutMillis: 30000,
-    application_name: 'kpip-api',
+    application_name: 'civicwatch-api',
   });
 
   return { db: drizzle({ client: pool, schema }), pool };

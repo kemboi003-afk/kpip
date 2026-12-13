@@ -1,8 +1,10 @@
 import { Controller, Get, Module, Res } from '@nestjs/common';
 import type { Response } from 'express';
-import { createDatabaseClient, type DatabaseClient } from '@kpip/database';
+import { createDatabaseClient, type DatabaseClient } from '@civicwatch/database';
 import { loadRuntimeConfig } from './config.js';
 import { DatabaseReadinessService } from './database-readiness.service.js';
+import { PreviewReportsController } from './preview-reports.controller.js';
+import { PreviewReportsService } from './preview-reports.service.js';
 
 const DATABASE_CLIENT = Symbol('DATABASE_CLIENT');
 
@@ -30,8 +32,9 @@ class HealthController {
 }
 
 @Module({
-  controllers: [HealthController],
+  controllers: [HealthController, PreviewReportsController],
   providers: [
+    PreviewReportsService,
     {
       provide: DATABASE_CLIENT,
       useFactory: () => {

@@ -1,42 +1,32 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { workspaceModules } from './modules';
+import { workspaceModules } from '../admin/modules';
+import { WorkspaceNavigation } from './workspace-navigation';
 
 export default function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <div className="workspace-app">
       <aside className="workspace-sidebar">
-        <Link className="workspace-brand" href="/" aria-label="KPIP home">
+        <Link className="workspace-brand" href="/" aria-label="CivicWatch home">
           <span className="workspace-brand-mark" aria-hidden="true">
-            K
+            C
           </span>
           <span>
-            <strong>KPIP</strong>
-            <small>PEACE INTELLIGENCE</small>
+            <strong>CivicWatch</strong>
+            <small>COMMUNITY SUPPORT</small>
           </span>
         </Link>
-        <div className="workspace-side-label">PLATFORM MODULES</div>
-        <nav className="workspace-nav" aria-label="Platform modules">
-          {workspaceModules.map((module, index) => (
-            <Link
-              className="workspace-nav-link"
-              href={`/workspace/${module.slug}`}
-              key={module.slug}
-            >
-              <span className="workspace-nav-number">{String(index + 1).padStart(2, '0')}</span>
-              <span>{module.shortName}</span>
-            </Link>
-          ))}
-        </nav>
+        <div className="workspace-side-label">COMMUNITY</div>
+        <WorkspaceNavigation />
         <Link className="workspace-home-link" href="/">
-          ← Back to KPIP home
+          ← Back to CivicWatch home
         </Link>
       </aside>
       <div className="workspace-main">
         <header className="workspace-topbar">
           <div>
-            <span className="workspace-top-kicker">KENYA PEACE INTELLIGENCE PLATFORM</span>
-            <strong>Platform workspace</strong>
+            <span className="workspace-top-kicker">CIVICWATCH · COMMUNITY SAFETY</span>
+            <strong>Community services</strong>
           </div>
           <span className="preview-pill">
             <i /> Illustrative preview · no live data

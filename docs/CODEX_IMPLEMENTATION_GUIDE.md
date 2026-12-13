@@ -1,4 +1,4 @@
-# KPIP Codex Implementation Guide
+# CivicWatch Codex Implementation Guide
 
 **Purpose:** Engineering companion to the master Product Requirements Document (PRD v1.1)  
 **Status:** Initial implementation baseline  
@@ -41,7 +41,7 @@ Codex should read these documents from the workspace. Do not repeatedly paste th
 ### Suggested repository structure
 
 ```text
-kpip/
+civicwatch/
 ├── AGENTS.md
 ├── README.md
 ├── docs/

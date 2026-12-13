@@ -1,9 +1,10 @@
-# KENYA PEACE INTELLIGENCE PLATFORM
+# CIVICWATCH
 
 ## Product Requirements Document (PRD)
 
-**Product name:** Kenya Peace Intelligence Platform (KPIP)  
-**Parent initiative:** Kenya Peace Intelligence Initiative  
+**Product name:** CivicWatch
+
+**Parent initiative:** Kenya Peace Intelligence Initiative
 **Version:** 1.1  
 **Status:** Updated product specification and technical baseline  
 **Date:** 28 November 2026  
@@ -906,7 +907,7 @@ Product changes affecting privacy, public risk assessments or institutional inde
 
 # 17. Long-Term Product Vision
 
-The Kenya Peace Intelligence Platform is intended to evolve into a regional and eventually continental peace intelligence infrastructure.
+CivicWatch is intended to evolve into a regional and eventually continental peace intelligence infrastructure.
 
 Future capabilities may include:
 

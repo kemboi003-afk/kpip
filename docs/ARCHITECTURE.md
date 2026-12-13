@@ -6,9 +6,9 @@ This is the approved project baseline and current implementation snapshot. The r
 
 ## Components
 
-- `apps/web`: responsive Next.js analyst workspace shell. Metric cards, queue and map are unavailable states; there are no incident records or dashboard queries yet.
-- `apps/api`: NestJS REST API with process health and database readiness checks.
-- `packages/contracts`: shared Zod schemas and API types; currently contains the development health response schema.
+- `apps/web`: responsive CivicWatch Next.js public site and local prototype, using full-page community photography, deep navy/teal overlays, coral actions and glass surfaces across the public home, community portal and development admin preview. The public home uses photo-backed hero and service sections with a translucent footer. The community portal at `/workspace` contains the core report, learn and get-help tasks. The separate admin prototype at `/admin` contains the core report intake, incident record and verification review modules, while the public/community navigation keeps it secondary. Sign-in and role checks are not implemented, so the admin path is not access control. In development, the report preview sends fictional entries to a loopback-only API; the public demo remains client-only. The in-memory queue is not a live intake channel. The photo control is disabled, and the help page links directly to official contacts without dispatch or referral.
+- `apps/api`: NestJS REST API with process health, database readiness, and a development-only in-memory fictional report preview endpoint. It binds to loopback in development and does not persist demo entries.
+- `packages/contracts`: shared Zod request/response schemas for health and the development report preview.
 - `packages/database`: Drizzle schema, PostgreSQL pool boundary and reviewed SQL migration for identity/access primitives and audit history.
 - `packages/ui`: shared design tokens; no component library yet.
 - `analytics`: reserved for reproducible Python analysis, not a general-purpose API.

@@ -2,6 +2,10 @@
 
 Status: intended conventions. `GET /api/v1/health` reports process health. `GET /api/v1/health/ready` runs a `SELECT 1` database check and returns HTTP 503 until Postgres is reachable.
 
+## Development report preview
+
+`GET /api/v1/dev/preview-reports` and `POST /api/v1/dev/preview-reports` provide a local demonstration only. They are available only when `NODE_ENV=development`; the API binds to `127.0.0.1`, accepts the shared Zod contract, seeds one clearly fictional example, and keeps additional entries in process memory until restart. This route is not a production or live incident intake API and does not use PostgreSQL. Do not enter real incident, reporter, or source information.
+
 ## Route and response rules
 
 - Prefix routes with `/api/v1`; document the public contract with OpenAPI 3.1.
