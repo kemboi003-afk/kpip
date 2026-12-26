@@ -8,7 +8,11 @@ export default function AdminLayout({ children }: Readonly<{ children: ReactNode
       <aside className="workspace-sidebar">
         <Link className="workspace-brand" href="/admin" aria-label="CivicWatch administration">
           <span className="workspace-brand-mark" aria-hidden="true">
-            C
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="16.5" />
+              <path d="m25.8 12.5-4.2 10.1-10.1 4.9 4.1-10.4 10.2-4.6Z" />
+              <path d="m17 23 4.6-4.4" />
+            </svg>
           </span>
           <span>
             <strong>CivicWatch</strong>

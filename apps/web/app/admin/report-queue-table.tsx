@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import type { PreviewReport } from '@civicwatch/contracts';
 
 function formatReceivedAt(value: string): string {
@@ -73,6 +74,9 @@ export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
                   <dd>{formatReceivedAt(report.receivedAt)}</dd>
                 </div>
               </dl>
+              <Link className="admin-review-link" href={`/admin/review#report-${report.reference}`}>
+                Open review <span aria-hidden="true">→</span>
+              </Link>
             </article>
           ))}
         </div>

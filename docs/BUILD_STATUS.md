@@ -8,7 +8,7 @@ Stage 2 - database and identity foundation (in progress).
 
 ## Completed
 
-- Admin is organized around the community report fields: Overview, Reports, Incident review, Verification, and Areas & trends. Report cards show category, approximate date/time, broad area, description, and source type. Area summaries group those submitted values; the map panel does not plot invented locations. Views show service availability when the development API is not connected. Community form submissions remain development-only and in API memory; no hosted report service or database is configured.
+- Admin is organized around the community report fields: Overview, Reports, Review, and Areas & trends. Report cards show category, approximate date/time, broad area, description, and source type. Area summaries group those submitted values; the map panel does not plot invented locations. Views show service availability when the development API is not connected. Community form submissions remain development-only and in API memory; no hosted report service or database is configured.
 - Added the full-screen `/admin/login` design. Until staff authentication is ready, production `/admin` routes redirect to this public information page; use a Vercel-authenticated preview for temporary admin access. The staff-number/password form does not accept or store credentials.
 
 - Inspected the workspace; it contained no application code and was not a Git repository.
@@ -64,6 +64,7 @@ Stage 2 - database and identity foundation (in progress).
 - Homepage update: Prettier check, homepage ESLint and web TypeScript check passed. The running local preview returned HTTP 200 for `/` and rendered the new homepage heading. No tests were run.
 - Report/admin workflow update: Prettier check, focused web ESLint and TypeScript check passed. The dev server returned HTTP 200 for `/workspace/report`, `/admin`, `/admin/reports`, `/admin/incidents`, `/admin/verification`, `/admin/area-analysis`, and `/admin/administration`; removed `/admin/maps` and `/admin/research` routes returned 404. The report page contains the synthetic-map label and expanded taxonomy; the admin queue contains only clearly labeled fictional rows. No tests or production build were run.
 - Community preferences update: English/Kiswahili selection and light/dark theme toggle are available on the homepage and community workspace, with choices remembered in first-party cookies. Community routes and reporting preview copy switch languages; the lamp icon toggles the theme. Web lint, type-check and production build passed. No tests were run.
+- Admin and sitewide design update: Merged incident and source review into one Review module, linked report cards to their review entry, reduced Overview metrics to report count/latest item, removed the unsupported evidence-files row, and clarified that the public form is a preview. Restyled the homepage with the requested glass header and multi-column footer, and carried the deep-teal, amber, and glass surfaces through community and admin workspaces. Areas & trends keeps its clearly disconnected map state. Web lint, type-check, production build, and focused Prettier formatting passed. No tests were run.
 
 ## Known gaps and risks
 

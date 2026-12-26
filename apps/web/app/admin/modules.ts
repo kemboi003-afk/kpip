@@ -15,18 +15,11 @@ export const workspaceModules: AdminModule[] = [
     description: 'Review the category, approximate time, broad area, description and source type.',
   },
   {
-    slug: 'incidents',
-    shortName: 'Incident review',
-    title: 'Incident review',
-    eyebrow: 'EVENT ASSESSMENT',
-    description: 'Compare reported event details and record what still needs human review.',
-  },
-  {
-    slug: 'verification',
-    shortName: 'Verification',
-    title: 'Source and verification',
-    eyebrow: 'SOURCE CONTEXT',
-    description: 'Review how information was learned and keep verification separate from reports.',
+    slug: 'review',
+    shortName: 'Review',
+    title: 'Incident and source review',
+    eyebrow: 'HUMAN REVIEW',
+    description: 'View reported event details and source context together before any assessment.',
   },
   {
     slug: 'maps',

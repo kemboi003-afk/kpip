@@ -8,9 +8,9 @@ function CivicWatchMark() {
   return (
     <span className="civicwatch-mark" aria-hidden="true">
       <svg viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="18" />
-        <path d="M27.5 12.5c-8 1-13.5 6.5-15 15 8.5-1.5 14-7 15-15Z" />
-        <path d="M13 27c3.5-4.5 7.5-8 12-10.5" />
+        <circle cx="20" cy="20" r="16.5" />
+        <path d="m25.8 12.5-4.2 10.1-10.1 4.9 4.1-10.4 10.2-4.6Z" />
+        <path d="m17 23 4.6-4.4" />
       </svg>
     </span>
   );
@@ -59,6 +59,10 @@ export default async function HomePage() {
           <Link href="/workspace/help">{t.navHelp}</Link>
           <Link href="/workspace">{t.navServices}</Link>
           <Link className="admin-entry-link" href="/admin">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.8 20 6v5.2c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3.2Z" />
+              <path d="m8.5 12.2 2.2 2.2 4.8-5" />
+            </svg>
             {t.navAdmin}
           </Link>
         </nav>
@@ -67,12 +71,22 @@ export default async function HomePage() {
       <main className="task-front-door">
         <section className="task-hero" aria-labelledby="task-heading">
           <div className="task-hero-copy">
-            <span className="task-kicker">{t.kicker}</span>
+            <span className="task-kicker">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.8 20 6v5.2c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3.2Z" />
+                <path d="m8.5 12.2 2.2 2.2 4.8-5" />
+              </svg>
+              {t.kicker}
+            </span>
             <h1 id="task-heading">{t.heading}</h1>
             <p>{t.intro}</p>
             <div className="task-safety-note">
               <span aria-hidden="true">i</span>
-              <p>{t.safety}</p>
+              <p>
+                {t.safety.split('112')[0]}
+                <a href="tel:112">112</a>
+                {t.safety.split('112')[1]}
+              </p>
             </div>
           </div>
 
@@ -111,28 +125,38 @@ export default async function HomePage() {
           </section>
 
           <nav className="task-footer-nav" aria-label={common.footerNavigation}>
-            <h2>{t.explore}</h2>
-            <Link href="/workspace">{t.navServices}</Link>
-            <Link href="/workspace/help">{t.navHelp}</Link>
+            <h2>{t.navHelp}</h2>
+            <Link href="/workspace/help">{t.emergencyContacts}</Link>
+            <a href="tel:112">112 · {t.emergency}</a>
+          </nav>
+
+          <nav className="task-footer-nav" aria-label={t.choices[2][0]}>
+            <h2>{t.choices[2][0]}</h2>
             <Link href="/workspace/learn">{getPublicCopy(locale).learn.title}</Link>
           </nav>
 
-          <section className="task-footer-safety" aria-labelledby="task-footer-safety-heading">
-            <h2 id="task-footer-safety-heading">{t.emergency}</h2>
-            <p>
-              {t.emergencyNote.split('112')[0]}
-              <a href="tel:112">112</a>
-              {t.emergencyNote.split('112')[1]}
-            </p>
+          <nav className="task-footer-nav" aria-label={t.navServices}>
+            <h2>{t.navServices}</h2>
+            <Link href="/workspace">{t.navServices}</Link>
+            <Link href="/workspace/report">{t.choices[1][0]}</Link>
+          </nav>
+
+          <section
+            className="task-footer-preferences"
+            aria-labelledby="task-footer-preferences-heading"
+          >
+            <h2 id="task-footer-preferences-heading">{t.preferences}</h2>
+            <p>{t.preferenceNote}</p>
+            <div className="public-preference-controls">
+              <LanguageSwitcher locale={locale} />
+              <ThemeToggle locale={locale} theme={theme} />
+            </div>
           </section>
         </div>
 
         <div className="task-footer-bottom">
           <span>{t.footer}</span>
-          <div className="public-preference-controls">
-            <LanguageSwitcher locale={locale} />
-            <ThemeToggle locale={locale} theme={theme} />
-          </div>
+          <span className="task-footer-tagline">{t.footerTagline}</span>
           <details className="photo-credits task-photo-credits">
             <summary>{t.photoCredits}</summary>
             <div>
