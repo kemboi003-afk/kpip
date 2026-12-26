@@ -1,36 +1,49 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { WorkspaceNavigation } from './workspace-navigation';
+import { LanguageSwitcher } from '../language-switcher';
+import { getPublicCopy } from '../public-copy';
+import { getPublicLocale, getPublicTheme } from '../public-locale';
+import { ThemeToggle } from '../theme-toggle';
 
-export default function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = await getPublicLocale();
+  const theme = await getPublicTheme();
+  const t = getPublicCopy(locale).workspace;
+  const common = getPublicCopy(locale);
+
   return (
     <div className="workspace-app task-shell">
       <aside className="workspace-sidebar">
-        <Link className="workspace-brand" href="/" aria-label="CivicWatch home">
+        <Link className="workspace-brand" href="/" aria-label={common.homeLabel}>
           <span className="workspace-brand-mark" aria-hidden="true">
             C
           </span>
           <span>
             <strong>CivicWatch</strong>
-            <small>COMMUNITY SUPPORT</small>
+            <small>{t.brandSmall}</small>
           </span>
         </Link>
-        <div className="workspace-side-label">COMMUNITY</div>
-        <WorkspaceNavigation />
+        <div className="workspace-side-label">{t.sideLabel}</div>
+        <WorkspaceNavigation locale={locale} />
         <Link className="workspace-home-link" href="/">
-          ← Back to CivicWatch home
+          ← {t.backHome}
         </Link>
       </aside>
       <div className="workspace-main">
         <header className="workspace-topbar">
           <div>
-            <span className="workspace-top-kicker">CIVICWATCH · COMMUNITY SAFETY</span>
-            <strong>Community services</strong>
+            <span className="workspace-top-kicker">{t.kicker}</span>
+            <strong>{t.title}</strong>
           </div>
         </header>
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer">
-          <span>PEOPLE · DIGNITY · POSSIBILITY</span>
+          <span>{t.footer}</span>
+          <div className="public-preference-controls">
+            <LanguageSwitcher locale={locale} />
+            <ThemeToggle locale={locale} theme={theme} />
+          </div>
         </footer>
       </div>
     </div>

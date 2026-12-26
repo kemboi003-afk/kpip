@@ -2,15 +2,17 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { PublicLocale } from '../public-locale';
+import { getPublicCopy } from '../public-copy';
 
-const communityLinks = [
-  { href: '/workspace/help', label: 'Get urgent help' },
-  { href: '/workspace/report', label: 'Report a concern' },
-  { href: '/workspace/learn', label: 'Learn & prepare' },
-];
-
-export function WorkspaceNavigation() {
+export function WorkspaceNavigation({ locale }: { locale: PublicLocale }) {
   const pathname = usePathname();
+  const t = getPublicCopy(locale).workspace;
+  const communityLinks = [
+    { href: '/workspace/help', label: t.navHelp },
+    { href: '/workspace/report', label: t.navReport },
+    { href: '/workspace/learn', label: t.navLearn },
+  ];
 
   return (
     <nav className="workspace-nav" aria-label="Community services">

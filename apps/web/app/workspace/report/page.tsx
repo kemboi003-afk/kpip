@@ -1,19 +1,21 @@
 import { ReportFormPreview } from '../report-form-preview';
+import { getPublicCopy } from '../../public-copy';
+import { getPublicLocale } from '../../public-locale';
 
-export default function ReportPreviewPage() {
+export default async function ReportPreviewPage() {
+  const locale = await getPublicLocale();
+  const t = getPublicCopy(locale).report;
+
   return (
     <>
       <section className="module-page-intro report-page-intro">
         <div className="module-page-heading">
-          <span className="workspace-eyebrow">COMMUNITY REPORTING</span>
-          <h1>Report an incident</h1>
-          <p>
-            Explore a draft of the reporting form. It is not an active channel and cannot send help
-            or follow up.
-          </p>
+          <span className="workspace-eyebrow">{t.eyebrow}</span>
+          <h1>{t.pageTitle}</h1>
+          <p>{t.pageIntro}</p>
         </div>
       </section>
-      <ReportFormPreview />
+      <ReportFormPreview locale={locale} />
     </>
   );
 }

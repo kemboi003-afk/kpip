@@ -2496,3 +2496,209 @@
     border-radius: 16px;
   }
 }
+
+.public-preference-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.public-language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #60736f;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.public-language-switcher select {
+  min-height: 34px;
+  padding: 0 25px 0 9px;
+  border: 1px solid #d5e1dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #254643;
+  font: inherit;
+  font-size: 11px;
+}
+
+.public-theme-toggle {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid #d5e1dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #254643;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.public-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.public-language-switcher select:focus-visible,
+.public-theme-toggle:focus-visible {
+  outline: 3px solid #2d7a73;
+  outline-offset: 2px;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #e3efed;
+  --navy: #d4eae6;
+  --teal: #8ac7bd;
+  --accent: #f0a27f;
+  --paper: #0e1b1e;
+  --paper-deep: #17292c;
+  --line: #34484a;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .task-home {
+  background-color: #0b1c20;
+  background-image:
+    linear-gradient(90deg, rgb(3 19 23 / 96%) 0%, rgb(5 25 29 / 85%) 50%, rgb(5 24 28 / 64%) 100%),
+    url('/images/women-leadership.jpg');
+}
+
+html[data-theme='dark'] .task-home .task-header {
+  border-bottom-color: #2d4142;
+  background: rgb(13 29 31 / 96%);
+}
+
+html[data-theme='dark'] .task-home .community-brand strong,
+html[data-theme='dark'] .task-home .community-header-nav a:not(.admin-entry-link) {
+  color: #d9e9e5;
+}
+
+html[data-theme='dark'] .task-home .community-brand small {
+  color: #a3b9b3;
+}
+
+html[data-theme='dark'] .task-home .community-header-nav a:hover,
+html[data-theme='dark'] .task-home .community-header-nav a:focus-visible {
+  background: #203538;
+}
+
+html[data-theme='dark'] .task-home .task-footer {
+  border-top-color: #314648;
+  background: #111f22;
+  color: #b6c8c3;
+}
+
+html[data-theme='dark'] .task-home .task-footer-brand strong,
+html[data-theme='dark'] .task-footer-nav h2,
+html[data-theme='dark'] .task-footer-safety h2 {
+  color: #d9e9e5;
+}
+
+html[data-theme='dark'] .task-home .task-footer-brand small,
+html[data-theme='dark'] .task-footer-about p,
+html[data-theme='dark'] .task-footer-safety p,
+html[data-theme='dark'] .task-footer-nav a,
+html[data-theme='dark'] .task-footer-bottom {
+  color: #aabbb6;
+}
+
+html[data-theme='dark'] .task-footer-bottom {
+  border-top-color: #2a3c3e;
+}
+
+html[data-theme='dark'] .public-language-switcher {
+  color: #b9cbc6;
+}
+
+html[data-theme='dark'] .public-language-switcher select,
+html[data-theme='dark'] .public-theme-toggle {
+  border-color: #3d5556;
+  background: #1a3032;
+  color: #e0eeeb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) {
+  --task-navy: #d5eae6;
+  --task-ink: #e3efed;
+  --task-muted: #adbfbb;
+  --task-teal: #8ac7bd;
+  --task-paper: #0e1b1e;
+  --task-line: #34484a;
+  background: #0e1b1e;
+  color: #e3efed;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-sidebar,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-topbar {
+  border-color: #2b4143;
+  background: #132427;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-brand,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-brand strong,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-topbar strong {
+  color: #dcebe7;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-brand small,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-side-label,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-top-kicker {
+  color: #a1b8b2;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-nav-link,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-home-link {
+  color: #bbccc7;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-nav-link:hover,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-nav-link:focus-visible,
+html[data-theme='dark']
+  .workspace-app.task-shell:not(.admin-app)
+  .workspace-nav-link[aria-current='page'] {
+  background: #203537;
+  color: #e2eeeb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-footer {
+  border-color: #2c4143;
+  background: #132427;
+  color: #b9cbc6;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell:not(.admin-app)
+  :is(
+    .resource-card,
+    .help-contact-card,
+    .report-preview-card,
+    .report-safety-panel,
+    .learning-note,
+    .help-preview-notice,
+    .report-preview-warning
+  ) {
+  border-color: #304749;
+  background: #142628;
+  color: #dce9e6;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) :is(h1, h2, h3, strong) {
+  color: #d9e9e5;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) :is(p, small, li, label) {
+  color: #b5c7c2;
+}

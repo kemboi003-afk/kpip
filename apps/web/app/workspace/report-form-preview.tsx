@@ -7,10 +7,13 @@ import {
   previewReportResponseSchema,
   syntheticReportExample,
 } from '@civicwatch/contracts';
+import type { PublicLocale } from '../public-locale';
+import { getPublicCopy } from '../public-copy';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:4000/api/v1';
 
-export function ReportFormPreview() {
+export function ReportFormPreview({ locale }: { locale: PublicLocale }) {
+  const t = getPublicCopy(locale).report;
   const [currentStep, setCurrentStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -42,7 +45,7 @@ export function ReportFormPreview() {
       sourceType: String(formData.get('sourceType') || 'Not provided'),
     });
     if (!parsedInput.success) {
-      setSubmissionError('Check the example fields and try again.');
+      setSubmissionError(t.invalid);
       return;
     }
 
@@ -55,16 +58,16 @@ export function ReportFormPreview() {
         body: JSON.stringify(parsedInput.data),
         cache: 'no-store',
       });
-      if (!response.ok) throw new Error('The local preview API is unavailable.');
+      if (!response.ok) throw new Error(t.unavailable);
 
       const parsedResponse = previewReportResponseSchema.safeParse(await response.json());
       if (!parsedResponse.success) {
-        throw new Error('The local preview API returned an invalid response.');
+        throw new Error(t.invalidResponse);
       }
       setPreviewReference(parsedResponse.data.report.reference);
       setSubmitted(true);
     } catch {
-      setSubmissionError('The report could not be received. Please try again.');
+      setSubmissionError(t.failed);
     } finally {
       setIsSubmitting(false);
     }
@@ -116,37 +119,31 @@ export function ReportFormPreview() {
 
   return (
     <div className="report-preview-layout">
-      <aside className="report-safety-panel" aria-label="Before you start">
+      <aside className="report-safety-panel" aria-label={t.beforeStart}>
         <span className="report-safety-symbol" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
             <path d="M16 4.5 27 25H5L16 4.5Z" />
             <path d="M16 12v6M16 21.5v.1" />
           </svg>
         </span>
-        <span className="workspace-eyebrow">YOUR SAFETY COMES FIRST</span>
-        <h2>Share only what is safe to share.</h2>
+        <span className="workspace-eyebrow">{t.safetyEyebrow}</span>
+        <h2>{t.safetyHeading}</h2>
         <ul>
-          <li>Do not go closer to an incident or put anyone at risk to gather details.</li>
-          <li>Leave out names, phone numbers, exact addresses and identifying details.</li>
-          <li>Do not gather or upload photos or evidence.</li>
+          {t.safetyBullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
         </ul>
         <a className="report-emergency-link" href="/workspace/help">
-          Need urgent help? View official contacts <span aria-hidden="true">↗</span>
+          {t.urgentLink} <span aria-hidden="true">↗</span>
         </a>
       </aside>
 
       <section className="report-preview-card" aria-labelledby="report-form-heading">
         <div className="report-preview-warning" role="note">
           <strong>
-            {process.env.NODE_ENV === 'development'
-              ? 'Development mode · fictional details only'
-              : 'Submissions are not connected'}
+            {process.env.NODE_ENV === 'development' ? t.devWarningTitle : t.prodWarningTitle}
           </strong>
-          <p>
-            {process.env.NODE_ENV === 'development'
-              ? 'Example reports appear in the admin queue for this session and clear when the local service restarts.'
-              : 'Nothing entered here is sent or stored.'}
-          </p>
+          <p>{process.env.NODE_ENV === 'development' ? t.devWarning : t.prodWarning}</p>
         </div>
 
         <form
@@ -160,16 +157,16 @@ export function ReportFormPreview() {
         >
           <div className="report-form-heading">
             <div>
-              <span className="workspace-eyebrow">COMMUNITY REPORT</span>
-              <h2 id="report-form-heading">What happened?</h2>
+              <span className="workspace-eyebrow">{t.eyebrow}</span>
+              <h2 id="report-form-heading">{t.heading}</h2>
             </div>
             <span className="report-required-note">
-              <i aria-hidden="true">*</i> Required
+              <i aria-hidden="true">*</i> {t.required}
             </span>
           </div>
 
-          <ol className="report-progress" aria-label="Report steps">
-            {['Details', 'Location', 'What happened'].map((label, index) => (
+          <ol className="report-progress" aria-label={t.steps.join(', ')}>
+            {t.steps.map((label, index) => (
               <li aria-current={currentStep === index + 1 ? 'step' : undefined} key={label}>
                 <span>{index + 1}</span>
                 {label}
@@ -183,7 +180,7 @@ export function ReportFormPreview() {
               onClick={(event) => fillSyntheticExample(event.currentTarget.form)}
               type="button"
             >
-              Fill example report
+              {t.fillExample}
             </button>
           )}
 
@@ -193,42 +190,48 @@ export function ReportFormPreview() {
             hidden={currentStep !== 1}
           >
             <legend>
-              <span>01</span> Incident details
+              <span>01</span> {t.incidentDetails}
             </legend>
             <div className="report-field-grid">
               <label className="preview-field">
-                Type of concern{' '}
+                {t.concernType}{' '}
                 <span className="required-mark" aria-hidden="true">
                   *
                 </span>
                 <select defaultValue="" name="category" required>
                   <option value="" disabled>
-                    Choose the closest category
+                    {t.chooseCategory}
                   </option>
-                  <option>Armed conflict or battle</option>
-                  <option>Violence against civilians</option>
-                  <option>Protest or demonstration</option>
-                  <option>Riot or violent public disorder</option>
-                  <option>Election-related violence</option>
-                  <option>Communal or intercommunal conflict</option>
-                  <option>Political intimidation or violence</option>
-                  <option>Hate speech or incitement-related concern</option>
-                  <option>Explosion or remote violence</option>
-                  <option>Other peace or safety concern</option>
-                  <option>Not sure</option>
+                  {[
+                    'Armed conflict or battle',
+                    'Violence against civilians',
+                    'Protest or demonstration',
+                    'Riot or violent public disorder',
+                    'Election-related violence',
+                    'Communal or intercommunal conflict',
+                    'Political intimidation or violence',
+                    'Hate speech or incitement-related concern',
+                    'Explosion or remote violence',
+                    'Other peace or safety concern',
+                    'Not sure',
+                  ].map((value, index) => (
+                    <option key={value} value={value}>
+                      {t.categories[index]}
+                    </option>
+                  ))}
                 </select>
-                <small>A category is a starting point for review, not a verified finding.</small>
+                <small>{t.categoryNote}</small>
               </label>
 
               <label className="preview-field">
-                Approximate date <span className="optional-mark">Optional</span>
+                {t.date} <span className="optional-mark">{t.optional}</span>
                 <input name="approximateDate" type="date" />
-                <small>An estimate is fine. Leave blank if you are unsure.</small>
+                <small>{t.dateNote}</small>
               </label>
               <label className="preview-field">
-                Approximate time <span className="optional-mark">Optional</span>
+                {t.time} <span className="optional-mark">{t.optional}</span>
                 <input name="approximateTime" type="time" />
-                <small>Use local time if known. Leave blank if you are unsure.</small>
+                <small>{t.timeNote}</small>
               </label>
             </div>
           </fieldset>
@@ -240,7 +243,7 @@ export function ReportFormPreview() {
                 onClick={(event) => advanceStep(event.currentTarget.form!)}
                 type="button"
               >
-                Continue <span aria-hidden="true">→</span>
+                {t.continue} <span aria-hidden="true">→</span>
               </button>
             </div>
           )}
@@ -251,38 +254,35 @@ export function ReportFormPreview() {
             hidden={currentStep !== 2}
           >
             <legend>
-              <span>02</span> General location
+              <span>02</span> {t.generalLocation}
             </legend>
             <label className="preview-field">
-              Broad area{' '}
+              {t.broadArea}{' '}
               <span className="required-mark" aria-hidden="true">
                 *
               </span>
               <input
                 maxLength={80}
                 name="broadArea"
-                placeholder="Example: a sub-county or broad neighbourhood"
+                placeholder={t.broadAreaPlaceholder}
                 required
                 type="text"
               />
-              <small>
-                GPS is not requested. Do not include a street address, precise landmark, or a
-                person’s location.
-              </small>
+              <small>{t.locationNote}</small>
             </label>
           </fieldset>
 
           {currentStep === 2 && (
             <div className="report-step-actions">
               <button className="report-step-back" onClick={() => setCurrentStep(1)} type="button">
-                ← Back
+                ← {t.back}
               </button>
               <button
                 className="report-step-next"
                 onClick={(event) => advanceStep(event.currentTarget.form!)}
                 type="button"
               >
-                Continue <span aria-hidden="true">→</span>
+                {t.continue} <span aria-hidden="true">→</span>
               </button>
             </div>
           )}
@@ -293,36 +293,39 @@ export function ReportFormPreview() {
             hidden={currentStep !== 3}
           >
             <legend>
-              <span>03</span> What you know
+              <span>03</span> {t.whatYouKnow}
             </legend>
             <label className="preview-field">
-              Describe what happened{' '}
+              {t.describe}{' '}
               <span className="required-mark" aria-hidden="true">
                 *
               </span>
               <textarea
                 maxLength={800}
                 name="description"
-                placeholder="Use a fictional example. Describe observable actions; leave out names and claims you cannot verify."
+                placeholder={t.descriptionPlaceholder}
                 required
                 rows={5}
               />
-              <small>
-                Keep it brief. Do not identify people or communities, or include sensitive personal
-                details.
-              </small>
+              <small>{t.descriptionNote}</small>
             </label>
 
             <label className="preview-field">
-              How did you learn about this? <span className="optional-mark">Optional</span>
+              {t.sourceQuestion} <span className="optional-mark">{t.optional}</span>
               <select defaultValue="" name="sourceType">
-                <option value="">Choose an option</option>
-                <option>I observed it directly</option>
-                <option>I heard about it from someone</option>
-                <option>A public source reported it</option>
-                <option>Not sure / prefer not to say</option>
+                <option value="">{t.chooseOption}</option>
+                {[
+                  'I observed it directly',
+                  'I heard about it from someone',
+                  'A public source reported it',
+                  'Not sure / prefer not to say',
+                ].map((value, index) => (
+                  <option key={value} value={value}>
+                    {t.sources[index]}
+                  </option>
+                ))}
               </select>
-              <small>Do not include the name or contact details of a source.</small>
+              <small>{t.sourceNote}</small>
             </label>
           </fieldset>
 
@@ -330,7 +333,7 @@ export function ReportFormPreview() {
             <div className="report-step-panel" data-step="3">
               <label className="preview-consent report-preview-acknowledgement">
                 <input name="fictionalOnly" required type="checkbox" value="true" />
-                <span>I confirm these details are fictional.</span>
+                <span>{t.confirmation}</span>
               </label>
 
               <div className="report-step-actions">
@@ -339,14 +342,14 @@ export function ReportFormPreview() {
                   onClick={() => setCurrentStep(2)}
                   type="button"
                 >
-                  ← Back
+                  ← {t.back}
                 </button>
                 <button
                   className="preview-submit"
                   disabled={submitted || isSubmitting}
                   type="submit"
                 >
-                  {process.env.NODE_ENV === 'development' ? 'Send example report' : 'Finish form'}{' '}
+                  {process.env.NODE_ENV === 'development' ? t.sendExample : t.finish}{' '}
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
@@ -361,11 +364,11 @@ export function ReportFormPreview() {
             <p className="preview-submit-result" role="status">
               {previewReference ? (
                 <>
-                  Example report {previewReference} was received and is visible in the analyst queue
-                  for this session. <Link href="/admin/reports">Open the admin queue</Link>
+                  {t.received} {previewReference} {t.receivedTail}{' '}
+                  <Link href="/admin/reports">{t.openQueue}</Link>
                 </>
               ) : (
-                'No report was sent.'
+                t.nothingSent
               )}
             </p>
           )}
