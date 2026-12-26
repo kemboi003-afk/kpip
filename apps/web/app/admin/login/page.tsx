@@ -20,22 +20,15 @@ export default function AdminLoginPage() {
       />
       <div className="admin-login-scrim" aria-hidden="true" />
 
-      <Link className="admin-login-brand" href="/" aria-label="CivicWatch home">
-        <span className="admin-login-mark" aria-hidden="true">
-          C
-        </span>
-        <span>
-          <strong>CivicWatch</strong>
-          <small>ADMINISTRATION</small>
-        </span>
-      </Link>
-
       <section className="admin-login-card" aria-labelledby="admin-login-heading">
-        <span className="admin-login-eyebrow">ANALYST WORKSPACE</span>
-        <h1 id="admin-login-heading">Welcome back.</h1>
-        <p className="admin-login-intro">
-          Admin access is available through a protected Vercel preview for now.
-        </p>
+        <Link className="admin-login-brand" href="/" aria-label="CivicWatch home">
+          <span className="admin-login-mark" aria-hidden="true">
+            C
+          </span>
+          <strong>CivicWatch</strong>
+        </Link>
+        <h1 id="admin-login-heading">Staff Login</h1>
+        <p className="admin-login-intro">Sign in to your CivicWatch analyst workspace.</p>
 
         <div className="admin-login-fields" aria-describedby="admin-login-status">
           <label>
@@ -59,21 +52,18 @@ export default function AdminLoginPage() {
             />
           </label>
           <button className="admin-login-submit" disabled type="button">
-            Staff sign-in coming later
+            Sign In
           </button>
         </div>
 
         <p className="admin-login-status" id="admin-login-status" role="status">
-          This form does not send or store credentials. Use your Vercel account to open the
-          protected preview; staff-number sign-in can be added when the identity system is ready.
+          Temporary access uses your Vercel account on the protected preview.
         </p>
 
         <Link className="admin-login-back" href="/">
-          <span aria-hidden="true">←</span> Back to CivicWatch
+          Back to CivicWatch
         </Link>
       </section>
-
-      <p className="admin-login-footer">PEOPLE · DIGNITY · POSSIBILITY</p>
     </main>
   );
 }
