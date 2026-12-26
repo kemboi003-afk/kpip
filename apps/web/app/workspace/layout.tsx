@@ -28,14 +28,10 @@ export default function WorkspaceLayout({ children }: Readonly<{ children: React
             <span className="workspace-top-kicker">CIVICWATCH · COMMUNITY SAFETY</span>
             <strong>Community services</strong>
           </div>
-          <span className="preview-pill">
-            <i /> Illustrative preview · no live data
-          </span>
         </header>
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer">
           <span>PEOPLE · DIGNITY · POSSIBILITY</span>
-          <span>Prototype screens · no records are stored or submitted</span>
           <details className="photo-credits workspace-photo-credits">
             <summary>Photo credits</summary>
             <div>

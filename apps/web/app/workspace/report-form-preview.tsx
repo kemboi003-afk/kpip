@@ -7,7 +7,6 @@ import {
   previewReportResponseSchema,
   syntheticReportExample,
 } from '@civicwatch/contracts';
-import { SyntheticMapPreview } from './synthetic-map-preview';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://127.0.0.1:4000/api/v1';
 
@@ -37,6 +36,7 @@ export function ReportFormPreview() {
       fictionalOnly: formData.get('fictionalOnly') === 'true',
       category: String(formData.get('category') ?? ''),
       approximateDate: String(formData.get('approximateDate') ?? ''),
+      approximateTime: String(formData.get('approximateTime') ?? ''),
       broadArea: String(formData.get('broadArea') ?? ''),
       description: String(formData.get('description') ?? ''),
       sourceType: String(formData.get('sourceType') || 'Not provided'),
@@ -64,7 +64,7 @@ export function ReportFormPreview() {
       setPreviewReference(parsedResponse.data.report.reference);
       setSubmitted(true);
     } catch {
-      setSubmissionError('Could not reach the local preview API. Start the API and try again.');
+      setSubmissionError('The report could not be received. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -92,6 +92,7 @@ export function ReportFormPreview() {
     const values = {
       category: syntheticReportExample.category,
       approximateDate: syntheticReportExample.approximateDate,
+      approximateTime: syntheticReportExample.approximateTime,
       broadArea: syntheticReportExample.broadArea,
       description: syntheticReportExample.description,
       sourceType: syntheticReportExample.sourceType,
@@ -127,13 +128,8 @@ export function ReportFormPreview() {
         <ul>
           <li>Do not go closer to an incident or put anyone at risk to gather details.</li>
           <li>Leave out names, phone numbers, exact addresses and identifying details.</li>
-          <li>No photo or evidence is needed for this preview.</li>
+          <li>Do not gather or upload photos or evidence.</li>
         </ul>
-        <p className="report-safety-footnote">
-          {process.env.NODE_ENV === 'development'
-            ? 'This prototype sends fictional examples only to the local development API.'
-            : 'This public preview is client-only. It does not send or save a report.'}
-        </p>
         <a className="report-emergency-link" href="/workspace/help">
           Need urgent help? View official contacts <span aria-hidden="true">↗</span>
         </a>
@@ -143,13 +139,13 @@ export function ReportFormPreview() {
         <div className="report-preview-warning" role="note">
           <strong>
             {process.env.NODE_ENV === 'development'
-              ? 'Development preview — fictional details only'
-              : 'Demo preview — fictional details only'}
+              ? 'Development mode · fictional details only'
+              : 'Submissions are not connected'}
           </strong>
           <p>
             {process.env.NODE_ENV === 'development'
-              ? 'Nothing is sent outside this computer or saved to disk. Preview entries appear in the admin queue until the local API restarts.'
-              : 'This is a client-only demonstration. No entry is sent or saved.'}
+              ? 'Example reports appear in the admin queue for this session and clear when the local service restarts.'
+              : 'Nothing entered here is sent or stored.'}
           </p>
         </div>
 
@@ -164,7 +160,7 @@ export function ReportFormPreview() {
         >
           <div className="report-form-heading">
             <div>
-              <span className="workspace-eyebrow">INCIDENT REPORT / PREVIEW</span>
+              <span className="workspace-eyebrow">COMMUNITY REPORT</span>
               <h2 id="report-form-heading">What happened?</h2>
             </div>
             <span className="report-required-note">
@@ -172,7 +168,7 @@ export function ReportFormPreview() {
             </span>
           </div>
 
-          <ol className="report-progress" aria-label="Report preview steps">
+          <ol className="report-progress" aria-label="Report steps">
             {['Details', 'Location', 'What happened'].map((label, index) => (
               <li aria-current={currentStep === index + 1 ? 'step' : undefined} key={label}>
                 <span>{index + 1}</span>
@@ -181,13 +177,15 @@ export function ReportFormPreview() {
             ))}
           </ol>
 
-          <button
-            className="preview-sample-button"
-            onClick={(event) => fillSyntheticExample(event.currentTarget.form)}
-            type="button"
-          >
-            Fill with the synthetic example
-          </button>
+          {process.env.NODE_ENV === 'development' && (
+            <button
+              className="preview-sample-button"
+              onClick={(event) => fillSyntheticExample(event.currentTarget.form)}
+              type="button"
+            >
+              Fill example report
+            </button>
+          )}
 
           <fieldset
             className="report-form-section report-step-panel"
@@ -226,6 +224,11 @@ export function ReportFormPreview() {
                 Approximate date <span className="optional-mark">Optional</span>
                 <input name="approximateDate" type="date" />
                 <small>An estimate is fine. Leave blank if you are unsure.</small>
+              </label>
+              <label className="preview-field">
+                Approximate time <span className="optional-mark">Optional</span>
+                <input name="approximateTime" type="time" />
+                <small>Use local time if known. Leave blank if you are unsure.</small>
               </label>
             </div>
           </fieldset>
@@ -267,7 +270,6 @@ export function ReportFormPreview() {
                 person’s location.
               </small>
             </label>
-            <SyntheticMapPreview />
           </fieldset>
 
           {currentStep === 2 && (
@@ -328,9 +330,7 @@ export function ReportFormPreview() {
             <div className="report-step-panel" data-step="3">
               <label className="preview-consent report-preview-acknowledgement">
                 <input name="fictionalOnly" required type="checkbox" value="true" />
-                <span>
-                  I am using fictional details and understand this preview is a demonstration only.
-                </span>
+                <span>I confirm these details are fictional.</span>
               </label>
 
               <div className="report-step-actions">
@@ -346,7 +346,8 @@ export function ReportFormPreview() {
                   disabled={submitted || isSubmitting}
                   type="submit"
                 >
-                  Preview this fictional entry <span aria-hidden="true">→</span>
+                  {process.env.NODE_ENV === 'development' ? 'Send example report' : 'Finish form'}{' '}
+                  <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
@@ -360,12 +361,11 @@ export function ReportFormPreview() {
             <p className="preview-submit-result" role="status">
               {previewReference ? (
                 <>
-                  Preview {previewReference} is visible in the admin queue while the local API is
-                  running. It exists in API process memory only; nothing is saved to disk.{' '}
-                  <Link href="/admin/reports">Open the admin preview</Link>
+                  Example report {previewReference} was received and is visible in the analyst queue
+                  for this session. <Link href="/admin/reports">Open the admin queue</Link>
                 </>
               ) : (
-                'Preview complete. No entry was created.'
+                'No report was sent.'
               )}
             </p>
           )}

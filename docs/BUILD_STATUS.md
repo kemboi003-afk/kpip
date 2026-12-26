@@ -1,12 +1,14 @@
 # Build status
 
-Updated: 2026-12-09
+Updated: 2026-12-26
 
 ## Current stage
 
 Stage 2 - database and identity foundation (in progress).
 
 ## Completed
+
+- Admin provides an overview, community report queue, report analytics, incident assessment and verification review. Every data view reads the same community report submissions. Analytics count submitted reports by category, broad area and receipt date; they are not labeled as verified insecurity hotspots. The API no longer inserts a standalone sample. System/offline indicators and the decorative non-geographic sample map are removed. The community form captures approximate event date/time and broad area, but no coordinates. Development submissions remain in API memory and require the development API.
 
 - Inspected the workspace; it contained no application code and was not a Git repository.
 - Initialized a local Git repository and created the pnpm workspace structure and lockfile.
@@ -36,6 +38,8 @@ Stage 2 - database and identity foundation (in progress).
 - Checked the external help resources on 2026-11-30: [IFRC first-aid learning](https://www.ifrc.org/our-work/health-and-care/first-aid), [National Police Service emergency contacts](https://nationalpolice.go.ke/sites/default/files/2026-11/NPS%20Handbook_2026_Email_Complete.pdf), and [Ministry of Health emergency helplines](https://health.go.ke/sites/default/files/2026-04/MoH%20Daily_%202%20April%202026.pdf).
 
 ## Checks run
+
+- Community/admin alignment: API and web production builds passed. A development submission using the community form contract appeared with the same reference in the report queue and with matching area/category counts in Analytics; restarting the API cleared its in-memory queue. Admin routes have no system/offline labels. No tests were run.
 
 - Shared report-preview update: focused Prettier formatting, web ESLint, and web TypeScript checks passed. The dev server returned HTTP 200 for `/workspace/report`, `/admin/reports`, `/workspace`, and `/`; the community and admin HTML both contain the matching `DEMO-R-001` example. No tests or production build were run.
 - Backend demo integration: shared contracts and database packages built, Nest API build and API/web/contracts lint/type checks passed. The API dev server compiled with zero errors; `GET /api/v1/dev/preview-reports` returned HTTP 200 with `DEMO-R-001`, and the report/admin pages returned HTTP 200. No tests or production web build were run.

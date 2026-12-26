@@ -1056,119 +1056,6 @@ h2,
   font-size: 11px;
   line-height: 1.5;
 }
-.report-map-preview {
-  overflow: hidden;
-  margin: 19px 0 0;
-  border: 1px solid #d5e0d9;
-  border-radius: 8px;
-  background: #f5f8f3;
-}
-.report-map-preview figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-bottom: 1px solid #dce6de;
-}
-.report-map-preview figcaption > span:first-child {
-  display: grid;
-  gap: 2px;
-}
-.report-map-preview figcaption strong {
-  color: #274a47;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 15px;
-  font-weight: 500;
-}
-.report-map-preview figcaption small {
-  color: #75847c;
-  font-size: 10px;
-}
-.report-map-preview-badge {
-  padding: 5px 8px;
-  border: 1px solid #d9c8a8;
-  border-radius: 999px;
-  background: #fbf6e9;
-  color: #79623a;
-  font-size: 8px;
-  font-weight: 750;
-  letter-spacing: 0.09em;
-  white-space: nowrap;
-}
-.report-map-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 245px;
-}
-.report-map-road {
-  fill: none;
-  stroke: #fffefa;
-  stroke-linecap: round;
-  stroke-width: 12;
-}
-.report-map-road-small {
-  stroke-width: 7;
-}
-.report-map-block {
-  fill: #dfe9df;
-  opacity: 0.68;
-}
-.report-map-cluster {
-  fill: #dbb18f;
-  opacity: 0.46;
-}
-.report-map-cluster-secondary {
-  fill: #c9a77e;
-  opacity: 0.4;
-}
-.report-map-point {
-  fill: #7e5d43;
-  stroke: #fffefa;
-  stroke-width: 3;
-}
-.report-map-art text {
-  fill: #637970;
-  font-family: Inter, 'Segoe UI', Arial, sans-serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-}
-.report-map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  padding: 0 14px 9px;
-  color: #5b6f68;
-  font-size: 10px;
-}
-.report-map-legend > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.report-map-legend i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-}
-.report-map-legend-point {
-  border-radius: 50%;
-  background: #7e5d43;
-}
-.report-map-legend-cluster {
-  border-radius: 50%;
-  background: #d7af8c;
-}
-.report-map-preview > p {
-  margin: 0;
-  padding: 9px 14px 11px;
-  border-top: 1px solid #e0e8df;
-  color: #677972;
-  font-size: 10px;
-  line-height: 1.5;
-}
 .report-preview-acknowledgement {
   margin-top: 5px;
   padding: 14px;
@@ -1258,15 +1145,6 @@ h2,
   }
   .report-form-section {
     padding: 17px 0;
-  }
-  .report-map-preview-badge {
-    max-width: 115px;
-    text-align: center;
-    white-space: normal;
-  }
-  .report-map-legend {
-    gap: 8px 12px;
-    font-size: 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

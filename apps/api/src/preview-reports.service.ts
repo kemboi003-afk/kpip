@@ -1,15 +1,11 @@
 import { HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
-import {
-  syntheticReportExample,
-  type PreviewReport,
-  type PreviewReportInput,
-} from '@civicwatch/contracts';
+import type { PreviewReport, PreviewReportInput } from '@civicwatch/contracts';
 import { loadRuntimeConfig } from './config.js';
 
 @Injectable()
 export class PreviewReportsService {
   private readonly enabled = loadRuntimeConfig().nodeEnv === 'development';
-  private readonly reports: PreviewReport[] = this.enabled ? [{ ...syntheticReportExample }] : [];
+  private readonly reports: PreviewReport[] = [];
   private nextReference = 0;
 
   list(): PreviewReport[] {
@@ -28,8 +24,8 @@ export class PreviewReportsService {
     this.nextReference += 1;
     const report: PreviewReport = {
       ...input,
-      reference: `PREVIEW-${String(this.nextReference).padStart(3, '0')}`,
-      origin: 'Development API memory',
+      reference: `RPT-${String(this.nextReference).padStart(6, '0')}`,
+      receivedAt: new Date().toISOString(),
     };
     this.reports.push(report);
     return { ...report };

@@ -11,7 +11,7 @@ const taskPaths = [
   {
     number: '02',
     label: 'Report a concern',
-    detail: 'Use the fictional report preview',
+    detail: 'Share a concern for analyst review',
     href: '/workspace/report',
     tone: 'report',
   },

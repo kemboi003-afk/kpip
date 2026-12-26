@@ -2,41 +2,30 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { workspaceModules } from './modules';
 
 export function AdminNavigation() {
   const pathname = usePathname();
+  const links = [
+    { href: '/admin', label: 'Overview' },
+    { href: '/admin/reports', label: 'Community reports' },
+    { href: '/admin/analytics', label: 'Analytics' },
+    { href: '/admin/incidents', label: 'Incident assessment' },
+    { href: '/admin/verification', label: 'Verification review' },
+  ];
 
   return (
-    <>
-      <nav className="workspace-nav workspace-quick-nav" aria-label="Admin overview">
+    <nav className="workspace-nav admin-module-nav" aria-label="Analyst workflow">
+      {links.map((item, index) => (
         <Link
-          aria-current={
-            pathname === '/admin' || pathname === '/admin/dashboard' ? 'page' : undefined
-          }
+          aria-current={pathname === item.href ? 'page' : undefined}
           className="workspace-nav-link"
-          href="/admin"
+          href={item.href}
+          key={item.href}
         >
-          <span>Overview</span>
+          <span className="workspace-nav-number">{String(index + 1).padStart(2, '0')}</span>
+          <span>{item.label}</span>
         </Link>
-      </nav>
-      <div className="workspace-side-label admin-modules-label">ANALYST WORKFLOW</div>
-      <nav className="workspace-nav admin-module-nav" aria-label="Community data workflow">
-        {workspaceModules.map((module, index) => {
-          const href = `/admin/${module.slug}`;
-          return (
-            <Link
-              aria-current={pathname === href ? 'page' : undefined}
-              className="workspace-nav-link"
-              href={href}
-              key={module.slug}
-            >
-              <span className="workspace-nav-number">{String(index + 1).padStart(2, '0')}</span>
-              <span>{module.shortName}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </>
+      ))}
+    </nav>
   );
 }

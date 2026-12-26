@@ -1623,3 +1623,135 @@
     margin-left: 0;
   }
 }
+
+.workspace-app.task-shell.admin-app .admin-data-overview {
+  display: grid;
+  gap: 16px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric,
+.workspace-app.task-shell.admin-app .admin-data-breakdown {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric {
+  display: grid;
+  gap: 8px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric > span {
+  color: #71827b;
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric strong {
+  color: var(--task-navy);
+  font-size: 28px;
+  font-weight: 720;
+  line-height: 1;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar-list li > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--task-navy);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar-list strong {
+  flex: none;
+  color: #526e60;
+  font-size: 11px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf1ee;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #719582;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-empty,
+.workspace-app.task-shell.admin-app .admin-module-lead {
+  color: var(--task-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-empty {
+  margin: 16px 0 0;
+}
+
+.workspace-app.task-shell.admin-app .admin-module-lead {
+  margin: 0 0 14px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-analysis-note {
+  margin: -8px 0 0;
+  color: #667970;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.workspace-app.task-shell.admin-app .admin-cell-detail {
+  display: block;
+  min-width: 180px;
+  max-width: 390px;
+  margin-top: 4px;
+  color: #71817a;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .workspace-app.task-shell.admin-app .admin-data-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace-app.task-shell.admin-app .admin-data-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -56,7 +56,7 @@ export default function HomePage() {
       <main className="task-front-door">
         <section className="task-hero" aria-labelledby="task-heading">
           <div className="task-hero-copy">
-            <span className="task-kicker">NAIROBI COMMUNITY RESOURCE</span>
+            <span className="task-kicker">COMMUNITY PEACE &amp; SAFETY RESOURCE</span>
             <h1 id="task-heading">What do you need right now?</h1>
             <p>
               Choose the next step. CivicWatch does not receive emergency calls or send responders.

@@ -1,23 +1,23 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { PreviewReport } from '@civicwatch/contracts';
 
-type ReportState = 'all' | 'synthetic' | 'session';
+function formatReceivedAt(value: string): string {
+  return new Intl.DateTimeFormat('en-KE', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Africa/Nairobi',
+  }).format(new Date(value));
+}
 
 export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
   const [query, setQuery] = useState('');
-  const [state, setState] = useState<ReportState>('all');
 
   const filteredReports = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
     return reports.filter((report) => {
-      const matchesState =
-        state === 'all' ||
-        (state === 'synthetic' && report.origin === 'Synthetic example') ||
-        (state === 'session' && report.origin === 'Development API memory');
       const searchable = [
         report.reference,
         report.category,
@@ -28,9 +28,9 @@ export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
         .join(' ')
         .toLowerCase();
 
-      return matchesState && (!normalizedQuery || searchable.includes(normalizedQuery));
+      return !normalizedQuery || searchable.includes(normalizedQuery);
     });
-  }, [query, reports, state]);
+  }, [query, reports]);
 
   return (
     <>
@@ -44,17 +44,6 @@ export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
             value={query}
           />
         </label>
-        <label>
-          <span>Review state</span>
-          <select
-            onChange={(event) => setState(event.currentTarget.value as ReportState)}
-            value={state}
-          >
-            <option value="all">All previews</option>
-            <option value="synthetic">Synthetic examples</option>
-            <option value="session">Needs review</option>
-          </select>
-        </label>
         <span className="admin-queue-count" aria-live="polite">
           {filteredReports.length} of {reports.length} reports
         </span>
@@ -67,12 +56,12 @@ export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
               <tr>
                 <th scope="col">Reference</th>
                 <th scope="col">Category</th>
-                <th scope="col">Approx. date</th>
+                <th scope="col">Event date / time</th>
                 <th scope="col">Broad area</th>
                 <th scope="col">Description</th>
                 <th scope="col">Source</th>
-                <th scope="col">State</th>
-                <th scope="col">Review</th>
+                <th scope="col">Received</th>
+                <th scope="col">Review state</th>
               </tr>
             </thead>
             <tbody>
@@ -80,25 +69,18 @@ export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
                 <tr key={report.reference}>
                   <th scope="row">{report.reference}</th>
                   <td>{report.category}</td>
-                  <td>{report.approximateDate || 'Not provided'}</td>
+                  <td>
+                    {report.approximateDate || 'Date not provided'}
+                    {report.approximateTime
+                      ? ` · ${report.approximateTime}`
+                      : ' · time not provided'}
+                  </td>
                   <td>{report.broadArea}</td>
                   <td className="admin-queue-description">{report.description}</td>
                   <td>{report.sourceType || 'Not provided'}</td>
+                  <td>{formatReceivedAt(report.receivedAt)}</td>
                   <td>
-                    <span
-                      className={
-                        report.origin === 'Synthetic example'
-                          ? 'queue-stage queue-stage-new'
-                          : 'queue-stage'
-                      }
-                    >
-                      {report.origin === 'Synthetic example' ? 'Synthetic example' : 'Needs review'}
-                    </span>
-                  </td>
-                  <td>
-                    <Link className="queue-review-link" href="/admin/incidents">
-                      Open workflow
-                    </Link>
+                    <span className="queue-stage">Received</span>
                   </td>
                 </tr>
               ))}
@@ -106,7 +88,11 @@ export function ReportQueueTable({ reports }: { reports: PreviewReport[] }) {
           </table>
         </div>
       ) : (
-        <p className="admin-queue-empty">No reports match the current filters.</p>
+        <p className="admin-queue-empty">
+          {query
+            ? 'No submitted reports match this search.'
+            : 'No community reports have been submitted.'}
+        </p>
       )}
     </>
   );

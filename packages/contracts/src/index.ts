@@ -32,11 +32,16 @@ const approximateDateSchema = z
     return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
   }, 'Use a valid calendar date or leave the date blank');
 
+const approximateTimeSchema = z
+  .string()
+  .regex(/^$|^([01]\d|2[0-3]):[0-5]\d$/, 'Use a local time or leave the time blank');
+
 export const previewReportInputSchema = z
   .object({
     fictionalOnly: z.literal(true),
     category: z.enum(previewReportCategories),
     approximateDate: approximateDateSchema.default(''),
+    approximateTime: approximateTimeSchema.default(''),
     broadArea: z.string().trim().min(2).max(80),
     description: z.string().trim().min(5).max(800),
     sourceType: z.enum(previewSourceTypes).default('Not provided'),
@@ -45,7 +50,7 @@ export const previewReportInputSchema = z
 
 export const previewReportSchema = previewReportInputSchema.extend({
   reference: z.string().min(1).max(40),
-  origin: z.enum(['Synthetic example', 'Development API memory']),
+  receivedAt: z.string().datetime(),
 });
 
 export const previewReportsResponseSchema = z
@@ -70,11 +75,12 @@ export const syntheticReportExample: PreviewReport = {
   reference: 'DEMO-R-001',
   category: 'Protest or demonstration',
   approximateDate: '2026-01-15',
+  approximateTime: '14:20',
   broadArea: 'Fictional area A',
   description:
     'Exercise only: a peaceful public demonstration in a fictional area ended early after heavy rain. No violence or injuries are part of this scenario.',
   sourceType: 'I observed it directly',
-  origin: 'Synthetic example',
+  receivedAt: '2026-01-15T11:05:00.000Z',
 };
 
 export const apiHealthSchema = z.object({
