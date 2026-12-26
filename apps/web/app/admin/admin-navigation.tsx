@@ -20,7 +20,7 @@ export function AdminNavigation() {
           <span>Overview</span>
         </Link>
       </nav>
-      <div className="workspace-side-label admin-modules-label">COMMUNITY DATA WORKFLOW</div>
+      <div className="workspace-side-label admin-modules-label">ANALYST WORKFLOW</div>
       <nav className="workspace-nav admin-module-nav" aria-label="Community data workflow">
         {workspaceModules.map((module, index) => {
           const href = `/admin/${module.slug}`;

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
-import './core-theme.css';
+import './task-first-theme.css';
 
 export const metadata: Metadata = {
   title: 'CivicWatch | Community Safety & Peacebuilding',

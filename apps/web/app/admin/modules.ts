@@ -64,10 +64,11 @@ export type WorkspaceModule = {
 export const workspaceModules: WorkspaceModule[] = [
   {
     slug: 'reports',
-    shortName: 'Incoming reports',
-    title: 'Community report intake',
+    shortName: 'Public report intake',
+    title: 'Public report intake',
     eyebrow: 'COMMUNITY INTAKE',
-    description: 'A screening queue for reports received through approved community channels.',
+    description:
+      'A task-first queue for fictional reports submitted through the public reporting preview.',
     purpose:
       'Keep each community submission distinct from analyst conclusions and normalized incident records.',
     designedFor: 'Authorized screening staff',

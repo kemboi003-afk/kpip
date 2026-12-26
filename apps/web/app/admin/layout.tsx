@@ -6,7 +6,7 @@ import { AdminNavigation } from './admin-navigation';
 
 export default function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <div className="workspace-app admin-app">
+    <div className="workspace-app admin-app task-shell">
       <aside className="workspace-sidebar">
         <Link className="workspace-brand" href="/admin" aria-label="CivicWatch admin preview">
           <span className="workspace-brand-mark" aria-hidden="true">
@@ -26,18 +26,18 @@ export default function AdminLayout({ children }: Readonly<{ children: ReactNode
         <header className="workspace-topbar">
           <div>
             <span className="workspace-top-kicker">CIVICWATCH / ADMINISTRATION</span>
-            <strong>Administrator workspace</strong>
+            <strong>Analyst workspace</strong>
           </div>
           <span className="preview-pill admin-preview-pill">
-            <i /> Prototype only / no sign-in or live data
+            <i /> Preview mode / no live data
           </span>
           <ApiConnection />
         </header>
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer">
-          <span>ADMIN WORKSPACE / PREVIEW ONLY</span>
+          <span>ANALYST WORKSPACE / PREVIEW ONLY</span>
           <span>
-            Session previews only · no server records or administrative actions are connected
+            Session previews only · no live records or administrative actions are connected
           </span>
           <details className="photo-credits workspace-photo-credits">
             <summary>Photo credits</summary>

@@ -5,7 +5,7 @@ import { WorkspaceNavigation } from './workspace-navigation';
 
 export default function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <div className="workspace-app">
+    <div className="workspace-app task-shell">
       <aside className="workspace-sidebar">
         <Link className="workspace-brand" href="/" aria-label="CivicWatch home">
           <span className="workspace-brand-mark" aria-hidden="true">

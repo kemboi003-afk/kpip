@@ -21,6 +21,55 @@ export default async function AdminModulePage({ params }: { params: Promise<{ mo
   const index = workspaceModules.findIndex((item) => item.slug === moduleInfo.slug);
   const nextModule = workspaceModules[(index + 1) % workspaceModules.length]!;
 
+  if (moduleInfo.slug === 'reports') {
+    return (
+      <>
+        <section className="module-page-intro task-admin-intro">
+          <div className="module-page-heading">
+            <span className="workspace-eyebrow">PUBLIC REPORT INTAKE</span>
+            <h1>Public report queue</h1>
+            <p>
+              Review fictional reports submitted through the public concern preview. This is a
+              demonstration, not a live intake channel.
+            </p>
+          </div>
+        </section>
+
+        <div className="task-admin-workspace">
+          <ReportQueuePreview />
+          <aside className="task-admin-context" aria-labelledby="task-admin-context-heading">
+            <span className="workspace-eyebrow">REVIEW CONTEXT</span>
+            <h2 id="task-admin-context-heading">Keep the report separate from the conclusion</h2>
+            <ol>
+              <li>
+                <span>01</span>
+                <strong>Check safety and identifying detail</strong>
+              </li>
+              <li>
+                <span>02</span>
+                <strong>Keep the source and report distinct</strong>
+              </li>
+              <li>
+                <span>03</span>
+                <strong>Route for human verification</strong>
+              </li>
+            </ol>
+          </aside>
+        </div>
+
+        <div className="module-page-footer">
+          <span>
+            Only synthetic examples and temporary browser-session previews appear here. Nothing is
+            sent or persisted.
+          </span>
+          <Link href={`/admin/${nextModule.slug}`}>
+            Next: {nextModule.shortName} <b aria-hidden="true">-&gt;</b>
+          </Link>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <section className="module-page-intro">
@@ -34,6 +83,8 @@ export default async function AdminModulePage({ params }: { params: Promise<{ mo
             src={moduleInfo.photo.src}
             alt={moduleInfo.photo.alt}
             fill
+            fetchPriority="high"
+            loading="eager"
             sizes="(max-width: 680px) 100vw, 220px"
           />
           <figcaption>{moduleInfo.photo.caption}</figcaption>

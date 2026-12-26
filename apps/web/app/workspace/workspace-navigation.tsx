@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const communityLinks = [
-  { href: '/workspace/help', label: 'Get help now' },
-  { href: '/workspace/report', label: 'Report an incident' },
-  { href: '/workspace/learn', label: 'Learn' },
+  { href: '/workspace/help', label: 'Get urgent help' },
+  { href: '/workspace/report', label: 'Report a concern' },
+  { href: '/workspace/learn', label: 'Learn & prepare' },
 ];
 
 export function WorkspaceNavigation() {

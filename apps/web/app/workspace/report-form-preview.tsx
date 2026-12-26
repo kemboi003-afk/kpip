@@ -134,17 +134,6 @@ export function ReportFormPreview() {
             ? 'This prototype sends fictional examples only to the local development API.'
             : 'This public preview is client-only. It does not send or save a report.'}
         </p>
-        {process.env.NODE_ENV === 'development' && (
-          <div className="report-example-note">
-            <span className="synthetic-record-badge">SHARED FICTIONAL EXAMPLE</span>
-            <strong>{syntheticReportExample.reference}</strong>
-            <p>
-              {syntheticReportExample.category} · {syntheticReportExample.broadArea} ·{' '}
-              {syntheticReportExample.approximateDate}
-            </p>
-            <small>This same example appears in the admin report queue.</small>
-          </div>
-        )}
         <a className="report-emergency-link" href="/workspace/help">
           Need urgent help? View official contacts <span aria-hidden="true">↗</span>
         </a>

@@ -550,6 +550,71 @@
   .workspace-app .workspace-main {
     margin-left: 235px;
   }
+
+  .workspace-app .workspace-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .workspace-app .workspace-heading > p {
+    max-width: 600px;
+  }
+
+  .workspace-app .module-page-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app .module-photo {
+    width: 100%;
+    max-width: none;
+    height: 180px;
+  }
+
+  .workspace-app .report-preview-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app .report-safety-panel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 13px;
+  }
+
+  .workspace-app .report-safety-symbol {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .workspace-app .report-safety-panel h2 {
+    margin: 4px 0 0;
+    font-size: 21px;
+  }
+
+  .workspace-app .report-safety-panel ul,
+  .workspace-app .report-safety-footnote,
+  .workspace-app .report-emergency-link,
+  .workspace-app .report-example-note {
+    grid-column: 1 / -1;
+  }
+
+  .workspace-app .report-safety-panel ul {
+    margin-top: 16px;
+  }
+
+  .workspace-app .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-app .resource-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .workspace-app .workspace-topbar .preview-pill,
+  .workspace-app .workspace-topbar .service-status {
+    display: none;
+  }
 }
 
 @media (max-width: 680px) {
@@ -657,6 +722,10 @@
 
   .workspace-app .workspace-content {
     padding: 25px 17px 36px;
+  }
+
+  .workspace-app .report-example-note {
+    display: none;
   }
 }
 
