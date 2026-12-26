@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
         fill
         priority
         sizes="100vw"
-        src="/images/community-meeting.jpg"
+        src="/images/women-leadership.jpg"
       />
       <div className="admin-login-scrim" aria-hidden="true" />
 
