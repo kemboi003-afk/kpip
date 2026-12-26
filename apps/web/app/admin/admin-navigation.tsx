@@ -2,15 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { workspaceModules } from './modules';
 
 export function AdminNavigation() {
   const pathname = usePathname();
   const links = [
     { href: '/admin', label: 'Overview' },
-    { href: '/admin/reports', label: 'Community reports' },
-    { href: '/admin/analytics', label: 'Analytics' },
-    { href: '/admin/incidents', label: 'Incident assessment' },
-    { href: '/admin/verification', label: 'Verification review' },
+    ...workspaceModules
+      .filter((module) => module.slug !== 'dashboard')
+      .map((module) => ({ href: `/admin/${module.slug}`, label: module.shortName })),
+    { href: '/admin/analytics', label: 'Report analytics' },
   ];
 
   return (

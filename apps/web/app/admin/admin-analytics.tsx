@@ -44,8 +44,8 @@ function ReportBarGroup({
 }
 
 export async function AdminAnalytics() {
-  const reports = await getCommunityReports();
-  if (!reports) return null;
+  const reportResult = await getCommunityReports();
+  const reports = reportResult ?? [];
 
   const { categories, areas, receivedDates } = getReportAnalytics(reports);
 
@@ -59,26 +59,27 @@ export async function AdminAnalytics() {
       </section>
 
       <p className="admin-data-analysis-note">
-        These charts count community submissions. They do not show verified incidents or establish
-        insecurity hotspots.
+        {reportResult
+          ? 'These charts count community submissions. They do not show verified incidents or establish insecurity hotspots.'
+          : 'The report service is not connected to this deployment, so report analytics are unavailable.'}
       </p>
 
       <section className="admin-data-metrics" aria-label="Records included in these summaries">
         <article className="admin-data-metric">
           <span>Reports included</span>
-          <strong>{reports.length}</strong>
+          <strong>{reportResult ? reports.length : '—'}</strong>
         </article>
         <article className="admin-data-metric">
           <span>Categories</span>
-          <strong>{categories.length}</strong>
+          <strong>{reportResult ? categories.length : '—'}</strong>
         </article>
         <article className="admin-data-metric">
           <span>Broad areas</span>
-          <strong>{areas.length}</strong>
+          <strong>{reportResult ? areas.length : '—'}</strong>
         </article>
         <article className="admin-data-metric">
           <span>Receipt dates</span>
-          <strong>{receivedDates.length}</strong>
+          <strong>{reportResult ? receivedDates.length : '—'}</strong>
         </article>
       </section>
 

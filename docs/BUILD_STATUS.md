@@ -8,7 +8,7 @@ Stage 2 - database and identity foundation (in progress).
 
 ## Completed
 
-- Admin provides an overview, community report queue, report analytics, incident assessment and verification review. Every data view reads the same community report submissions. Analytics count submitted reports by category, broad area and receipt date; they are not labeled as verified insecurity hotspots. The API no longer inserts a standalone sample. System/offline indicators and the decorative non-geographic sample map are removed. The community form captures approximate event date/time and broad area, but no coordinates. Development submissions remain in API memory and require the development API.
+- Admin has 12 module reference screens, including the illustrative map preview at `/admin/maps`. Report, incident, verification and analytics views remain visible when no API is connected and show service availability instead of returning blank pages. The analytics count submitted reports by category, broad area and receipt date when the development API is available. The API does not insert a standalone sample. Community form submissions remain development-only and in API memory; no hosted report service or database is configured.
 
 - Inspected the workspace; it contained no application code and was not a Git repository.
 - Initialized a local Git repository and created the pnpm workspace structure and lockfile.

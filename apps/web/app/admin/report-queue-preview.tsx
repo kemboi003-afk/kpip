@@ -3,7 +3,6 @@ import { ReportQueueTable } from './report-queue-table';
 
 export async function ReportQueuePreview() {
   const reports = await getCommunityReports();
-  if (!reports) return null;
 
   return (
     <section className="admin-report-queue" aria-labelledby="report-queue-heading">
@@ -13,7 +12,11 @@ export async function ReportQueuePreview() {
           <h1 id="report-queue-heading">Reports to review</h1>
         </div>
       </div>
-      <ReportQueueTable reports={reports} />
+      {reports ? (
+        <ReportQueueTable reports={reports} />
+      ) : (
+        <p className="admin-queue-empty">The report service is not connected to this deployment.</p>
+      )}
     </section>
   );
 }
