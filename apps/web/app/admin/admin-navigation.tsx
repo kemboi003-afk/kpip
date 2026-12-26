@@ -8,10 +8,10 @@ export function AdminNavigation() {
   const pathname = usePathname();
   const links = [
     { href: '/admin', label: 'Overview' },
-    ...workspaceModules
-      .filter((module) => module.slug !== 'dashboard')
-      .map((module) => ({ href: `/admin/${module.slug}`, label: module.shortName })),
-    { href: '/admin/analytics', label: 'Report analytics' },
+    ...workspaceModules.map((module) => ({
+      href: `/admin/${module.slug}`,
+      label: module.shortName,
+    })),
   ];
 
   return (

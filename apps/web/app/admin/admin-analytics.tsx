@@ -1,25 +1,13 @@
 import { getCommunityReports } from './community-reports';
+import { AreaMapPanel } from './area-map-panel';
 import { getReportAnalytics } from './report-analytics';
 
-function ReportBarGroup({
-  title,
-  eyebrow,
-  values,
-}: {
-  title: string;
-  eyebrow: string;
-  values: [string, number][];
-}) {
+function ReportBarGroup({ title, values }: { title: string; values: [string, number][] }) {
   const maximum = values[0]?.[1] ?? 1;
 
   return (
-    <section className="admin-data-breakdown" aria-label={title}>
-      <div className="incident-panel-heading">
-        <div>
-          <span className="workspace-eyebrow">{eyebrow}</span>
-          <h2>{title}</h2>
-        </div>
-      </div>
+    <section className="admin-analysis-card">
+      <h2>{title}</h2>
       {values.length ? (
         <ul className="admin-data-bar-list">
           {values.map(([label, count]) => (
@@ -35,62 +23,66 @@ function ReportBarGroup({
           ))}
         </ul>
       ) : (
-        <p className="admin-data-empty">
-          This summary appears when community reports are submitted.
-        </p>
+        <p className="admin-data-empty">No report summary is available.</p>
       )}
     </section>
   );
 }
 
 export async function AdminAnalytics() {
-  const reportResult = await getCommunityReports();
-  const reports = reportResult ?? [];
-
-  const { categories, areas, receivedDates } = getReportAnalytics(reports);
+  const reports = await getCommunityReports();
+  const summary = getReportAnalytics(reports ?? []);
 
   return (
-    <div className="admin-data-overview">
-      <section className="workspace-heading admin-heading">
+    <div className="admin-analysis-page">
+      <header className="admin-page-heading">
         <div>
-          <span className="workspace-eyebrow">ANALYST WORKSPACE</span>
-          <h1>Report analytics</h1>
+          <span className="workspace-eyebrow">COMMUNITY REPORTS</span>
+          <h1>Areas &amp; trends</h1>
         </div>
-      </section>
+        <p>Counts reflect submitted categories, broad areas and receipt dates.</p>
+      </header>
 
-      <p className="admin-data-analysis-note">
-        {reportResult
-          ? 'These charts count community submissions. They do not show verified incidents or establish insecurity hotspots.'
-          : 'The report service is not connected to this deployment, so report analytics are unavailable.'}
-      </p>
+      {!reports && (
+        <p className="admin-service-note" role="status">
+          Report data is unavailable because the report service is not connected.
+        </p>
+      )}
 
-      <section className="admin-data-metrics" aria-label="Records included in these summaries">
+      <section className="admin-data-metrics" aria-label="Report summary">
         <article className="admin-data-metric">
-          <span>Reports included</span>
-          <strong>{reportResult ? reports.length : '—'}</strong>
+          <span>Reports</span>
+          <strong>{reports ? reports.length : '—'}</strong>
         </article>
         <article className="admin-data-metric">
           <span>Categories</span>
-          <strong>{reportResult ? categories.length : '—'}</strong>
+          <strong>{reports ? summary.categories.length : '—'}</strong>
         </article>
         <article className="admin-data-metric">
           <span>Broad areas</span>
-          <strong>{reportResult ? areas.length : '—'}</strong>
+          <strong>{reports ? summary.areas.length : '—'}</strong>
         </article>
         <article className="admin-data-metric">
           <span>Receipt dates</span>
-          <strong>{reportResult ? receivedDates.length : '—'}</strong>
+          <strong>{reports ? summary.receivedDates.length : '—'}</strong>
         </article>
       </section>
 
-      <div className="admin-data-breakdown-grid">
-        <ReportBarGroup title="By category" eyebrow="SUBMITTED REPORTS" values={categories} />
-        <ReportBarGroup title="By broad area" eyebrow="AREA AS ENTERED IN REPORTS" values={areas} />
-        <ReportBarGroup
-          title="Received over time"
-          eyebrow="RECEIPT DATE · EAST AFRICA TIME"
-          values={receivedDates}
-        />
+      <div className="admin-analysis-grid">
+        <div className="admin-analysis-charts">
+          <ReportBarGroup title="Reports by category" values={summary.categories} />
+          <ReportBarGroup title="Reports by broad area" values={summary.areas} />
+          <ReportBarGroup title="Reports over time" values={summary.receivedDates} />
+        </div>
+        <aside className="admin-map-card">
+          <div className="admin-analysis-card-heading">
+            <div>
+              <span className="workspace-eyebrow">AREA VIEW</span>
+              <h2>Reported locations</h2>
+            </div>
+          </div>
+          <AreaMapPanel />
+        </aside>
       </div>
     </div>
   );

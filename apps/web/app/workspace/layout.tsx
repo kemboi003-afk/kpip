@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { workspaceModules } from '../admin/modules';
 import { WorkspaceNavigation } from './workspace-navigation';
 
 export default function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -32,24 +31,6 @@ export default function WorkspaceLayout({ children }: Readonly<{ children: React
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer">
           <span>PEOPLE · DIGNITY · POSSIBILITY</span>
-          <details className="photo-credits workspace-photo-credits">
-            <summary>Photo credits</summary>
-            <div>
-              {workspaceModules.map((module) => (
-                <span key={module.slug}>
-                  {module.title}:{' '}
-                  <a href={module.photo.sourceUrl} target="_blank" rel="noreferrer">
-                    {module.photo.creator}
-                  </a>
-                  {' · '}
-                  <a href={module.photo.licenseUrl} target="_blank" rel="noreferrer">
-                    {module.photo.license}
-                  </a>
-                  {' · '}
-                </span>
-              ))}
-            </div>
-          </details>
         </footer>
       </div>
     </div>

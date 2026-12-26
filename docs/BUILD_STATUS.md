@@ -8,7 +8,7 @@ Stage 2 - database and identity foundation (in progress).
 
 ## Completed
 
-- Admin has 12 module reference screens, including the illustrative map preview at `/admin/maps`. Report, incident, verification and analytics views remain visible when no API is connected and show service availability instead of returning blank pages. The analytics count submitted reports by category, broad area and receipt date when the development API is available. The API does not insert a standalone sample. Community form submissions remain development-only and in API memory; no hosted report service or database is configured.
+- Admin is organized around the community report fields: Overview, Reports, Incident review, Verification, and Areas & trends. Report cards show category, approximate date/time, broad area, description, and source type. Area summaries group those submitted values; the map panel does not plot invented locations. Views show service availability when the development API is not connected. Community form submissions remain development-only and in API memory; no hosted report service or database is configured.
 
 - Inspected the workspace; it contained no application code and was not a Git repository.
 - Initialized a local Git repository and created the pnpm workspace structure and lockfile.

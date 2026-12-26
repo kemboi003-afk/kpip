@@ -6,12 +6,15 @@ export async function ReportQueuePreview() {
 
   return (
     <section className="admin-report-queue" aria-labelledby="report-queue-heading">
-      <div className="admin-queue-heading">
+      <header className="admin-page-heading">
         <div>
-          <span className="workspace-eyebrow">COMMUNITY INTAKE</span>
-          <h1 id="report-queue-heading">Reports to review</h1>
+          <span className="workspace-eyebrow">SUBMITTED DETAILS</span>
+          <h1 id="report-queue-heading">Community reports</h1>
         </div>
-      </div>
+        <p>
+          Review only the category, event time, broad area, description and source type provided.
+        </p>
+      </header>
       {reports ? (
         <ReportQueueTable reports={reports} />
       ) : (
