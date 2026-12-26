@@ -23,7 +23,7 @@ export default function AdminLoginPage() {
       <section className="admin-login-card" aria-labelledby="admin-login-heading">
         <Link className="admin-login-brand" href="/" aria-label="CivicWatch home">
           <span className="admin-login-mark" aria-hidden="true">
-            C
+            <Image alt="" height={1024} src="/images/civicwatch-logo.png" width={1536} />
           </span>
           <strong>CivicWatch</strong>
         </Link>
