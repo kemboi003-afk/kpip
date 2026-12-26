@@ -15,6 +15,7 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+apps/web/.vercel/
 
 # Local state
 data/

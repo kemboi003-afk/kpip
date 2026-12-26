@@ -76,6 +76,20 @@
   background: #edf2ef;
 }
 
+.task-home .community-header-nav .admin-entry-link {
+  border: 1px solid var(--task-coral);
+  background: var(--task-coral);
+  color: #fff;
+  font-weight: 760;
+}
+
+.task-home .community-header-nav .admin-entry-link:hover,
+.task-home .community-header-nav .admin-entry-link:focus-visible {
+  border-color: #b94f39;
+  background: #b94f39;
+  color: #fff;
+}
+
 .task-front-door {
   min-height: calc(100svh - 76px);
 }

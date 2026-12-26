@@ -50,6 +50,9 @@ export default function HomePage() {
         <nav className="community-header-nav" aria-label="Site navigation">
           <Link href="/workspace/help">Get help</Link>
           <Link href="/workspace">Community services</Link>
+          <Link className="admin-entry-link" href="/admin">
+            Admin
+          </Link>
         </nav>
       </header>
 
