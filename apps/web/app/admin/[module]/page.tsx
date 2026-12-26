@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { AdminAnalytics } from '../admin-analytics';
 import { IncidentRecords, VerificationReview } from '../admin-record-views';
 import { getCommunityReports } from '../community-reports';
@@ -12,6 +12,8 @@ export function generateStaticParams() {
 }
 
 export default async function AdminModulePage({ params }: { params: Promise<{ module: string }> }) {
+  if (process.env.VERCEL_ENV === 'production') redirect('/admin/login');
+
   const { module } = await params;
   if (module === 'maps' || module === 'analytics') return <AdminAnalytics />;
   if (module === 'reports') return <ReportQueuePreview />;

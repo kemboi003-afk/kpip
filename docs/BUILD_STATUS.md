@@ -9,6 +9,7 @@ Stage 2 - database and identity foundation (in progress).
 ## Completed
 
 - Admin is organized around the community report fields: Overview, Reports, Incident review, Verification, and Areas & trends. Report cards show category, approximate date/time, broad area, description, and source type. Area summaries group those submitted values; the map panel does not plot invented locations. Views show service availability when the development API is not connected. Community form submissions remain development-only and in API memory; no hosted report service or database is configured.
+- Added the full-screen `/admin/login` design. Until staff authentication is ready, production `/admin` routes redirect to this public information page; use a Vercel-authenticated preview for temporary admin access. The staff-number/password form does not accept or store credentials.
 
 - Inspected the workspace; it contained no application code and was not a Git repository.
 - Initialized a local Git repository and created the pnpm workspace structure and lockfile.
@@ -65,6 +66,7 @@ Stage 2 - database and identity foundation (in progress).
 ## Known gaps and risks
 
 - OIDC login and server-side authorization guards/policies are not implemented. Role/permission tables have no seeded grants, and no authentication policy is active.
+- Vercel Authentication is enabled for CIVICWATCH preview deployments. Preview access is limited to Vercel team members; public production admin routes redirect to `/admin/login`.
 - Authentication, server-enforced authorization, persistent incident/report workflows, dashboard metrics, map queries and analytics are not implemented. The report preview sends only fictional content to a loopback-only development endpoint; it does not persist entries. Real incident submissions remain disabled.
 - Photo uploads and browser location are disabled. Do not enter real incident details in the preview.
 - Hotspot analysis is not active. No incident data, authoritative boundaries, analysis methodology or public suppression rules are connected.
