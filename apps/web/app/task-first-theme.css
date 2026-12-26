@@ -2295,17 +2295,17 @@
 }
 
 .admin-login-card {
-  width: min(100%, 438px);
-  padding: clamp(25px, 5vw, 42px);
-  border: 1px solid rgb(255 255 255 / 42%);
-  border-radius: 20px;
-  background: rgb(244 248 245 / 83%);
+  width: min(100%, 376px);
+  padding: clamp(23px, 3.6vw, 32px);
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 18px;
+  background: rgb(244 248 245 / 56%);
   box-shadow:
-    0 28px 90px rgb(3 24 25 / 38%),
-    inset 0 1px 0 rgb(255 255 255 / 70%);
+    0 24px 72px rgb(3 24 25 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 82%);
   color: #173d3c;
-  -webkit-backdrop-filter: blur(22px) saturate(125%);
-  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(30px) saturate(145%);
+  backdrop-filter: blur(30px) saturate(145%);
 }
 
 .admin-login-eyebrow {
@@ -2316,16 +2316,16 @@
 }
 
 .admin-login-card h1 {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: #143b39;
-  font-size: clamp(32px, 5vw, 42px);
+  font-size: clamp(30px, 4vw, 36px);
   font-weight: 760;
   letter-spacing: -0.05em;
   line-height: 1.08;
 }
 
 .admin-login-intro {
-  margin: 11px 0 24px;
+  margin: 9px 0 19px;
   color: #58706a;
   font-size: 13px;
   line-height: 1.55;
@@ -2333,7 +2333,7 @@
 
 .admin-login-fields {
   display: grid;
-  gap: 15px;
+  gap: 12px;
 }
 
 .admin-login-fields label {
@@ -2346,8 +2346,8 @@
 
 .admin-login-fields input {
   width: 100%;
-  min-height: 48px;
-  padding: 0 13px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid rgb(63 104 94 / 24%);
   border-radius: 9px;
   background: rgb(255 255 255 / 72%);
@@ -2366,7 +2366,7 @@
 }
 
 .admin-login-submit {
-  min-height: 49px;
+  min-height: 45px;
   margin-top: 3px;
   border: 1px solid #6c8880;
   border-radius: 9px;
@@ -2384,7 +2384,7 @@
 }
 
 .admin-login-status {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   color: #5c746e;
   font-size: 10px;
   line-height: 1.6;
@@ -2396,7 +2396,7 @@
   width: fit-content;
   align-items: center;
   gap: 7px;
-  margin: 24px auto 0;
+  margin: 19px auto 0;
   color: #38675d;
   font-size: 11px;
   font-weight: 700;
