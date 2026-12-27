@@ -1,6 +1,6 @@
 # System overview
 
-KPIP is planned as one controlled platform for receiving reports, assessing sources, normalizing incidents, conducting human-reviewed analysis, coordinating authorized referrals, and producing approved research. The initial pilot geography is Nairobi County. The current web app is a responsive workspace shell with honest unavailable states. The API provides process health and a database readiness query; no report, incident, analytics or publication workflows are connected yet. The initial identity/access/audit schema and migration are implemented but have not been applied.
+CivicWatch is planned as one controlled platform for receiving reports, assessing sources, normalizing incidents, conducting human-reviewed analysis, coordinating authorized referrals, and producing approved research. The initial pilot geography is Nairobi County. The current web app is a responsive workspace shell with honest unavailable states. The API provides process health and a database readiness query; no report, incident, analytics or publication workflows are connected yet. The initial identity/access/audit schema and migration are implemented but have not been applied.
 
 ```mermaid
 flowchart LR

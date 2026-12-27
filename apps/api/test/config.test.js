@@ -29,7 +29,7 @@ test('runtime config rejects non-PostgreSQL URLs', () => {
 
 test('development config rejects non-loopback database hosts', () => {
   assert.throws(
-    () => loadRuntimeConfig({ DATABASE_URL: 'postgresql://user:pass@db.example.test/kpip' }),
+    () => loadRuntimeConfig({ DATABASE_URL: 'postgresql://user:pass@db.example.test/civicwatch' }),
     /DATABASE_URL/,
   );
 });

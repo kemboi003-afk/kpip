@@ -1,6 +1,6 @@
-# Kenya Peace Intelligence Platform
+# CivicWatch
 
-KPIP is an integrated platform for responsible collection, verification, analysis and coordination of conflict-related information. The first controlled pilot is scoped to Nairobi County. This repository is the engineering foundation; it does not imply legal status, partnerships, live data access or pilot readiness.
+CivicWatch is an integrated platform for responsible collection, verification, analysis and coordination of conflict-related information. The first controlled pilot is scoped to Nairobi County. This repository is the engineering foundation; it does not imply legal status, partnerships, live data access or pilot readiness.
 
 ## Repository status
 

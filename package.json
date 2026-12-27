@@ -1,5 +1,5 @@
 {
-  "name": "kpip",
+  "name": "civicwatch",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.18.0",
@@ -8,16 +8,16 @@
     "pnpm": "12.18.0"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @kpip/web --filter @kpip/api dev",
-    "build": "pnpm --filter @kpip/contracts build && pnpm --filter @kpip/database build && pnpm --filter @kpip/api build && pnpm --filter @kpip/web build",
+    "dev": "pnpm --parallel --filter @civicwatch/web --filter @civicwatch/api dev",
+    "build": "pnpm --filter @civicwatch/contracts build && pnpm --filter @civicwatch/database build && pnpm --filter @civicwatch/api build && pnpm --filter @civicwatch/web build",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm --filter @kpip/contracts build && pnpm --filter @kpip/database build && pnpm -r typecheck",
+    "typecheck": "pnpm --filter @civicwatch/contracts build && pnpm --filter @civicwatch/database build && pnpm -r typecheck",
     "test": "pnpm -r test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
     "db:down": "docker compose -f infrastructure/docker/docker-compose.yml down",
-    "db:migrate": "pnpm --filter @kpip/database migrate"
+    "db:migrate": "pnpm --filter @civicwatch/database migrate"
   },
   "devDependencies": {
     "eslint": "10.16.0",

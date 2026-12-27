@@ -1,69 +1,50 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { workspaceModules } from './modules';
+import { WorkspaceNavigation } from './workspace-navigation';
+import { LanguageSwitcher } from '../language-switcher';
+import { getPublicCopy } from '../public-copy';
+import { getPublicLocale, getPublicTheme } from '../public-locale';
+import { ThemeToggle } from '../theme-toggle';
 
-export default function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function WorkspaceLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = await getPublicLocale();
+  const theme = await getPublicTheme();
+  const t = getPublicCopy(locale).workspace;
+  const common = getPublicCopy(locale);
+
   return (
-    <div className="workspace-app">
+    <div className="workspace-app task-shell">
       <aside className="workspace-sidebar">
-        <Link className="workspace-brand" href="/" aria-label="KPIP home">
+        <Link className="workspace-brand" href="/" aria-label={common.homeLabel}>
           <span className="workspace-brand-mark" aria-hidden="true">
-            K
+            <Image alt="" height={1024} src="/images/civicwatch-logo.png" width={1536} />
           </span>
           <span>
-            <strong>KPIP</strong>
-            <small>PEACE INTELLIGENCE</small>
+            <strong>CivicWatch</strong>
+            <small>{t.brandSmall}</small>
           </span>
         </Link>
-        <div className="workspace-side-label">PLATFORM MODULES</div>
-        <nav className="workspace-nav" aria-label="Platform modules">
-          {workspaceModules.map((module, index) => (
-            <Link
-              className="workspace-nav-link"
-              href={`/workspace/${module.slug}`}
-              key={module.slug}
-            >
-              <span className="workspace-nav-number">{String(index + 1).padStart(2, '0')}</span>
-              <span>{module.shortName}</span>
-            </Link>
-          ))}
-        </nav>
+        <div className="workspace-side-label">{t.sideLabel}</div>
+        <WorkspaceNavigation locale={locale} />
         <Link className="workspace-home-link" href="/">
-          ← Back to KPIP home
+          ← {t.backHome}
         </Link>
       </aside>
       <div className="workspace-main">
         <header className="workspace-topbar">
           <div>
-            <span className="workspace-top-kicker">KENYA PEACE INTELLIGENCE PLATFORM</span>
-            <strong>Platform workspace</strong>
+            <span className="workspace-top-kicker">{t.kicker}</span>
+            <strong>{t.title}</strong>
           </div>
-          <span className="preview-pill">
-            <i /> Illustrative preview · no live data
-          </span>
         </header>
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer">
-          <span>PEOPLE · DIGNITY · POSSIBILITY</span>
-          <span>Prototype screens · no records are stored or submitted</span>
-          <details className="photo-credits workspace-photo-credits">
-            <summary>Photo credits</summary>
-            <div>
-              {workspaceModules.map((module) => (
-                <span key={module.slug}>
-                  {module.title}:{' '}
-                  <a href={module.photo.sourceUrl} target="_blank" rel="noreferrer">
-                    {module.photo.creator}
-                  </a>
-                  {' · '}
-                  <a href={module.photo.licenseUrl} target="_blank" rel="noreferrer">
-                    {module.photo.license}
-                  </a>
-                  {' · '}
-                </span>
-              ))}
-            </div>
-          </details>
+          <span>{t.footer}</span>
+          <div className="public-preference-controls">
+            <LanguageSwitcher locale={locale} />
+            <ThemeToggle locale={locale} theme={theme} />
+          </div>
         </footer>
       </div>
     </div>

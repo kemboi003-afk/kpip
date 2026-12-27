@@ -1,0 +1,4541 @@
+.task-home,
+.workspace-app.task-shell {
+  --task-navy: #12353a;
+  --task-navy-deep: #09292f;
+  --task-ink: #21383b;
+  --task-muted: #647575;
+  --task-teal: #2d7a73;
+  --task-coral: #d9684d;
+  --task-sand: #efc47f;
+  --task-paper: #f3f6f3;
+  --task-line: #d8e2de;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+.task-home {
+  min-height: 100vh;
+  background-color: #12353a;
+  background-image:
+    linear-gradient(90deg, rgb(7 35 40 / 78%) 0%, rgb(7 35 40 / 48%) 50%, rgb(7 35 40 / 20%) 100%),
+    url('/images/women-leadership.jpg');
+  background-position:
+    center,
+    center 38%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: #fff;
+}
+
+.task-home .task-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  min-height: 92px;
+  border: 1px solid rgb(220 255 249 / 32%);
+  border-top: 0;
+  background: linear-gradient(110deg, rgb(4 33 36 / 34%), rgb(18 66 68 / 24%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 14px 34px rgb(0 18 21 / 16%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+
+.task-home .community-brand strong,
+.task-home .task-footer-brand strong {
+  color: #fff;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 780;
+}
+
+.task-home .community-brand small,
+.task-home .task-footer-brand small {
+  color: rgb(255 255 255 / 80%);
+  font-size: 8px;
+  letter-spacing: 0.17em;
+}
+
+.task-home .civicwatch-mark {
+  display: inline-flex;
+  width: 86px;
+  height: 58px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.task-home .community-brand {
+  gap: 14px;
+  padding-right: clamp(22px, 3vw, 42px);
+  border-right: 1px solid rgb(255 255 255 / 55%);
+}
+
+.task-home .civicwatch-mark svg {
+  display: none;
+}
+
+.task-home .civicwatch-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.task-home .community-header-nav a {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 740;
+}
+
+.task-home .community-header-nav a:first-child {
+  margin-right: 8px;
+  padding-right: 25px;
+  border-right: 1px solid rgb(255 255 255 / 54%);
+  border-radius: 0;
+}
+
+.task-home .community-header-nav a:hover,
+.task-home .community-header-nav a:focus-visible {
+  background: rgb(255 255 255 / 11%);
+  outline: 2px solid rgb(255 255 255 / 76%);
+  outline-offset: 2px;
+}
+
+.task-home .community-header-nav .admin-entry-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  border: 1px solid #ffad54;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ef8c3a, #dc632a);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 780;
+  box-shadow: 0 8px 20px rgb(2 23 24 / 18%);
+}
+
+.task-home .community-header-nav .admin-entry-link svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.task-home .community-header-nav .admin-entry-link:hover,
+.task-home .community-header-nav .admin-entry-link:focus-visible {
+  border-color: #ffc171;
+  background: linear-gradient(135deg, #f29b4c, #e77435);
+  color: #fff;
+}
+
+.task-front-door {
+  min-height: clamp(570px, 73svh, 690px);
+}
+
+.task-hero {
+  display: grid;
+  min-height: clamp(570px, 73svh, 690px);
+  grid-template-columns: minmax(0, 660px) minmax(360px, 480px);
+  align-items: center;
+  gap: clamp(48px, 8vw, 112px);
+  padding: 126px max(24px, calc((100vw - 1240px) / 2)) 84px;
+}
+
+.task-hero-copy {
+  max-width: 660px;
+}
+
+.task-kicker,
+.task-page-heading .workspace-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1.5px solid #ffa52f;
+  border-radius: 999px;
+  background: rgb(8 39 39 / 34%);
+  color: #ffb43f;
+  font-size: 10px;
+  font-weight: 780;
+  letter-spacing: 0.17em;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.task-kicker svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.task-hero h1 {
+  max-width: 650px;
+  margin: 20px 0 20px;
+  color: #fff;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(58px, 6.4vw, 82px);
+  font-weight: 740;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.task-hero-copy > p {
+  max-width: 560px;
+  margin: 0;
+  color: rgb(244 247 242 / 82%);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.task-safety-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 620px;
+  margin-top: 26px;
+  padding: 14px 18px;
+  border: 2px solid #f2a329;
+  border-radius: 999px;
+  background: linear-gradient(105deg, rgb(6 46 47 / 38%), rgb(5 32 34 / 30%));
+  color: rgb(255 255 255 / 90%);
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+}
+
+.task-safety-note > span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f2a329;
+  color: #102e31;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.task-safety-note p {
+  margin: 0;
+}
+
+.task-safety-note strong {
+  color: #fff;
+}
+
+.task-safety-note p strong {
+  color: #fff;
+}
+
+.task-safety-note a {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.task-choice-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-choice-link {
+  display: grid;
+  min-height: 96px;
+  grid-template-columns: 58px 1fr 28px;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 20px;
+  border: 1.5px solid rgb(155 242 230 / 62%);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgb(225 255 249 / 19%),
+    rgb(7 52 55 / 38%) 52%,
+    rgb(3 32 35 / 46%)
+  );
+  color: #fff;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    padding 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 24%),
+    0 18px 36px rgb(0 19 22 / 24%);
+}
+
+.task-choice-link:last-child {
+  border-bottom: 1.5px solid rgb(102 207 207 / 70%);
+}
+
+.task-choice-link:hover,
+.task-choice-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffb43f;
+  background: linear-gradient(135deg, rgb(240 255 250 / 22%), rgb(8 61 64 / 52%));
+  box-shadow: 0 14px 32px rgb(0 19 22 / 27%);
+  outline: none;
+}
+
+.task-choice-number {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 3px solid #f5a52d;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 780;
+  letter-spacing: 0.1em;
+}
+
+.task-choice-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.task-choice-copy strong {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 760;
+}
+
+.task-choice-copy small {
+  color: rgb(244 247 242 / 88%);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.task-choice-arrow {
+  color: #ffad2f;
+  font-size: 30px;
+  font-weight: 650;
+}
+
+.task-choice-urgent {
+  background: linear-gradient(
+    135deg,
+    rgb(225 255 249 / 19%),
+    rgb(7 52 55 / 38%) 52%,
+    rgb(3 32 35 / 46%)
+  );
+}
+
+.task-choice-urgent .task-choice-number,
+.task-choice-urgent .task-choice-arrow {
+  color: #ffad2f;
+}
+
+.task-home .task-footer {
+  display: block;
+  min-height: 0;
+  padding: 26px clamp(20px, 5vw, 64px) 14px;
+  border-top: 1px solid rgb(188 249 239 / 42%);
+  background: linear-gradient(115deg, rgb(3 35 38 / 48%), rgb(5 48 51 / 40%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 -18px 44px rgb(0 22 23 / 22%);
+  color: #edf5f1;
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+}
+
+.task-footer-grid,
+.task-footer-bottom {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.task-footer-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr 0.9fr 0.9fr 1.3fr;
+  gap: 0;
+  padding-bottom: 22px;
+}
+
+.task-home .task-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.task-home .task-footer-brand .civicwatch-mark {
+  width: 76px;
+  height: 50px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.task-home .task-footer-brand .civicwatch-mark svg {
+  display: none;
+}
+
+.task-home .task-footer-brand .civicwatch-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.task-home .task-footer-brand strong,
+.task-home .task-footer-brand small {
+  display: block;
+}
+
+.task-footer-about p,
+.task-footer-preferences p {
+  max-width: 280px;
+  margin: 11px 0 0;
+  color: rgb(237 245 241 / 76%);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.task-footer-nav,
+.task-footer-preferences {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 9px;
+  padding-left: clamp(15px, 2vw, 30px);
+  border-left: 1px solid rgb(255 255 255 / 31%);
+}
+
+.task-footer-nav h2,
+.task-footer-preferences h2 {
+  margin: 2px 0 3px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.task-footer-nav a,
+.task-footer-preferences a {
+  color: rgb(237 245 241 / 88%);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.task-footer-nav a:hover,
+.task-footer-nav a:focus-visible,
+.task-footer-preferences a:hover,
+.task-footer-preferences a:focus-visible {
+  color: #ffb43f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.task-footer-preferences > p {
+  margin: 0 0 4px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.task-footer-preferences .public-preference-controls {
+  gap: 8px;
+}
+
+.task-footer-preferences .public-language-switcher {
+  display: block;
+}
+
+.task-footer-preferences .public-language-switcher > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.task-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 13px;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+  color: rgb(237 245 241 / 75%);
+  font-size: 10px;
+}
+
+.task-footer-tagline {
+  color: #fff;
+  font-style: italic;
+}
+
+.task-home .task-photo-credits a {
+  color: var(--task-teal);
+}
+
+.workspace-app.task-shell {
+  min-height: 100vh;
+  background: var(--task-paper);
+  color: var(--task-ink);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+}
+
+.workspace-app.task-shell.admin-app {
+  background: var(--task-paper);
+  background-image: none;
+}
+
+.workspace-app.task-shell .workspace-sidebar {
+  width: 238px;
+  border-right: 1px solid #dce5e1;
+  background: #fff;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-app.task-shell .workspace-main {
+  margin-left: 238px;
+  background: var(--task-paper);
+}
+
+.workspace-app.task-shell .workspace-brand {
+  padding: 22px 20px;
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .workspace-brand-mark {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--task-navy);
+  box-shadow: none;
+  color: #fff;
+}
+
+.workspace-app.task-shell .workspace-brand strong {
+  color: var(--task-navy);
+  font-size: 18px;
+  font-weight: 780;
+}
+
+.workspace-app.task-shell .workspace-brand small,
+.workspace-app.task-shell .workspace-side-label {
+  color: #71817f;
+  font-size: 8px;
+}
+
+.workspace-app.task-shell .workspace-nav {
+  gap: 5px;
+  padding: 0 12px;
+}
+
+.workspace-app.task-shell .workspace-nav-link {
+  min-height: 43px;
+  border: 0;
+  border-radius: 8px;
+  color: #536964;
+  font-size: 12px;
+  font-weight: 690;
+}
+
+.workspace-app.task-shell .workspace-nav-link:hover,
+.workspace-app.task-shell .workspace-nav-link:focus-visible {
+  background: #f1f5f3;
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .workspace-nav-link[aria-current='page'] {
+  border: 0;
+  background: #e8f1ee;
+  box-shadow: none;
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .workspace-nav-link[aria-current='page']::before {
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--task-teal);
+  content: '';
+}
+
+.workspace-app.task-shell .workspace-home-link {
+  margin: 0 12px;
+  border: 1px solid #dce5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #536964;
+}
+
+.workspace-app.task-shell .workspace-topbar {
+  min-height: 72px;
+  border-bottom: 1px solid #dde5e2;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+}
+
+.workspace-app.task-shell .workspace-topbar strong {
+  color: var(--task-navy);
+  font-size: 15px;
+  font-weight: 730;
+}
+
+.workspace-app.task-shell .workspace-content {
+  max-width: 1040px;
+  padding: 42px 48px 56px;
+  background: transparent;
+}
+
+.task-page {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.task-page-heading {
+  margin-bottom: 32px;
+}
+
+.task-page-heading .workspace-eyebrow {
+  color: #8a6247;
+}
+
+.task-page-heading h1 {
+  max-width: 720px;
+  margin: 12px 0 12px;
+  color: var(--task-navy);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 720;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.task-page-heading p {
+  margin: 0;
+  color: var(--task-muted);
+  font-size: 14px;
+}
+
+.task-page .task-choice-list {
+  border-top-color: #d7e1dd;
+  border-bottom-color: #d7e1dd;
+}
+
+.task-page .task-choice-link {
+  min-height: 86px;
+  border-bottom-color: #d7e1dd;
+  color: var(--task-navy);
+}
+
+.task-page .task-choice-link:hover,
+.task-page .task-choice-link:focus-visible {
+  background: #fff;
+}
+
+.task-page .task-choice-copy strong {
+  color: var(--task-navy);
+}
+
+.task-page .task-choice-copy small {
+  color: var(--task-muted);
+}
+
+.task-page .task-choice-urgent {
+  background: #fff5f1;
+}
+
+.task-page .task-choice-number,
+.task-page .task-choice-arrow {
+  color: var(--task-coral);
+}
+
+.task-page-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #d7e1dd;
+  color: var(--task-muted);
+  font-size: 12px;
+}
+
+.task-page-note strong {
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .workspace-heading,
+.workspace-app.task-shell .module-page-intro {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-app.task-shell .workspace-heading h1,
+.workspace-app.task-shell .module-page-heading h1 {
+  color: var(--task-navy);
+  font-size: clamp(42px, 4.5vw, 58px);
+  font-weight: 720;
+  letter-spacing: -0.055em;
+}
+
+.workspace-app.task-shell .workspace-heading > p,
+.workspace-app.task-shell .module-page-heading > p {
+  color: var(--task-muted);
+  font-size: 14px;
+}
+
+.workspace-app.task-shell .workspace-urgent-help,
+.workspace-app.task-shell .workspace-preview-note,
+.workspace-app.task-shell .admin-access-notice,
+.workspace-app.task-shell .help-preview-notice,
+.workspace-app.task-shell .report-preview-warning,
+.workspace-app.task-shell .start-here-card,
+.workspace-app.task-shell .resource-card,
+.workspace-app.task-shell .help-contact-card,
+.workspace-app.task-shell .admin-overview-card,
+.workspace-app.task-shell .report-preview-card,
+.workspace-app.task-shell .module-purpose-card,
+.workspace-app.task-shell .module-role-card,
+.workspace-app.task-shell .capability-card,
+.workspace-app.task-shell .hotspot-status,
+.workspace-app.task-shell .admin-workflow,
+.workspace-app.task-shell .module-flow-section,
+.workspace-app.task-shell .safeguard-section,
+.workspace-app.task-shell .learning-note,
+.workspace-app.task-shell .admin-synthetic-map-section,
+.workspace-app.task-shell .admin-report-queue {
+  border: 1px solid #dce5e1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-app.task-shell .report-preview-layout {
+  max-width: 860px;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.workspace-app.task-shell .report-safety-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 13px;
+  padding: 0 0 20px;
+  border: 0;
+  border-bottom: 1px solid #dce5e1;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell .report-safety-symbol {
+  grid-row: span 2;
+  margin: 0;
+}
+
+.workspace-app.task-shell .report-safety-panel h2 {
+  margin: 4px 0 0;
+  font-size: 21px;
+}
+
+.workspace-app.task-shell .report-safety-panel ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-app.task-shell .report-safety-panel li {
+  padding-left: 12px;
+  border-left: 2px solid #d9e5e1;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.workspace-app.task-shell .report-safety-footnote,
+.workspace-app.task-shell .report-example-note {
+  display: none;
+}
+
+.workspace-app.task-shell .report-emergency-link {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+
+.workspace-app.task-shell .report-preview-card {
+  padding: 30px;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell .report-preview-warning {
+  border: 0;
+  border-left: 3px solid var(--task-coral);
+  border-radius: 0;
+  background: #f9f5f1;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell .report-progress {
+  gap: 6px;
+}
+
+.workspace-app.task-shell .report-progress li {
+  min-height: 42px;
+  border: 1px solid #dce5e1;
+  border-radius: 8px;
+  background: #f8faf8;
+}
+
+.workspace-app.task-shell .report-progress li[aria-current='step'] {
+  border-color: #a1c1bb;
+  background: #edf5f2;
+}
+
+.workspace-app.task-shell .preview-submit,
+.workspace-app.task-shell .report-step-next,
+.workspace-app.task-shell .report-step-back {
+  border-radius: 8px;
+}
+
+.workspace-app.task-shell .workspace-footer {
+  border-top: 1px solid #dde5e2;
+  background: #fff;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-app.task-shell .task-admin-intro {
+  max-width: 860px;
+  margin: 0 auto 22px;
+}
+
+.workspace-app.task-shell .task-admin-review {
+  max-width: 860px;
+  margin: 22px auto 0;
+  padding: 24px 0 0;
+  border-top: 1px solid #dce5e1;
+}
+
+.workspace-app.task-shell .task-admin-review h2 {
+  margin: 8px 0 18px;
+  color: var(--task-navy);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.workspace-app.task-shell .task-admin-review ol {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-app.task-shell .task-admin-review li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #dce5e1;
+}
+
+.workspace-app.task-shell .task-admin-review li > span {
+  color: var(--task-coral);
+  font-size: 11px;
+  font-weight: 780;
+}
+
+.workspace-app.task-shell .task-admin-review strong {
+  color: var(--task-navy);
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .task-hero {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .task-choice-list {
+    max-width: 680px;
+  }
+
+  .workspace-app.task-shell .workspace-sidebar {
+    width: 218px;
+  }
+
+  .workspace-app.task-shell .workspace-main {
+    margin-left: 218px;
+  }
+
+  .workspace-app.task-shell .workspace-content {
+    padding: 34px 28px 48px;
+  }
+
+  .workspace-app.task-shell .report-safety-panel ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .task-home {
+    background-position:
+      center,
+      62% center;
+    background-attachment: scroll;
+  }
+
+  .task-home .task-header {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px 15px 10px;
+  }
+
+  .task-home .community-brand {
+    gap: 10px;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .task-home .civicwatch-mark {
+    width: 64px;
+    height: 42px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .task-home .civicwatch-mark img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .task-home .community-brand strong {
+    font-size: 17px;
+  }
+
+  .task-home .community-brand small {
+    font-size: 7px;
+  }
+
+  .task-home .community-header-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  .task-home .community-header-nav a {
+    min-height: 38px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .task-home .community-header-nav a:first-child {
+    margin-right: 2px;
+    padding-right: 11px;
+  }
+
+  .task-home .community-header-nav .admin-entry-link {
+    min-height: 40px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .task-front-door,
+  .task-hero {
+    min-height: 100svh;
+  }
+
+  .task-hero {
+    gap: 32px;
+    padding: 148px 17px 52px;
+  }
+
+  .task-hero h1 {
+    font-size: clamp(44px, 13vw, 58px);
+  }
+
+  .task-hero-copy > p {
+    font-size: 14px;
+  }
+
+  .task-choice-link {
+    min-height: 78px;
+    grid-template-columns: 44px 1fr 20px;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .task-choice-number {
+    width: 42px;
+    height: 42px;
+    border-width: 2px;
+    font-size: 14px;
+  }
+
+  .task-choice-copy strong {
+    font-size: 15px;
+  }
+
+  .task-choice-copy small {
+    font-size: 10px;
+  }
+
+  .task-choice-arrow {
+    font-size: 24px;
+  }
+
+  .task-safety-note {
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 13px;
+    border-radius: 18px;
+    font-size: 11px;
+  }
+
+  .task-home .task-footer {
+    padding: 25px 17px 13px;
+  }
+
+  .task-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-bottom: 20px;
+  }
+
+  .task-footer-nav,
+  .task-footer-preferences {
+    padding: 15px 0 0;
+    border-top: 1px solid rgb(255 255 255 / 23%);
+    border-left: 0;
+  }
+
+  .task-footer-about p {
+    margin-top: 8px;
+  }
+
+  .task-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .workspace-app.task-shell .workspace-sidebar {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid #dce5e1;
+  }
+
+  .workspace-app.task-shell .workspace-main {
+    margin-left: 0;
+  }
+
+  .workspace-app.task-shell .workspace-content {
+    padding: 24px 17px 36px;
+  }
+
+  .workspace-app.task-shell .workspace-heading h1,
+  .workspace-app.task-shell .module-page-heading h1,
+  .task-page-heading h1 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+
+  .workspace-app.task-shell .report-preview-card {
+    padding: 20px;
+  }
+
+  .workspace-app.task-shell .report-safety-panel ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Module experience: front-door photography, dark editorial headings and calm task surfaces. */
+.workspace-app.task-shell .module-page-intro {
+  position: relative;
+  min-height: 238px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  overflow: hidden;
+  padding: 42px;
+  border: 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgb(7 35 40 / 96%) 0%, rgb(7 35 40 / 84%) 56%, rgb(7 35 40 / 50%) 100%),
+    url('/images/community-life.jpg');
+  background-position:
+    center,
+    center 42%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  box-shadow: 0 18px 48px rgb(18 52 58 / 14%);
+  color: #fff;
+  animation: task-module-enter 420ms ease-out both;
+}
+
+.workspace-app.task-shell .module-page-intro:has(.module-photo) {
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 28px;
+}
+
+.workspace-app.task-shell .module-page-intro.task-admin-intro {
+  background-image:
+    linear-gradient(90deg, rgb(7 35 40 / 96%) 0%, rgb(7 35 40 / 84%) 56%, rgb(7 35 40 / 50%) 100%),
+    url('/images/community-meeting.jpg');
+  background-position:
+    center,
+    center 42%;
+}
+
+.workspace-app.task-shell .module-page-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.workspace-app.task-shell .module-page-heading .workspace-eyebrow {
+  color: var(--task-sand);
+}
+
+.workspace-app.task-shell .module-page-heading h1 {
+  max-width: 700px;
+  color: #fff;
+  font-size: clamp(42px, 4.5vw, 58px);
+  font-weight: 720;
+  letter-spacing: -0.055em;
+}
+
+.workspace-app.task-shell .module-page-heading > p {
+  max-width: 680px;
+  color: rgb(244 247 242 / 82%);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.workspace-app.task-shell .module-photo {
+  position: relative;
+  z-index: 1;
+  width: 240px;
+  height: 160px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgb(5 28 32 / 28%);
+}
+
+.workspace-app.task-shell .module-photo figcaption {
+  background: linear-gradient(transparent, rgb(7 35 40 / 86%));
+  color: #fff;
+  font-size: 9px;
+}
+
+.workspace-app.task-shell .report-preview-layout {
+  max-width: 860px;
+  margin: 24px auto 0;
+}
+
+.workspace-app.task-shell .report-safety-panel {
+  padding: 28px;
+  border: 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(120deg, rgb(9 41 47 / 97%), rgb(18 53 58 / 94%)),
+    url('/images/community-life.jpg');
+  background-position:
+    center,
+    center 48%;
+  background-size: cover;
+  box-shadow: 0 16px 42px rgb(18 52 58 / 13%);
+  color: #fff;
+}
+
+.workspace-app.task-shell .report-safety-symbol {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  background: var(--task-coral);
+  color: #fff;
+}
+
+.workspace-app.task-shell .report-safety-panel .workspace-eyebrow {
+  color: var(--task-sand);
+}
+
+.workspace-app.task-shell .report-safety-panel h2 {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 680;
+}
+
+.workspace-app.task-shell .report-safety-panel ul {
+  color: rgb(244 247 242 / 82%);
+}
+
+.workspace-app.task-shell .report-safety-panel li {
+  border-left-color: rgb(255 255 255 / 24%);
+}
+
+.workspace-app.task-shell .report-emergency-link {
+  color: var(--task-sand);
+  font-weight: 720;
+}
+
+.workspace-app.task-shell .report-preview-card {
+  padding: 34px;
+  border: 1px solid #dce5e1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(18 52 58 / 8%);
+  animation: task-module-enter 470ms ease-out 60ms both;
+}
+
+.workspace-app.task-shell .report-preview-warning {
+  padding: 16px 18px;
+  border: 0;
+  border-left: 3px solid var(--task-coral);
+  border-radius: 0;
+  background: #f8f5f1;
+}
+
+.workspace-app.task-shell .report-form-heading h2 {
+  color: var(--task-navy);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.workspace-app.task-shell .report-progress li {
+  min-height: 46px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #f7faf8;
+}
+
+.workspace-app.task-shell .report-progress li[aria-current='step'] {
+  border-color: #91bab4;
+  background: #edf5f2;
+}
+
+.workspace-app.task-shell .report-progress li > span {
+  background: #e3ebe7;
+  color: #5f756f;
+}
+
+.workspace-app.task-shell .report-progress li[aria-current='step'] > span {
+  background: var(--task-teal);
+  color: #fff;
+}
+
+.workspace-app.task-shell .preview-sample-button {
+  border-radius: 8px;
+  background: #eef4f1;
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .report-form-section {
+  border: 0;
+  border-top: 1px solid #dce5e1;
+  border-radius: 0;
+}
+
+.workspace-app.task-shell .preview-field input,
+.workspace-app.task-shell .preview-field select,
+.workspace-app.task-shell .preview-field textarea {
+  min-height: 46px;
+  border: 1px solid #cad8d4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.workspace-app.task-shell .preview-field input:focus,
+.workspace-app.task-shell .preview-field select:focus,
+.workspace-app.task-shell .preview-field textarea:focus {
+  border-color: var(--task-teal);
+  box-shadow: 0 0 0 3px rgb(45 122 115 / 13%);
+  outline: none;
+}
+
+.workspace-app.task-shell .preview-submit,
+.workspace-app.task-shell .report-step-next,
+.workspace-app.task-shell .report-step-back {
+  min-height: 48px;
+  border-radius: 8px;
+}
+
+.workspace-app.task-shell .preview-submit,
+.workspace-app.task-shell .report-step-next {
+  background: var(--task-coral);
+  color: #fff;
+}
+
+.workspace-app.task-shell .resource-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.workspace-app.task-shell .resource-card {
+  position: relative;
+  min-height: 276px;
+  overflow: hidden;
+  padding: 26px;
+  border: 1px solid #dce5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(18 52 58 / 7%);
+  animation: task-module-enter 420ms ease-out both;
+}
+
+.workspace-app.task-shell .resource-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.workspace-app.task-shell .resource-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.workspace-app.task-shell .resource-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--task-teal), var(--task-sand));
+  content: '';
+}
+
+.workspace-app.task-shell .resource-card h2 {
+  color: var(--task-navy);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.workspace-app.task-shell .resource-card p {
+  color: var(--task-muted);
+  line-height: 1.65;
+}
+
+.workspace-app.task-shell .resource-card a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid #cad8d4;
+  border-radius: 8px;
+  background: #f7faf8;
+  color: var(--task-navy);
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.workspace-app.task-shell .learning-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--task-navy);
+  color: #fff;
+  box-shadow: 0 16px 40px rgb(18 52 58 / 14%);
+}
+
+.workspace-app.task-shell .learning-note strong {
+  color: #fff;
+}
+
+.workspace-app.task-shell .learning-note a {
+  color: var(--task-sand);
+}
+
+.workspace-app.task-shell .help-preview-notice {
+  padding: 16px 18px;
+  border: 0;
+  border-left: 3px solid var(--task-coral);
+  border-radius: 0;
+  background: #f8f5f1;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell .help-contact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.workspace-app.task-shell .help-contact-card {
+  min-height: 292px;
+  padding: 28px;
+  border: 1px solid #dce5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(18 52 58 / 7%);
+}
+
+.workspace-app.task-shell .help-contact-card h2 {
+  color: var(--task-navy);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.workspace-app.task-shell .emergency-links a {
+  min-height: 44px;
+  border: 1px solid #cad8d4;
+  border-radius: 8px;
+  background: #f7faf8;
+  color: var(--task-navy);
+  font-weight: 730;
+}
+
+.workspace-app.task-shell .help-source-link {
+  color: var(--task-teal);
+  font-weight: 720;
+}
+
+.workspace-app.task-shell .help-preview-footnote {
+  max-width: 760px;
+  color: var(--task-muted);
+  font-size: 12px;
+}
+
+.workspace-app.task-shell .task-admin-intro {
+  margin-bottom: 24px;
+}
+
+.workspace-app.task-shell .admin-report-queue {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid #dce5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(18 52 58 / 7%);
+}
+
+.workspace-app.task-shell .admin-queue-heading h2 {
+  color: var(--task-navy);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.workspace-app.task-shell .task-admin-review {
+  max-width: 860px;
+  margin: 28px auto 0;
+  padding: 26px 0 0;
+}
+
+.workspace-app.task-shell .task-admin-review h2 {
+  color: var(--task-navy);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.workspace-app.task-shell .task-admin-review li {
+  padding: 16px 0;
+}
+
+.workspace-app.task-shell .module-purpose-grid,
+.workspace-app.task-shell .capability-grid,
+.workspace-app.task-shell .module-flow-list {
+  gap: 16px;
+}
+
+.workspace-app.task-shell .module-purpose-card,
+.workspace-app.task-shell .module-role-card,
+.workspace-app.task-shell .capability-card,
+.workspace-app.task-shell .module-flow-section,
+.workspace-app.task-shell .safeguard-section {
+  border: 1px solid #dce5e1;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgb(18 52 58 / 7%);
+}
+
+.workspace-app.task-shell .module-purpose-card h2,
+.workspace-app.task-shell .module-role-card strong,
+.workspace-app.task-shell .capability-card strong,
+.workspace-app.task-shell .module-flow-list strong {
+  color: var(--task-navy);
+}
+
+@keyframes task-module-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 980px) {
+  .workspace-app.task-shell .module-page-intro,
+  .workspace-app.task-shell .module-page-intro:has(.module-photo) {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app.task-shell .module-photo {
+    width: 100%;
+    max-width: none;
+    height: 180px;
+  }
+
+  .workspace-app.task-shell .resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-app.task-shell .resource-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace-app.task-shell .module-page-intro,
+  .workspace-app.task-shell .module-page-intro:has(.module-photo) {
+    min-height: 220px;
+    padding: 28px 22px;
+    border-radius: 14px;
+  }
+
+  .workspace-app.task-shell .module-page-heading h1 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+
+  .workspace-app.task-shell .module-photo {
+    height: 150px;
+  }
+
+  .workspace-app.task-shell .report-safety-panel {
+    padding: 22px;
+  }
+
+  .workspace-app.task-shell .report-safety-panel ul {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app.task-shell .report-preview-card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .workspace-app.task-shell .resource-grid,
+  .workspace-app.task-shell .help-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app.task-shell .resource-card,
+  .workspace-app.task-shell .help-contact-card {
+    min-height: auto;
+  }
+
+  .workspace-app.task-shell .learning-note {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace-app.task-shell .admin-report-queue {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-app.task-shell .module-page-intro,
+  .workspace-app.task-shell .report-preview-card,
+  .workspace-app.task-shell .resource-card {
+    animation: none;
+  }
+}
+
+/* Analyst console: compact navigation, queue-first content and explicit review context. */
+.workspace-app.task-shell.admin-app .workspace-sidebar {
+  width: 220px;
+  border-right: 1px solid #d6dfdc;
+  background: #102f35;
+}
+
+.workspace-app.task-shell.admin-app .workspace-main {
+  margin-left: 220px;
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand {
+  padding: 18px 17px;
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand strong {
+  color: #fff;
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand small,
+.workspace-app.task-shell.admin-app .workspace-side-label {
+  color: rgb(245 248 244 / 64%);
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand-mark {
+  background: var(--task-coral);
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav {
+  padding: 0 10px;
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav-link {
+  min-height: 38px;
+  color: rgb(245 248 244 / 72%);
+  font-size: 11px;
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav-link:hover,
+.workspace-app.task-shell.admin-app .workspace-nav-link:focus-visible,
+.workspace-app.task-shell.admin-app .workspace-nav-link[aria-current='page'] {
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav-link[aria-current='page']::before {
+  background: var(--task-coral);
+}
+
+.workspace-app.task-shell.admin-app .workspace-home-link {
+  border-color: rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 5%);
+  color: rgb(245 248 244 / 72%);
+}
+
+.workspace-app.task-shell.admin-app .workspace-topbar {
+  min-height: 56px;
+  padding: 7px 24px;
+  border-bottom: 1px solid #d8e1de;
+  background: #fff;
+}
+
+.workspace-app.task-shell.admin-app .workspace-topbar strong {
+  font-size: 14px;
+}
+
+.workspace-app.task-shell.admin-app .workspace-top-kicker {
+  font-size: 8px;
+}
+
+.workspace-app.task-shell.admin-app .workspace-content {
+  max-width: 1500px;
+  padding: 24px 30px 42px;
+}
+
+.workspace-app.task-shell.admin-app .module-page-intro,
+.workspace-app.task-shell.admin-app .task-admin-intro {
+  min-height: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--task-navy);
+  animation: none;
+}
+
+.workspace-app.task-shell.admin-app .module-page-heading h1 {
+  color: var(--task-navy);
+  font-size: clamp(34px, 3vw, 44px);
+}
+
+.workspace-app.task-shell.admin-app .module-page-heading > p {
+  max-width: 760px;
+  color: var(--task-muted);
+}
+
+.workspace-app.task-shell.admin-app .module-photo {
+  display: none;
+}
+
+.workspace-app.task-shell.admin-app .admin-console-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 18px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.workspace-app.task-shell.admin-app .admin-console-status > div {
+  display: grid;
+  gap: 3px;
+  padding: 13px 16px;
+  border-right: 1px solid #dce5e1;
+}
+
+.workspace-app.task-shell.admin-app .admin-console-status > div:last-child {
+  border-right: 0;
+}
+
+.workspace-app.task-shell.admin-app .admin-console-status span {
+  color: #7d8d89;
+  font-size: 8px;
+  font-weight: 760;
+  letter-spacing: 0.12em;
+}
+
+.workspace-app.task-shell.admin-app .admin-console-status strong {
+  color: var(--task-navy);
+  font-size: 12px;
+}
+
+.workspace-app.task-shell.admin-app .admin-overview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.workspace-app.task-shell.admin-app .admin-overview-card {
+  min-height: 132px;
+  padding: 16px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell.admin-app .admin-overview-card strong {
+  font-size: 18px;
+}
+
+.workspace-app.task-shell.admin-app .admin-overview-card small {
+  font-size: 11px;
+}
+
+.workspace-app.task-shell.admin-app .hotspot-status {
+  padding: 16px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  align-items: start;
+  gap: 16px;
+}
+
+.workspace-app.task-shell.admin-app .admin-report-queue {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-heading {
+  padding: 16px 18px 12px;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-heading h2 {
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 720;
+}
+
+.workspace-app.task-shell.admin-app .admin-report-queue > p {
+  margin: 0;
+  padding: 0 18px 14px;
+  font-size: 12px;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid #dce5e1;
+  border-bottom: 1px solid #dce5e1;
+  background: #f7f9f8;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-toolbar label {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  color: #657a75;
+  font-size: 9px;
+  font-weight: 720;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-toolbar input,
+.workspace-app.task-shell.admin-app .admin-queue-toolbar select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #cad8d4;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--task-navy);
+  font-size: 12px;
+  text-transform: none;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-count {
+  margin-left: auto;
+  color: #657a75;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-table-wrap {
+  max-height: 560px;
+  overflow: auto;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-table th,
+.workspace-app.task-shell.admin-app .admin-queue-table td {
+  padding: 9px 10px;
+  font-size: 11px;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f7f9f8;
+}
+
+.workspace-app.task-shell.admin-app .admin-queue-table tbody tr:hover {
+  background: #f7faf8;
+}
+
+.workspace-app.task-shell.admin-app .queue-stage {
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.workspace-app.task-shell.admin-app .queue-stage-new {
+  background: #f5eee0;
+  color: #776443;
+}
+
+.workspace-app.task-shell.admin-app .queue-review-link {
+  color: var(--task-teal);
+  font-size: 10px;
+  font-weight: 730;
+  white-space: nowrap;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-context {
+  position: sticky;
+  top: 80px;
+  padding: 18px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-context h2 {
+  margin: 8px 0 14px;
+  color: var(--task-navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-context ol {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-context li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  padding: 11px 0;
+  border-top: 1px solid #dce5e1;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-context li > span {
+  color: var(--task-coral);
+  font-size: 9px;
+  font-weight: 780;
+}
+
+.workspace-app.task-shell.admin-app .task-admin-context strong {
+  color: var(--task-navy);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.workspace-app.task-shell.admin-app .module-purpose-grid,
+.workspace-app.task-shell.admin-app .capability-grid,
+.workspace-app.task-shell.admin-app .module-flow-list {
+  gap: 10px;
+}
+
+.workspace-app.task-shell.admin-app .module-purpose-card,
+.workspace-app.task-shell.admin-app .module-role-card,
+.workspace-app.task-shell.admin-app .capability-card,
+.workspace-app.task-shell.admin-app .module-flow-section,
+.workspace-app.task-shell.admin-app .safeguard-section {
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+  .workspace-app.task-shell.admin-app .task-admin-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app.task-shell.admin-app .task-admin-context {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace-app.task-shell.admin-app .workspace-sidebar {
+    width: auto;
+  }
+
+  .workspace-app.task-shell.admin-app .workspace-main {
+    margin-left: 0;
+  }
+
+  .workspace-app.task-shell.admin-app .workspace-content {
+    padding: 20px 17px 36px;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-console-status {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-console-status > div {
+    border-right: 0;
+    border-bottom: 1px solid #dce5e1;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-console-status > div:last-child {
+    border-bottom: 0;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-queue-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-queue-toolbar label {
+    width: 100%;
+  }
+
+  .workspace-app.task-shell.admin-app .admin-queue-count {
+    margin-left: 0;
+  }
+}
+
+.workspace-app.task-shell.admin-app .admin-data-overview {
+  display: grid;
+  gap: 16px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric,
+.workspace-app.task-shell.admin-app .admin-data-breakdown {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric {
+  display: grid;
+  gap: 8px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric > span {
+  color: #71827b;
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-metric strong {
+  color: var(--task-navy);
+  font-size: 28px;
+  font-weight: 720;
+  line-height: 1;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar-list li > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--task-navy);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar-list strong {
+  flex: none;
+  color: #526e60;
+  font-size: 11px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf1ee;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #719582;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-empty,
+.workspace-app.task-shell.admin-app .admin-module-lead {
+  color: var(--task-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-empty {
+  margin: 16px 0 0;
+}
+
+.workspace-app.task-shell.admin-app .admin-module-lead {
+  margin: 0 0 14px;
+}
+
+.workspace-app.task-shell.admin-app .admin-data-analysis-note {
+  margin: -8px 0 0;
+  color: #667970;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.workspace-app.task-shell.admin-app .admin-cell-detail {
+  display: block;
+  min-width: 180px;
+  max-width: 390px;
+  margin-top: 4px;
+  color: #71817a;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .workspace-app.task-shell.admin-app .admin-data-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace-app.task-shell.admin-app .admin-data-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-overview-page,
+.admin-analysis-page,
+.admin-review-page {
+  display: grid;
+  gap: 22px;
+}
+
+.admin-overview-intro {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #d7e2dc;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 88% 20%, rgb(217 239 227 / 62%), transparent 28%),
+    linear-gradient(135deg, #fff 5%, #f3f7f3 100%);
+}
+
+.admin-overview-intro h1,
+.admin-page-heading h1 {
+  margin: 8px 0 0;
+  color: var(--task-navy);
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.admin-overview-intro p,
+.admin-page-heading > p {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: #647775;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.admin-overview-page .admin-data-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.admin-overview-page .admin-data-metric,
+.admin-analysis-page .admin-data-metric {
+  min-height: 92px;
+  padding: 16px 18px;
+  border: 1px solid #dce5e1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(26 55 52 / 4%);
+}
+
+.admin-latest-date {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+
+.admin-service-note {
+  margin: -6px 0 0;
+  padding: 12px 15px;
+  border: 1px solid #ead9bd;
+  border-radius: 9px;
+  background: #fbf7ef;
+  color: #725e3d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-workflow-section {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-section-heading,
+.admin-page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.admin-section-heading h2,
+.admin-analysis-card h2,
+.admin-analysis-card-heading h2 {
+  margin: 6px 0 0;
+  color: var(--task-navy);
+  font-size: 19px;
+  font-weight: 710;
+  letter-spacing: -0.025em;
+}
+
+.admin-section-heading > p {
+  max-width: 350px;
+  margin: 0;
+  color: #71817d;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.admin-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-workflow-card {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 14px;
+  min-height: 142px;
+  padding: 18px;
+  border: 1px solid #dce5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.admin-workflow-card:hover,
+.admin-workflow-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #91b6a5;
+  box-shadow: 0 12px 26px rgb(22 61 53 / 9%);
+  outline: none;
+}
+
+.admin-workflow-index {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf4ef;
+  color: #3a7665;
+  font-size: 11px;
+  font-weight: 760;
+}
+
+.admin-workflow-card small {
+  color: #73857e;
+  font-size: 9px;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+}
+
+.admin-workflow-card strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--task-navy);
+  font-size: 16px;
+  font-weight: 720;
+}
+
+.admin-workflow-card p {
+  margin: 6px 0 0;
+  color: #70807c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-workflow-arrow {
+  color: #719582;
+  font-size: 18px;
+}
+
+.admin-analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.admin-analysis-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.admin-analysis-card,
+.admin-map-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce5e1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(26 55 52 / 4%);
+}
+
+.admin-analysis-card h2 {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.admin-analysis-card .admin-data-empty {
+  margin: 15px 0 0;
+}
+
+.admin-map-card {
+  display: grid;
+  gap: 13px;
+}
+
+.admin-analysis-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.admin-map-status {
+  flex: none;
+  padding: 6px 9px;
+  border: 1px solid #dbe3df;
+  border-radius: 999px;
+  background: #f5f7f6;
+  color: #647775;
+  font-size: 10px;
+  font-weight: 660;
+}
+
+.admin-area-map {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #dce5e1;
+  border-radius: 10px;
+  background: #f9fbf9;
+}
+
+.admin-area-map figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid #e3eae6;
+}
+
+.admin-area-map-canvas {
+  display: grid;
+  min-height: 220px;
+  justify-items: center;
+  align-content: center;
+  gap: 9px;
+  padding: 24px;
+  background-image:
+    linear-gradient(rgb(218 228 222 / 36%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(218 228 222 / 36%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  text-align: center;
+}
+
+.admin-area-map-canvas svg {
+  width: 42px;
+  height: 42px;
+  stroke: #77978a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.admin-area-map-canvas strong {
+  color: var(--task-navy);
+  font-size: 14px;
+}
+
+.admin-area-map-canvas p,
+.admin-area-map-footnote {
+  max-width: 320px;
+  margin: 0;
+  color: #72817c;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.admin-area-map-footnote {
+  max-width: none;
+  padding: 0 13px 12px;
+}
+
+.admin-review-page .admin-page-heading {
+  margin-bottom: 2px;
+}
+
+.admin-list-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--task-navy);
+  font-size: 15px;
+}
+
+.admin-list-heading span {
+  display: grid;
+  min-width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #edf4ef;
+  color: #3a7665;
+  font-size: 11px;
+}
+
+.admin-submission-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-submission-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce5e1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-submission-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-submission-reference {
+  color: #71827c;
+  font-size: 10px;
+  font-weight: 730;
+  letter-spacing: 0.08em;
+}
+
+.admin-submission-header h2 {
+  margin: 5px 0 0;
+  color: var(--task-navy);
+  font-size: 16px;
+  font-weight: 730;
+}
+
+.admin-review-status {
+  flex: none;
+  padding: 6px 9px;
+  border: 1px solid #ead9bd;
+  border-radius: 999px;
+  background: #fbf7ef;
+  color: #725e3d;
+  font-size: 10px;
+  font-weight: 680;
+}
+
+.admin-review-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: #24675a;
+  font-size: 11px;
+  font-weight: 720;
+  text-decoration: none;
+}
+
+.admin-review-link:hover,
+.admin-review-link:focus-visible {
+  color: #173d37;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.admin-submission-description {
+  margin: 13px 0;
+  color: #425956;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-submission-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding-top: 13px;
+  border-top: 1px solid #e8eeeb;
+}
+
+.admin-submission-fields > div {
+  min-width: 0;
+}
+
+.admin-submission-fields dt {
+  margin-bottom: 4px;
+  color: #7a8983;
+  font-size: 9px;
+  font-weight: 730;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-submission-fields dd {
+  margin: 0;
+  color: #294744;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.admin-review-caveat,
+.admin-empty-state {
+  margin: 13px 0 0;
+  color: #71817d;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.admin-empty-state {
+  padding: 17px;
+  border: 1px dashed #cbdad2;
+  border-radius: 10px;
+  background: #f8faf8;
+}
+
+@media (max-width: 980px) {
+  .admin-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-section-heading,
+  .admin-page-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .admin-workflow-grid,
+  .admin-analysis-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-submission-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-overview-page,
+  .admin-analysis-page,
+  .admin-review-page {
+    gap: 16px;
+  }
+
+  .admin-workflow-card {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .admin-submission-card {
+    padding: 14px;
+  }
+
+  .admin-submission-header {
+    flex-direction: column;
+    gap: 9px;
+  }
+}
+
+.admin-login-screen {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow-y: auto;
+  padding: 76px 22px 62px;
+  background: #102f31;
+  color: #fff;
+  isolation: isolate;
+}
+
+.admin-login-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.admin-login-scrim {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgb(7 32 35 / 76%) 0%, rgb(9 42 43 / 52%) 50%, rgb(8 33 35 / 64%) 100%),
+    linear-gradient(0deg, rgb(5 29 31 / 48%), transparent 36%, rgb(5 29 31 / 18%));
+}
+
+.admin-login-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 auto 22px;
+  color: #173d3c;
+  text-decoration: none;
+}
+
+.admin-login-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(23 61 60 / 22%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 46%);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-login-brand strong {
+  font-size: 18px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.admin-login-card {
+  width: min(100%, 376px);
+  padding: clamp(23px, 3.6vw, 32px);
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 18px;
+  background: rgb(244 248 245 / 56%);
+  box-shadow:
+    0 24px 72px rgb(3 24 25 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 82%);
+  color: #173d3c;
+  -webkit-backdrop-filter: blur(30px) saturate(145%);
+  backdrop-filter: blur(30px) saturate(145%);
+}
+
+.admin-login-eyebrow {
+  color: #4c7b70;
+  font-size: 10px;
+  font-weight: 780;
+  letter-spacing: 0.15em;
+}
+
+.admin-login-card h1 {
+  margin: 10px 0 0;
+  color: #143b39;
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 760;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+.admin-login-intro {
+  margin: 9px 0 19px;
+  color: #58706a;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.admin-login-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-login-fields label {
+  display: grid;
+  gap: 7px;
+  color: #31544f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-login-fields input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgb(63 104 94 / 24%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 72%);
+  color: #31504c;
+  font: inherit;
+  font-size: 13px;
+}
+
+.admin-login-fields input:disabled {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.admin-login-fields input::placeholder {
+  color: #899a94;
+}
+
+.admin-login-submit {
+  min-height: 45px;
+  margin-top: 3px;
+  border: 1px solid #6c8880;
+  border-radius: 9px;
+  background: #527a6d;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 740;
+  letter-spacing: 0.02em;
+}
+
+.admin-login-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.admin-login-status {
+  margin: 12px 0 0;
+  color: #5c746e;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.admin-login-back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin: 19px auto 0;
+  color: #38675d;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-login-back:hover,
+.admin-login-back:focus-visible {
+  color: #173d3c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .admin-login-screen {
+    place-items: start center;
+    padding: 86px 16px 64px;
+  }
+
+  .admin-login-card {
+    margin: auto 0;
+    border-radius: 16px;
+  }
+}
+
+.public-preference-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.public-language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #60736f;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.public-language-switcher select {
+  min-height: 34px;
+  padding: 0 25px 0 9px;
+  border: 1px solid #d5e1dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #254643;
+  font: inherit;
+  font-size: 11px;
+}
+
+.public-theme-toggle {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid #d5e1dc;
+  border-radius: 8px;
+  background: #fff;
+  color: #254643;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.public-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.public-language-switcher select:focus-visible,
+.public-theme-toggle:focus-visible {
+  outline: 3px solid #2d7a73;
+  outline-offset: 2px;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #e3efed;
+  --navy: #d4eae6;
+  --teal: #8ac7bd;
+  --accent: #f0a27f;
+  --paper: #0e1b1e;
+  --paper-deep: #17292c;
+  --line: #34484a;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .task-home {
+  background-color: #0b1c20;
+  background-image:
+    linear-gradient(90deg, rgb(3 19 23 / 82%) 0%, rgb(5 25 29 / 58%) 50%, rgb(5 24 28 / 32%) 100%),
+    url('/images/women-leadership.jpg');
+}
+
+html[data-theme='dark'] .task-home .task-header {
+  border-color: rgb(205 250 241 / 28%);
+  border-top: 0;
+  background: linear-gradient(110deg, rgb(1 20 23 / 46%), rgb(5 38 40 / 36%));
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+}
+
+html[data-theme='dark'] .task-home .community-brand strong,
+html[data-theme='dark'] .task-home .community-header-nav a:not(.admin-entry-link) {
+  color: #d9e9e5;
+}
+
+html[data-theme='dark'] .task-home .community-brand small {
+  color: #a3b9b3;
+}
+
+html[data-theme='dark'] .task-home .community-header-nav a:hover,
+html[data-theme='dark'] .task-home .community-header-nav a:focus-visible {
+  background: #203538;
+}
+
+html[data-theme='dark'] .task-home .task-footer {
+  border-top-color: rgb(180 241 231 / 30%);
+  background: linear-gradient(115deg, rgb(1 19 22 / 54%), rgb(3 34 37 / 46%));
+  color: #b6c8c3;
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  backdrop-filter: blur(30px) saturate(165%);
+}
+
+html[data-theme='dark'] .task-home .task-footer-brand strong,
+html[data-theme='dark'] .task-footer-nav h2,
+html[data-theme='dark'] .task-footer-safety h2 {
+  color: #d9e9e5;
+}
+
+html[data-theme='dark'] .task-home .task-footer-brand small,
+html[data-theme='dark'] .task-footer-about p,
+html[data-theme='dark'] .task-footer-safety p,
+html[data-theme='dark'] .task-footer-nav a,
+html[data-theme='dark'] .task-footer-bottom {
+  color: #aabbb6;
+}
+
+html[data-theme='dark'] .task-footer-bottom {
+  border-top-color: #2a3c3e;
+}
+
+html[data-theme='dark'] .public-language-switcher {
+  color: #b9cbc6;
+}
+
+html[data-theme='dark'] .public-language-switcher select,
+html[data-theme='dark'] .public-theme-toggle {
+  border-color: #3d5556;
+  background: #1a3032;
+  color: #e0eeeb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) {
+  --task-navy: #d5eae6;
+  --task-ink: #e3efed;
+  --task-muted: #adbfbb;
+  --task-teal: #8ac7bd;
+  --task-paper: #0e1b1e;
+  --task-line: #34484a;
+  background: #0e1b1e;
+  color: #e3efed;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-sidebar,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-topbar {
+  border-color: #2b4143;
+  background: #132427;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-brand,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-brand strong,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-topbar strong {
+  color: #dcebe7;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-brand small,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-side-label,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-top-kicker {
+  color: #a1b8b2;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-nav-link,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-home-link {
+  color: #bbccc7;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-nav-link:hover,
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-nav-link:focus-visible,
+html[data-theme='dark']
+  .workspace-app.task-shell:not(.admin-app)
+  .workspace-nav-link[aria-current='page'] {
+  background: #203537;
+  color: #e2eeeb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .workspace-footer {
+  border-color: #2c4143;
+  background: #132427;
+  color: #b9cbc6;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell:not(.admin-app)
+  :is(
+    .resource-card,
+    .help-contact-card,
+    .report-preview-card,
+    .report-safety-panel,
+    .learning-note,
+    .help-preview-notice,
+    .report-preview-warning
+  ) {
+  border-color: #304749;
+  background: #142628;
+  color: #dce9e6;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) :is(h1, h2, h3, strong) {
+  color: #d9e9e5;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) :is(p, small, li, label) {
+  color: #b5c7c2;
+}
+
+/* Shared CivicWatch language: deep teal, warm amber, and clear glass surfaces. */
+.workspace-app.task-shell {
+  --task-navy: #0b383b;
+  --task-navy-deep: #06282c;
+  --task-ink: #203a3c;
+  --task-muted: #647a78;
+  --task-teal: #18877d;
+  --task-coral: #e87831;
+  --task-sand: #f2ad36;
+  --task-paper: #edf4f1;
+  --task-line: #cbded9;
+  background: radial-gradient(ellipse at 80% 0%, rgb(192 225 217 / 35%), transparent 36%), #edf4f1;
+}
+
+.workspace-app.task-shell .workspace-sidebar {
+  border-right: 1px solid rgb(142 209 199 / 25%);
+  background: linear-gradient(180deg, rgb(5 40 44 / 68%), rgb(7 48 51 / 54%));
+  box-shadow: 14px 0 36px rgb(1 25 27 / 12%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+}
+
+.workspace-app.task-shell .workspace-brand {
+  border-bottom-color: rgb(255 255 255 / 15%);
+  color: #fff;
+}
+
+.workspace-app.task-shell .workspace-brand-mark {
+  display: flex;
+  width: 68px;
+  height: 46px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.workspace-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.workspace-brand-mark circle,
+.workspace-brand-mark path {
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.workspace-app.task-shell .workspace-brand strong {
+  color: #fff;
+}
+
+.workspace-app.task-shell .workspace-brand small,
+.workspace-app.task-shell .workspace-side-label {
+  color: rgb(236 246 242 / 66%);
+}
+
+.workspace-app.task-shell .workspace-side-label,
+.workspace-app.task-shell .workspace-top-kicker,
+.workspace-app.task-shell .module-page-heading .workspace-eyebrow {
+  color: #f4b13e;
+}
+
+.workspace-app.task-shell .workspace-nav-link {
+  min-height: 42px;
+  border-radius: 10px;
+  color: rgb(242 249 246 / 79%);
+}
+
+.workspace-app.task-shell .workspace-nav-link:hover,
+.workspace-app.task-shell .workspace-nav-link:focus-visible {
+  background: rgb(255 255 255 / 9%);
+  color: #fff;
+}
+
+.workspace-app.task-shell .workspace-nav-link[aria-current='page'] {
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  box-shadow: inset 3px 0 #f2a932;
+}
+
+.workspace-app.task-shell .workspace-nav-link[aria-current='page']::before {
+  display: none;
+}
+
+.workspace-app.task-shell .workspace-home-link {
+  border-color: rgb(255 255 255 / 20%);
+  background: rgb(255 255 255 / 5%);
+  color: rgb(242 249 246 / 78%);
+}
+
+.workspace-app.task-shell .workspace-home-link:hover,
+.workspace-app.task-shell .workspace-home-link:focus-visible {
+  border-color: #f2a932;
+  color: #ffc25a;
+}
+
+.workspace-app.task-shell .workspace-topbar,
+.workspace-app.task-shell.admin-app .workspace-topbar {
+  min-height: 72px;
+  border-bottom: 1px solid rgb(139 198 190 / 34%);
+  background: linear-gradient(100deg, rgb(5 40 43 / 42%), rgb(11 64 66 / 28%));
+  box-shadow: 0 8px 24px rgb(4 36 38 / 8%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+
+.workspace-app.task-shell .workspace-topbar strong,
+.workspace-app.task-shell.admin-app .workspace-topbar strong {
+  color: #fff;
+}
+
+.workspace-app.task-shell .workspace-content {
+  background: transparent;
+}
+
+.workspace-app.task-shell .workspace-heading h1,
+.workspace-app.task-shell .module-page-heading h1,
+.workspace-app.task-shell .task-page-heading h1 {
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .workspace-heading > p,
+.workspace-app.task-shell .module-page-heading > p,
+.workspace-app.task-shell .task-page-heading > p {
+  color: var(--task-muted);
+}
+
+.workspace-app.task-shell
+  :is(
+    .resource-card,
+    .help-contact-card,
+    .report-preview-card,
+    .learning-note,
+    .help-preview-notice,
+    .report-preview-warning,
+    .admin-overview-intro,
+    .admin-data-metric,
+    .admin-workflow-card,
+    .admin-submission-card,
+    .admin-analysis-card,
+    .admin-map-card,
+    .admin-area-map,
+    .admin-report-queue,
+    .admin-queue-toolbar
+  ) {
+  border-color: rgb(71 139 130 / 25%);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 48%), rgb(240 251 247 / 30%));
+  background-color: rgb(255 255 255 / 40%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 72%),
+    0 18px 42px rgb(7 50 47 / 10%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.workspace-app.task-shell .resource-card,
+.workspace-app.task-shell .help-contact-card,
+.workspace-app.task-shell .report-preview-card,
+.workspace-app.task-shell .admin-workflow-card,
+.workspace-app.task-shell .admin-submission-card,
+.workspace-app.task-shell .admin-analysis-card,
+.workspace-app.task-shell .admin-map-card,
+.workspace-app.task-shell .admin-data-metric {
+  border-radius: 16px;
+}
+
+.workspace-app.task-shell .admin-overview-intro {
+  border: 1px solid rgb(100 204 193 / 50%);
+  background:
+    linear-gradient(105deg, rgb(4 39 42 / 62%), rgb(8 64 66 / 38%)),
+    url('/images/community-meeting.jpg') center 44% / cover;
+  box-shadow: 0 18px 44px rgb(4 38 39 / 16%);
+  color: #fff;
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+
+.workspace-app.task-shell .admin-overview-intro .workspace-eyebrow {
+  color: #ffb941;
+}
+
+.workspace-app.task-shell .admin-overview-intro h1,
+.workspace-app.task-shell .admin-overview-intro p {
+  color: #fff;
+}
+
+.workspace-app.task-shell .admin-data-metric > span {
+  color: #68817c;
+}
+
+.workspace-app.task-shell .admin-data-metric > strong {
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .admin-workflow-card {
+  color: var(--task-ink);
+}
+
+.workspace-app.task-shell .admin-workflow-card:hover,
+.workspace-app.task-shell .admin-workflow-card:focus-visible {
+  border-color: #e8a437;
+  background-color: rgb(255 255 255 / 94%);
+  box-shadow: 0 16px 35px rgb(7 50 47 / 14%);
+}
+
+.workspace-app.task-shell .admin-workflow-index {
+  border: 1px solid rgb(236 166 49 / 45%);
+  background: #fff5df;
+  color: #a76513;
+}
+
+.workspace-app.task-shell .admin-workflow-card strong,
+.workspace-app.task-shell .admin-submission-header h2,
+.workspace-app.task-shell .admin-analysis-card h2,
+.workspace-app.task-shell .admin-analysis-card-heading h2 {
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .admin-review-status {
+  border-color: rgb(235 164 48 / 52%);
+  background: #fff3d7;
+  color: #80550d;
+}
+
+.workspace-app.task-shell .admin-queue-toolbar {
+  border-radius: 12px;
+  background: rgb(230 241 236 / 78%);
+}
+
+.workspace-app.task-shell
+  :is(
+    .preview-field input,
+    .preview-field select,
+    .preview-field textarea,
+    .admin-queue-toolbar input
+  ) {
+  border-color: rgb(47 120 111 / 35%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 92%);
+}
+
+.workspace-app.task-shell :is(.preview-submit, .report-step-next) {
+  border: 1px solid #e49a2c;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f3ac39, #e77a2f);
+  color: #15373a;
+  font-weight: 760;
+  box-shadow: 0 8px 18px rgb(180 105 27 / 15%);
+}
+
+.workspace-app.task-shell .workspace-footer {
+  border-color: rgb(112 183 174 / 32%);
+  background: rgb(5 42 45 / 92%);
+  color: rgb(238 247 243 / 76%);
+}
+
+.workspace-app.task-shell .workspace-footer .public-language-switcher {
+  color: #eaf4f0;
+}
+
+.workspace-app.task-shell .public-language-switcher select,
+.workspace-app.task-shell .public-theme-toggle {
+  border-color: rgb(133 206 196 / 38%);
+  background: rgb(255 255 255 / 9%);
+  color: #f5fbf8;
+}
+
+.workspace-app.task-shell .task-page .task-choice-list {
+  border: 0;
+}
+
+.workspace-app.task-shell .task-page .task-choice-link,
+.workspace-app.task-shell .task-page .task-choice-link:last-child {
+  border: 1px solid rgb(84 169 160 / 35%);
+  background: rgb(255 255 255 / 78%);
+  color: var(--task-navy);
+  box-shadow: 0 12px 28px rgb(7 50 47 / 7%);
+}
+
+.workspace-app.task-shell .task-page .task-choice-link:hover,
+.workspace-app.task-shell .task-page .task-choice-link:focus-visible {
+  border-color: #e5a235;
+  background: rgb(255 255 255 / 96%);
+}
+
+.workspace-app.task-shell .task-page .task-choice-copy strong {
+  color: var(--task-navy);
+}
+
+.workspace-app.task-shell .task-page .task-choice-copy small {
+  color: var(--task-muted);
+}
+
+.workspace-app.task-shell .task-page .task-choice-number,
+.workspace-app.task-shell .task-page .task-choice-arrow {
+  color: #c2711d;
+}
+
+.workspace-app.task-shell .task-page-note {
+  border-color: var(--task-line);
+}
+
+.workspace-app.task-shell.admin-app .admin-review-link,
+.workspace-app.task-shell .resource-card a,
+.workspace-app.task-shell .help-source-link {
+  color: #126b60;
+}
+
+.workspace-app.task-shell .admin-review-link:focus-visible,
+.workspace-app.task-shell .resource-card a:focus-visible,
+.workspace-app.task-shell .help-source-link:focus-visible {
+  outline: 3px solid #e5a235;
+  outline-offset: 3px;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell {
+  --task-navy: #dff0ec;
+  --task-ink: #e1eeeb;
+  --task-muted: #aec4bf;
+  --task-teal: #80d0c3;
+  --task-paper: #0a1b1e;
+  --task-line: #2d4a4b;
+  background: radial-gradient(ellipse at 85% 0%, rgb(31 92 88 / 28%), transparent 38%), #0a1b1e;
+  color: #e2eeeb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-main {
+  background: transparent;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-sidebar {
+  border-right-color: rgb(129 203 194 / 22%);
+  background: linear-gradient(180deg, rgb(3 24 27 / 68%), rgb(5 37 40 / 52%));
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  backdrop-filter: blur(30px) saturate(165%);
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-topbar,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-topbar {
+  border-bottom-color: rgb(129 203 194 / 20%);
+  background: linear-gradient(100deg, rgb(2 22 25 / 48%), rgb(5 37 40 / 30%));
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .workspace-topbar strong,
+    .workspace-heading h1,
+    .module-page-heading h1,
+    .task-page-heading h1
+  ) {
+  color: #e7f3f0;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .workspace-heading > p,
+    .module-page-heading > p,
+    .task-page-heading > p,
+    .admin-section-heading > p
+  ) {
+  color: #b0c4bf;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .resource-card,
+    .help-contact-card,
+    .report-preview-card,
+    .learning-note,
+    .help-preview-notice,
+    .report-preview-warning,
+    .admin-data-metric,
+    .admin-workflow-card,
+    .admin-submission-card,
+    .admin-analysis-card,
+    .admin-map-card,
+    .admin-area-map,
+    .admin-report-queue,
+    .admin-queue-toolbar
+  ) {
+  border-color: rgb(111 182 173 / 24%);
+  background-image: linear-gradient(135deg, rgb(204 255 245 / 13%), rgb(7 40 43 / 42%));
+  background-color: rgb(13 39 42 / 54%);
+  color: #dfebe8;
+  box-shadow:
+    inset 0 1px 0 rgb(224 255 248 / 18%),
+    0 18px 42px rgb(0 10 12 / 28%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .admin-overview-intro {
+  background:
+    linear-gradient(105deg, rgb(2 27 30 / 62%), rgb(5 45 49 / 40%)),
+    url('/images/community-meeting.jpg') center 44% / cover;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-data-metric > span,
+    .admin-submission-fields dt,
+    .admin-review-caveat,
+    .admin-empty-state
+  ) {
+  color: #a9c1bb;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-data-metric > strong,
+    .admin-workflow-card strong,
+    .admin-submission-header h2,
+    .admin-analysis-card h2,
+    .admin-analysis-card-heading h2,
+    .admin-submission-fields dd
+  ) {
+  color: #e1eeeb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .admin-workflow-card:hover,
+html[data-theme='dark'] .workspace-app.task-shell .admin-workflow-card:focus-visible {
+  border-color: #e2a33b;
+  background-color: rgb(19 55 57 / 96%);
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .admin-queue-toolbar {
+  background: rgb(19 53 54 / 92%);
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .preview-field input,
+    .preview-field select,
+    .preview-field textarea,
+    .admin-queue-toolbar input
+  ) {
+  border-color: rgb(120 185 176 / 30%);
+  background: #0c2427;
+  color: #e5f0ed;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-footer {
+  border-color: rgb(104 171 163 / 24%);
+  background: rgb(3 25 28 / 94%);
+  color: #b8cbc6;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .task-page .task-choice-link,
+html[data-theme='dark'] .workspace-app.task-shell .task-page .task-choice-link:last-child {
+  border-color: rgb(104 180 170 / 34%);
+  background: rgb(12 42 45 / 86%);
+  color: #edf7f3;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .task-page .task-choice-copy strong,
+html[data-theme='dark'] .workspace-app.task-shell .task-page .task-choice-copy small {
+  color: #e0eeea;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-footer .public-language-switcher {
+  color: #c6d8d3;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  .workspace-footer
+  :is(.public-language-switcher select, .public-theme-toggle) {
+  border-color: rgb(125 194 184 / 30%);
+  background: #102f32;
+  color: #e4f1ed;
+}
+
+.admin-login-screen {
+  background: #06282c;
+}
+
+.admin-login-mark {
+  display: flex;
+  width: 84px;
+  height: 56px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.admin-login-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-login-card {
+  border-color: rgb(126 218 205 / 52%);
+  background: rgb(6 43 46 / 48%);
+  box-shadow:
+    0 24px 72px rgb(1 21 24 / 40%),
+    inset 0 1px 0 rgb(231 255 248 / 24%);
+  color: #f2f8f5;
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+}
+
+.admin-login-brand,
+.admin-login-card h1 {
+  color: #f5faf7;
+}
+
+.admin-login-eyebrow {
+  color: #ffc04a;
+}
+
+.admin-login-intro,
+.admin-login-status {
+  color: rgb(235 247 242 / 78%);
+}
+
+.admin-login-fields label {
+  color: #e7f3ef;
+}
+
+.admin-login-fields input {
+  border-color: rgb(147 208 198 / 44%);
+  background: rgb(244 252 248 / 13%);
+  color: #f7fbf9;
+}
+
+.admin-login-fields input::placeholder {
+  color: rgb(228 241 236 / 62%);
+}
+
+.admin-login-submit {
+  border-color: #f1a332;
+  background: linear-gradient(135deg, #f4b343, #e87b31);
+  color: #18393b;
+}
+
+.admin-login-back {
+  color: #ffd072;
+}
+
+/* CivicWatch light-blue design system */
+:root {
+  color-scheme: light;
+  --ink: #20364b;
+  --navy: #20364b;
+  --teal: #287bb7;
+  --accent: #e6b947;
+  --paper: #f3f9fe;
+  --paper-deep: #e6f2fb;
+  --line: #c9deee;
+  background: #f3f9fe;
+  color: #20364b;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #eaf4fb;
+  --navy: #eaf4fb;
+  --teal: #8ecaf1;
+  --accent: #e6c361;
+  --paper: #10263a;
+  --paper-deep: #19364f;
+  --line: #35546c;
+  background: #10263a;
+  color: #eaf4fb;
+}
+
+/* Photo-led public homepage with blue glass and restrained gold details. */
+.task-home {
+  --task-navy: #20364b;
+  --task-navy-deep: #142b40;
+  --task-ink: #20364b;
+  --task-muted: #60778b;
+  --task-teal: #287bb7;
+  --task-coral: #287bb7;
+  --task-sand: #e6c361;
+  --task-paper: #f3f9fe;
+  --task-line: #c9deee;
+  background-color: #18344c;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgb(15 38 59 / 77%) 0%,
+      rgb(28 67 98 / 45%) 52%,
+      rgb(31 78 114 / 18%) 100%
+    ),
+    url('/images/women-leadership.jpg');
+  color: #f6fbff;
+}
+
+.task-home .task-header {
+  border-color: rgb(196 229 250 / 40%);
+  background: linear-gradient(110deg, rgb(23 54 81 / 34%), rgb(65 122 166 / 24%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    0 14px 34px rgb(10 32 52 / 18%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+
+.task-home .community-header-nav a:not(.admin-entry-link) {
+  color: #f3f9fe;
+}
+
+.task-home .community-header-nav .admin-entry-link {
+  border-color: #8fc8ee;
+  background: linear-gradient(135deg, #438bc5, #286da5);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    0 10px 24px rgb(8 28 49 / 23%);
+}
+
+.task-home .community-header-nav .admin-entry-link:hover,
+.task-home .community-header-nav .admin-entry-link:focus-visible {
+  border-color: #d3ecfc;
+  background: linear-gradient(135deg, #5ca5d8, #3479b6);
+}
+
+.task-kicker {
+  border-color: rgb(170 216 245 / 65%);
+  background: rgb(24 64 96 / 45%);
+  color: #e1f3ff;
+}
+
+.task-safety-note {
+  border-color: #a3d5f3;
+  background: linear-gradient(105deg, rgb(27 65 95 / 42%), rgb(19 48 74 / 32%));
+  color: #f5faff;
+}
+
+.task-safety-note > span {
+  background: #e6c361;
+  color: #20364b;
+}
+
+.task-choice-link,
+.task-choice-urgent {
+  border-color: rgb(169 218 250 / 65%);
+  background: linear-gradient(
+    135deg,
+    rgb(220 242 255 / 21%),
+    rgb(53 111 158 / 39%) 54%,
+    rgb(23 55 84 / 43%)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(248 253 255 / 27%),
+    0 18px 38px rgb(9 28 48 / 25%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.task-choice-link:hover,
+.task-choice-link:focus-visible {
+  border-color: #e6c361;
+  background: linear-gradient(135deg, rgb(235 248 255 / 29%), rgb(58 122 174 / 49%));
+}
+
+.task-choice-arrow,
+.task-choice-urgent .task-choice-number,
+.task-choice-urgent .task-choice-arrow {
+  color: #f0d37f;
+}
+
+.task-home .task-footer {
+  border-top-color: rgb(180 219 245 / 42%);
+  background: linear-gradient(115deg, rgb(17 43 68 / 50%), rgb(41 87 126 / 36%));
+  box-shadow:
+    inset 0 1px 0 rgb(245 251 255 / 18%),
+    0 -18px 44px rgb(9 26 46 / 20%);
+  color: #f1f8fd;
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+}
+
+.task-home .task-footer :is(h2, strong, .task-footer-tagline) {
+  color: #fff;
+}
+
+.task-home .task-footer :is(small, p, a, .task-footer-bottom) {
+  color: rgb(239 247 252 / 88%);
+}
+
+.task-footer-nav,
+.task-footer-preferences {
+  border-left-color: rgb(205 231 249 / 30%);
+}
+
+.task-footer-bottom {
+  border-top-color: rgb(205 231 249 / 27%);
+}
+
+/* Community and admin workspaces use the same bright glass surfaces. */
+.workspace-app.task-shell {
+  --task-navy: #20364b;
+  --task-navy-deep: #142b40;
+  --task-ink: #20364b;
+  --task-muted: #60778b;
+  --task-teal: #287bb7;
+  --task-coral: #287bb7;
+  --task-sand: #e6c361;
+  --task-paper: #f3f9fe;
+  --task-line: #c9deee;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 82% 0%, rgb(174 216 243 / 34%), transparent 38%), #f3f9fe;
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-sidebar {
+  border-right-color: rgb(105 164 205 / 32%);
+  background: linear-gradient(165deg, rgb(229 242 251 / 93%), rgb(207 230 247 / 86%));
+  box-shadow: 10px 0 34px rgb(34 73 106 / 10%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+}
+
+.workspace-app.task-shell .workspace-brand,
+.workspace-app.task-shell .workspace-brand strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-brand small,
+.workspace-app.task-shell .workspace-side-label {
+  color: #426782;
+}
+
+.workspace-app.task-shell .workspace-side-label,
+.workspace-app.task-shell .workspace-top-kicker {
+  color: #287bb7;
+}
+
+.workspace-app.task-shell .workspace-nav-link,
+.workspace-app.task-shell .workspace-home-link {
+  color: #36546c;
+}
+
+.workspace-app.task-shell .workspace-nav-link:hover,
+.workspace-app.task-shell .workspace-nav-link:focus-visible {
+  background: rgb(255 255 255 / 62%);
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-nav-link[aria-current='page'] {
+  border-radius: 10px;
+  background: #3479b6;
+  box-shadow:
+    inset 4px 0 #e6c361,
+    0 8px 20px rgb(40 94 141 / 16%);
+  color: #fff;
+}
+
+.workspace-app.task-shell .workspace-home-link {
+  border-color: rgb(84 145 187 / 34%);
+  background: rgb(255 255 255 / 38%);
+  color: #36546c;
+}
+
+.workspace-app.task-shell .workspace-home-link:hover,
+.workspace-app.task-shell .workspace-home-link:focus-visible {
+  border-color: #3479b6;
+  background: rgb(255 255 255 / 75%);
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-topbar {
+  border-bottom-color: rgb(105 164 205 / 29%);
+  background: linear-gradient(110deg, rgb(239 248 254 / 81%), rgb(206 231 249 / 65%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 76%),
+    0 10px 28px rgb(38 71 98 / 8%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+}
+
+.workspace-app.task-shell .workspace-topbar strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-content {
+  background: transparent;
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-heading h1,
+.workspace-app.task-shell .module-page-heading h1,
+.workspace-app.task-shell .task-page-heading h1,
+.workspace-app.task-shell .admin-page-heading h1 {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .workspace-heading > p,
+.workspace-app.task-shell .module-page-heading > p,
+.workspace-app.task-shell .task-page-heading > p,
+.workspace-app.task-shell .admin-page-heading > p {
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .workspace-eyebrow,
+.workspace-app.task-shell .module-page-heading .workspace-eyebrow,
+.workspace-app.task-shell .admin-page-heading .workspace-eyebrow {
+  color: #287bb7;
+}
+
+.workspace-app.task-shell:not(.admin-app) .module-page-intro {
+  min-height: 210px;
+  align-items: center;
+  padding: clamp(26px, 4vw, 44px);
+  border: 1px solid rgb(92 153 195 / 32%);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 76%), rgb(203 230 249 / 72%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 86%),
+    0 18px 42px rgb(38 71 98 / 11%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+}
+
+.workspace-app.task-shell.admin-app .module-page-intro,
+.workspace-app.task-shell .workspace-heading {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #20364b;
+}
+
+.workspace-app.task-shell
+  :is(
+    .workspace-preview-note,
+    .admin-access-notice,
+    .help-preview-notice,
+    .report-preview-warning,
+    .start-here-card,
+    .resource-card,
+    .help-contact-card,
+    .learning-note,
+    .report-preview-card,
+    .admin-overview-intro,
+    .admin-overview-card,
+    .admin-data-metric,
+    .admin-workflow,
+    .admin-workflow-card,
+    .admin-analysis-card,
+    .admin-map-card,
+    .admin-area-map,
+    .admin-report-queue,
+    .admin-queue-toolbar,
+    .admin-submission-card,
+    .admin-empty-state,
+    .module-purpose-card,
+    .module-role-card,
+    .capability-card,
+    .module-flow-section,
+    .module-flow-list li,
+    .safeguard-section,
+    .hotspot-status,
+    .admin-synthetic-map-section
+  ) {
+  border: 1px solid rgb(98 159 200 / 28%);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 86%), rgb(220 239 251 / 66%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 88%),
+    0 16px 36px rgb(36 77 111 / 8%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+.workspace-app.task-shell .admin-overview-intro {
+  min-height: 0;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 92%), rgb(201 229 249 / 76%));
+  color: #20364b;
+}
+
+.workspace-app.task-shell .admin-overview-intro :is(h1, p, .workspace-eyebrow) {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .admin-overview-intro .workspace-eyebrow {
+  color: #287bb7;
+}
+
+.workspace-app.task-shell .admin-data-metric > span,
+.workspace-app.task-shell .admin-workflow-card small,
+.workspace-app.task-shell .admin-submission-reference,
+.workspace-app.task-shell .admin-submission-fields dt,
+.workspace-app.task-shell .admin-queue-count,
+.workspace-app.task-shell .admin-map-status,
+.workspace-app.task-shell .admin-review-caveat,
+.workspace-app.task-shell .admin-area-map-footnote {
+  color: #5a7285;
+}
+
+.workspace-app.task-shell .admin-page-heading :is(h1, p),
+.workspace-app.task-shell .admin-section-heading h2,
+.workspace-app.task-shell .admin-workflow-card strong,
+.workspace-app.task-shell .admin-analysis-card h2,
+.workspace-app.task-shell .admin-analysis-card-heading h2,
+.workspace-app.task-shell .admin-queue-heading h2,
+.workspace-app.task-shell .admin-list-heading,
+.workspace-app.task-shell .admin-submission-header h2,
+.workspace-app.task-shell .admin-data-metric > strong,
+.workspace-app.task-shell .admin-submission-fields dd,
+.workspace-app.task-shell .admin-area-map-canvas strong,
+.workspace-app.task-shell .module-purpose-card h2,
+.workspace-app.task-shell .module-role-card strong,
+.workspace-app.task-shell .safeguard-section h2 {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .admin-page-heading > p,
+.workspace-app.task-shell .admin-section-heading > p,
+.workspace-app.task-shell .admin-workflow-card p,
+.workspace-app.task-shell .admin-analysis-card p,
+.workspace-app.task-shell .admin-area-map-canvas p,
+.workspace-app.task-shell .admin-submission-description,
+.workspace-app.task-shell .admin-empty-state,
+.workspace-app.task-shell .admin-service-note,
+.workspace-app.task-shell .admin-access-notice p,
+.workspace-app.task-shell .module-role-card p,
+.workspace-app.task-shell .module-flow-list li > strong,
+.workspace-app.task-shell .safeguard-section li,
+.workspace-app.task-shell .help-contact-card p,
+.workspace-app.task-shell .resource-card p {
+  color: #526b7f;
+}
+
+.workspace-app.task-shell :is(.admin-list-heading span, .admin-workflow-index) {
+  border-color: rgb(75 137 184 / 35%);
+  background: #e6f3fc;
+  color: #236da5;
+}
+
+.workspace-app.task-shell :is(.admin-review-status, .queue-stage, .synthetic-record-badge) {
+  border-color: rgb(184 146 49 / 42%);
+  background: #fff5d5;
+  color: #5f4d1b;
+}
+
+.workspace-app.task-shell .admin-review-link,
+.workspace-app.task-shell .admin-workflow-arrow,
+.workspace-app.task-shell .help-source-link,
+.workspace-app.task-shell .resource-card a {
+  color: #236da5;
+}
+
+.workspace-app.task-shell .admin-data-bar {
+  background: #d8eaf7;
+}
+
+.workspace-app.task-shell .admin-data-bar i {
+  background: linear-gradient(90deg, #8bc8ed, #287bb7);
+}
+
+.workspace-app.task-shell .admin-map-status {
+  border-color: rgb(75 137 184 / 32%);
+  background: #edf7fd;
+}
+
+.workspace-app.task-shell .admin-area-map figcaption,
+.workspace-app.task-shell .admin-submission-fields {
+  border-color: rgb(98 159 200 / 26%);
+}
+
+.workspace-app.task-shell .admin-area-map-canvas {
+  background-color: rgb(234 245 253 / 82%);
+  background-image:
+    linear-gradient(rgb(116 169 203 / 19%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(116 169 203 / 19%) 1px, transparent 1px);
+}
+
+.workspace-app.task-shell .admin-area-map-canvas svg {
+  stroke: #4387b5;
+}
+
+.workspace-app.task-shell
+  :is(
+    .admin-queue-toolbar input,
+    .preview-field input,
+    .preview-field select,
+    .preview-field textarea
+  ) {
+  border-color: rgb(75 137 184 / 35%);
+  background: rgb(255 255 255 / 86%);
+  color: #20364b;
+}
+
+.workspace-app.task-shell
+  :is(
+    .admin-queue-toolbar input,
+    .preview-field input,
+    .preview-field select,
+    .preview-field textarea
+  )::placeholder {
+  color: #6c8295;
+}
+
+.workspace-app.task-shell .emergency-links a {
+  border-color: rgb(75 137 184 / 34%);
+  background: rgb(235 246 253 / 88%);
+  color: #20364b;
+}
+
+.workspace-app.task-shell .emergency-links a:hover,
+.workspace-app.task-shell .emergency-links a:focus-visible {
+  border-color: #287bb7;
+  background: #d9edfb;
+  color: #1d5e91;
+}
+
+.workspace-app.task-shell :is(.preview-submit, .report-step-next) {
+  border-color: #287bb7;
+  background: linear-gradient(135deg, #5ca5d8, #287bb7);
+  color: #fff;
+  box-shadow: 0 10px 22px rgb(40 94 141 / 18%);
+}
+
+.workspace-app.task-shell .workspace-footer {
+  border-color: rgb(100 160 201 / 27%);
+  background: linear-gradient(120deg, rgb(232 245 253 / 86%), rgb(202 229 248 / 72%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 68%),
+    0 -12px 32px rgb(38 71 98 / 7%);
+  color: #36546c;
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.workspace-app.task-shell .workspace-footer :is(a, span, p, strong) {
+  color: #36546c;
+}
+
+.workspace-app.task-shell .admin-workflow-card:hover,
+.workspace-app.task-shell .admin-workflow-card:focus-visible,
+.workspace-app.task-shell .admin-overview-card:hover,
+.workspace-app.task-shell .admin-overview-card:focus-visible,
+.workspace-app.task-shell .help-contact-card:hover,
+.workspace-app.task-shell .resource-card:hover {
+  border-color: #78b3d9;
+  background: linear-gradient(135deg, rgb(255 255 255 / 94%), rgb(211 235 250 / 82%));
+  box-shadow: 0 20px 42px rgb(33 76 112 / 14%);
+}
+
+html[data-theme='dark'] .task-home {
+  background-color: #10263a;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgb(9 25 41 / 84%) 0%,
+      rgb(16 42 64 / 63%) 52%,
+      rgb(15 38 59 / 37%) 100%
+    ),
+    url('/images/women-leadership.jpg');
+}
+
+html[data-theme='dark'] .task-home .task-header {
+  border-color: rgb(151 200 235 / 33%);
+  background: linear-gradient(110deg, rgb(12 31 49 / 47%), rgb(27 61 91 / 37%));
+}
+
+html[data-theme='dark'] .task-home .task-footer {
+  border-top-color: rgb(151 200 235 / 30%);
+  background: linear-gradient(115deg, rgb(10 28 46 / 62%), rgb(26 58 88 / 47%));
+}
+
+html[data-theme='dark'] .workspace-app.task-shell {
+  --task-navy: #eaf4fb;
+  --task-navy-deep: #d7eaf7;
+  --task-ink: #eaf4fb;
+  --task-muted: #b7ccdc;
+  --task-teal: #8ecaf1;
+  --task-coral: #8ecaf1;
+  --task-sand: #e6c361;
+  --task-paper: #10263a;
+  --task-line: #35546c;
+  background: radial-gradient(ellipse at 82% 0%, rgb(72 135 184 / 20%), transparent 40%), #10263a;
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-sidebar {
+  border-right-color: rgb(141 194 229 / 24%);
+  background: linear-gradient(165deg, rgb(17 42 64 / 94%), rgb(20 50 74 / 88%));
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-brand,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-brand strong,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-topbar strong,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-content {
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-brand small,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-side-label,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-top-kicker {
+  color: #a9d4f1;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-nav-link,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-home-link {
+  color: #d3e5f2;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-nav-link[aria-current='page'] {
+  background: #286da5;
+  color: #fff;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-topbar {
+  background: linear-gradient(110deg, rgb(21 46 69 / 82%), rgb(29 64 94 / 72%));
+}
+
+html[data-theme='dark'] .workspace-app.task-shell:not(.admin-app) .module-page-intro {
+  border-color: rgb(129 186 224 / 34%);
+  background: linear-gradient(135deg, rgb(19 43 65 / 90%), rgb(27 62 91 / 82%));
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .workspace-heading h1,
+html[data-theme='dark'] .workspace-app.task-shell .module-page-heading h1,
+html[data-theme='dark'] .workspace-app.task-shell .task-page-heading h1,
+html[data-theme='dark'] .workspace-app.task-shell .admin-page-heading h1,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-heading > p,
+html[data-theme='dark'] .workspace-app.task-shell .module-page-heading > p,
+html[data-theme='dark'] .workspace-app.task-shell .task-page-heading > p,
+html[data-theme='dark'] .workspace-app.task-shell .admin-page-heading > p,
+html[data-theme='dark'] .workspace-app.task-shell .workspace-eyebrow {
+  color: #eaf4fb;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .workspace-preview-note,
+    .admin-access-notice,
+    .help-preview-notice,
+    .report-preview-warning,
+    .start-here-card,
+    .resource-card,
+    .help-contact-card,
+    .learning-note,
+    .report-preview-card,
+    .admin-overview-intro,
+    .admin-overview-card,
+    .admin-data-metric,
+    .admin-workflow,
+    .admin-workflow-card,
+    .admin-analysis-card,
+    .admin-map-card,
+    .admin-area-map,
+    .admin-report-queue,
+    .admin-queue-toolbar,
+    .admin-submission-card,
+    .admin-empty-state,
+    .module-purpose-card,
+    .module-role-card,
+    .capability-card,
+    .module-flow-section,
+    .module-flow-list li,
+    .safeguard-section,
+    .hotspot-status,
+    .admin-synthetic-map-section
+  ) {
+  border-color: rgb(133 190 227 / 31%);
+  background: linear-gradient(135deg, rgb(33 63 89 / 91%), rgb(20 46 71 / 88%));
+  box-shadow:
+    inset 0 1px 0 rgb(225 244 255 / 14%),
+    0 18px 42px rgb(4 16 30 / 24%);
+  color: #eaf4fb;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-page-heading h1,
+    .admin-section-heading h2,
+    .admin-workflow-card strong,
+    .admin-analysis-card h2,
+    .admin-analysis-card-heading h2,
+    .admin-queue-heading h2,
+    .admin-list-heading,
+    .admin-submission-header h2,
+    .admin-data-metric > strong,
+    .admin-submission-fields dd,
+    .admin-area-map-canvas strong,
+    .module-purpose-card h2,
+    .module-role-card strong,
+    .safeguard-section h2,
+    .workspace-heading h1,
+    .module-page-heading h1,
+    .task-page-heading h1
+  ) {
+  color: #eaf4fb;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-page-heading > p,
+    .admin-section-heading > p,
+    .admin-workflow-card p,
+    .admin-analysis-card p,
+    .admin-area-map-canvas p,
+    .admin-submission-description,
+    .admin-empty-state,
+    .admin-service-note,
+    .module-role-card p,
+    .module-flow-list li > strong,
+    .safeguard-section li,
+    .help-contact-card p,
+    .resource-card p,
+    .workspace-heading > p,
+    .module-page-heading > p
+  ) {
+  color: #bfd2e1;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-queue-toolbar input,
+    .preview-field input,
+    .preview-field select,
+    .preview-field textarea,
+    .emergency-links a
+  ) {
+  border-color: rgb(145 199 236 / 38%);
+  background: rgb(16 39 61 / 86%);
+  color: #eaf4fb;
+}
+
+/* Admin login keeps its full photo and uses a bright frosted glass panel. */
+.admin-login-screen {
+  background: #10263a;
+}
+
+.admin-login-scrim {
+  background:
+    linear-gradient(115deg, rgb(9 28 46 / 62%), rgb(27 67 101 / 43%) 50%, rgb(11 31 50 / 58%)),
+    linear-gradient(0deg, rgb(8 24 40 / 35%), transparent 38%, rgb(9 27 43 / 18%));
+}
+
+.admin-login-card {
+  border-color: rgb(207 232 249 / 82%);
+  background: linear-gradient(135deg, rgb(248 252 255 / 83%), rgb(210 234 250 / 72%));
+  box-shadow:
+    0 28px 76px rgb(6 24 41 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 92%);
+  color: #20364b;
+  -webkit-backdrop-filter: blur(32px) saturate(155%);
+  backdrop-filter: blur(32px) saturate(155%);
+}
+
+.admin-login-brand,
+.admin-login-card h1 {
+  color: #20364b;
+}
+
+.admin-login-eyebrow,
+.admin-login-back {
+  color: #286da5;
+}
+
+.admin-login-intro,
+.admin-login-status {
+  color: #526b7f;
+}
+
+.admin-login-fields label {
+  color: #36546c;
+}
+
+.admin-login-fields input {
+  border-color: rgb(82 145 188 / 42%);
+  background: rgb(255 255 255 / 68%);
+  color: #20364b;
+}
+
+.admin-login-fields input::placeholder {
+  color: #6c8295;
+}
+
+.admin-login-fields input:focus-visible {
+  border-color: #287bb7;
+  outline: 2px solid rgb(40 123 183 / 40%);
+  outline-offset: 2px;
+}
+
+.admin-login-submit {
+  border-color: #287bb7;
+  background: linear-gradient(135deg, #5ca5d8, #287bb7);
+  color: #fff;
+  box-shadow: 0 10px 20px rgb(40 94 141 / 20%);
+}
+
+html[data-theme='dark'] .admin-login-card {
+  border-color: rgb(155 204 238 / 40%);
+  background: linear-gradient(135deg, rgb(20 47 71 / 86%), rgb(24 59 89 / 80%));
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .admin-login-brand,
+html[data-theme='dark'] .admin-login-card h1,
+html[data-theme='dark'] .admin-login-fields label {
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .admin-login-intro,
+html[data-theme='dark'] .admin-login-status {
+  color: #bfd2e1;
+}
+
+html[data-theme='dark'] .admin-login-fields input {
+  border-color: rgb(145 199 236 / 38%);
+  background: rgb(11 31 50 / 54%);
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .admin-login-fields input::placeholder,
+html[data-theme='dark'] .admin-login-eyebrow,
+html[data-theme='dark'] .admin-login-back {
+  color: #91ccf2;
+}
+
+.workspace-app.task-shell .task-page .task-choice-link {
+  border-color: rgb(98 159 200 / 30%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 90%), rgb(218 239 252 / 76%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 88%),
+    0 16px 34px rgb(36 77 111 / 8%);
+}
+
+.workspace-app.task-shell .task-page .task-choice-link:hover,
+.workspace-app.task-shell .task-page .task-choice-link:focus-visible {
+  border-color: #78b3d9;
+  background: #fff;
+}
+
+.workspace-app.task-shell .task-page .task-choice-number,
+.workspace-app.task-shell .task-page .task-choice-arrow {
+  color: #287bb7;
+}
+
+.workspace-app.task-shell .report-safety-panel {
+  border-color: rgb(98 159 200 / 32%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 84%), rgb(224 240 251 / 70%));
+}
+
+.workspace-app.task-shell .report-safety-symbol {
+  border-color: #78b3d9;
+  background: #e6f3fc;
+  color: #287bb7;
+}
+
+.workspace-app.task-shell .report-progress li {
+  border-color: rgb(98 159 200 / 30%);
+  background: rgb(255 255 255 / 78%);
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .report-progress li[aria-current='step'] {
+  border-color: #78b3d9;
+  background: #dceefb;
+  color: #20364b;
+}
+
+.workspace-app.task-shell .learning-note,
+.workspace-app.task-shell .learning-note strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .learning-note a {
+  color: #236da5;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  .admin-overview-intro
+  :is(h1, p, .workspace-eyebrow),
+html[data-theme='dark'] .workspace-app.task-shell .learning-note,
+html[data-theme='dark'] .workspace-app.task-shell .learning-note strong {
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .learning-note a {
+  color: #91ccf2;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .report-progress li {
+  border-color: rgb(133 190 227 / 30%);
+  background: rgb(21 48 72 / 80%);
+  color: #bfd2e1;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .report-progress li[aria-current='step'] {
+  background: rgb(40 109 165 / 50%);
+  color: #eaf4fb;
+}
+
+/* Admin-specific legacy selectors have higher specificity than the shared shell. */
+.workspace-app.task-shell.admin-app .workspace-sidebar {
+  border-right-color: rgb(105 164 205 / 32%);
+  background: linear-gradient(165deg, rgb(229 242 251 / 93%), rgb(207 230 247 / 86%));
+  box-shadow: 10px 0 34px rgb(34 73 106 / 10%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand,
+.workspace-app.task-shell.admin-app .workspace-brand strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand small,
+.workspace-app.task-shell.admin-app .workspace-side-label,
+.workspace-app.task-shell.admin-app .workspace-nav-number {
+  color: #426782;
+}
+
+.workspace-app.task-shell.admin-app .workspace-brand-mark {
+  border: 0;
+  background: transparent;
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav-link,
+.workspace-app.task-shell.admin-app .workspace-home-link {
+  color: #36546c;
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav-link:hover,
+.workspace-app.task-shell.admin-app .workspace-nav-link:focus-visible {
+  background: rgb(255 255 255 / 62%);
+  color: #20364b;
+}
+
+.workspace-app.task-shell.admin-app .workspace-nav-link[aria-current='page'] {
+  border-radius: 10px;
+  background: #3479b6;
+  box-shadow:
+    inset 4px 0 #e6c361,
+    0 8px 20px rgb(40 94 141 / 16%);
+  color: #fff;
+}
+
+.workspace-app.task-shell.admin-app .workspace-home-link {
+  border-color: rgb(84 145 187 / 34%);
+  background: rgb(255 255 255 / 38%);
+}
+
+.workspace-app.task-shell.admin-app .workspace-home-link:hover,
+.workspace-app.task-shell.admin-app .workspace-home-link:focus-visible {
+  border-color: #3479b6;
+  background: rgb(255 255 255 / 75%);
+  color: #20364b;
+}
+
+.workspace-app.task-shell.admin-app .workspace-topbar {
+  border-bottom-color: rgb(105 164 205 / 29%);
+  background: linear-gradient(110deg, rgb(239 248 254 / 81%), rgb(206 231 249 / 65%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 76%),
+    0 10px 28px rgb(38 71 98 / 8%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+}
+
+.workspace-app.task-shell.admin-app .workspace-topbar strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell.admin-app .workspace-top-kicker {
+  color: #287bb7;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-sidebar {
+  border-right-color: rgb(141 194 229 / 24%);
+  background: linear-gradient(165deg, rgb(17 42 64 / 94%), rgb(20 50 74 / 88%));
+}
+
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-brand,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-brand strong,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-nav-link,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-home-link,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-topbar strong {
+  color: #eaf4fb;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-brand small,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-side-label,
+html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-top-kicker {
+  color: #a9d4f1;
+}
+
+.workspace-app.task-shell .report-safety-panel {
+  border-color: rgb(98 159 200 / 32%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(220 239 251 / 72%));
+  color: #20364b;
+}
+
+.workspace-app.task-shell .report-safety-panel .workspace-eyebrow {
+  color: #287bb7;
+}
+
+.workspace-app.task-shell .report-safety-panel h2,
+.workspace-app.task-shell .report-safety-panel strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .report-safety-panel li,
+.workspace-app.task-shell .report-safety-panel p {
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .report-preview-warning {
+  border-left-color: #287bb7;
+  background: #e6f2fb;
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .report-preview-warning strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .admin-service-note,
+.workspace-app.task-shell .admin-queue-empty {
+  border: 1px solid rgb(98 159 200 / 32%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(220 239 251 / 72%));
+  color: #526b7f;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .report-safety-panel,
+html[data-theme='dark'] .workspace-app.task-shell .admin-service-note,
+html[data-theme='dark'] .workspace-app.task-shell .admin-queue-empty {
+  border-color: rgb(133 190 227 / 31%);
+  background: linear-gradient(135deg, rgb(33 63 89 / 91%), rgb(20 46 71 / 88%));
+  color: #bfd2e1;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .report-safety-panel h2,
+html[data-theme='dark'] .workspace-app.task-shell .report-safety-panel strong,
+html[data-theme='dark'] .workspace-app.task-shell .report-preview-warning strong {
+  color: #eaf4fb;
+}

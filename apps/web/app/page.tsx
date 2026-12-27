@@ -1,297 +1,184 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Image from 'next/image';
+import { LanguageSwitcher } from './language-switcher';
+import { getPublicCopy } from './public-copy';
+import { getPublicLocale, getPublicTheme } from './public-locale';
+import { ThemeToggle } from './theme-toggle';
 
-const modules = [
-  {
-    slug: 'dashboard',
-    name: 'Intelligence dashboard',
-    detail: 'See approved, aggregated information in context.',
-  },
-  {
-    slug: 'incidents',
-    name: 'Incident management',
-    detail: 'Keep structured records and review history together.',
-  },
-  {
-    slug: 'reports',
-    name: 'Community reporting',
-    detail: 'Design safe intake for authorized peace monitors.',
-  },
-  {
-    slug: 'verification',
-    name: 'Verification',
-    detail: 'Assess evidence, provenance and uncertainty.',
-  },
-  {
-    slug: 'early-warning',
-    name: 'Early warning',
-    detail: 'Notice patterns through transparent indicators.',
-  },
-  {
-    slug: 'responses',
-    name: 'Peace response',
-    detail: 'Coordinate and review thoughtful follow-up.',
-  },
-  {
-    slug: 'humanitarian',
-    name: 'Humanitarian impact',
-    detail: 'Understand community needs through aggregates.',
-  },
-  {
-    slug: 'research',
-    name: 'Research & publications',
-    detail: 'Share sourced analysis with context and limits.',
-  },
-];
-
-function PeaceMark({ className = '' }: { className?: string }) {
+function CivicWatchMark() {
   return (
-    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="29" stroke="currentColor" strokeWidth="1.4" />
-      <path
-        d="M19 42c8-2 13-8 17-19 2 8 6 13 12 15-7 2-12 1-17-3-3 4-7 6-12 7Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M24 37c5 0 10 2 14 6M29 31c4 0 8 1 11 4M34 25c3 0 6 1 9 3M18 46c8-3 15-10 20-22"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span className="civicwatch-mark" aria-hidden="true">
+      <Image alt="" height={1024} src="/images/civicwatch-logo.png" width={1536} />
+    </span>
   );
 }
 
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
+export default async function HomePage() {
+  const locale = await getPublicLocale();
+  const theme = await getPublicTheme();
+  const t = getPublicCopy(locale).home;
+  const common = getPublicCopy(locale);
+  const taskPaths = [
+    {
+      number: '01',
+      label: t.choices[0][0],
+      detail: t.choices[0][1],
+      href: '/workspace/help',
+      tone: 'urgent',
+    },
+    {
+      number: '02',
+      label: t.choices[1][0],
+      detail: t.choices[1][1],
+      href: '/workspace/report',
+      tone: 'report',
+    },
+    {
+      number: '03',
+      label: t.choices[2][0],
+      detail: t.choices[2][1],
+      href: '/workspace/learn',
+      tone: 'learn',
+    },
+  ] as const;
 
-export default function HomePage() {
   return (
-    <main className="site-shell" id="top">
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="KPIP home">
-          <span className="brand-seal">
-            <PeaceMark />
+    <div className="community-home task-home">
+      <header className="community-header task-header">
+        <Link className="community-brand" href="/" aria-label={common.homeLabel}>
+          <CivicWatchMark />
+          <span>
+            <strong>CivicWatch</strong>
+            <small>{locale === 'en' ? 'COMMUNITY SAFETY' : 'USALAMA WA JAMII'}</small>
           </span>
-          <span className="brand-words">
-            <strong>KPIP</strong>
-            <small>KENYA PEACE INTELLIGENCE PLATFORM</small>
-          </span>
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a className="current" href="#top">
-            Home
-          </a>
-          <a href="#promise">Our promise</a>
-          <a href="#work">How we work</a>
-        </nav>
-        <Link className="header-link" href="/workspace">
-          Explore the platform <Arrow />
         </Link>
+        <nav className="community-header-nav" aria-label={common.siteNavigation}>
+          <Link href="/workspace/help">{t.navHelp}</Link>
+          <Link href="/workspace">{t.navServices}</Link>
+          <Link className="admin-entry-link" href="/admin">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.8 20 6v5.2c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3.2Z" />
+              <path d="m8.5 12.2 2.2 2.2 4.8-5" />
+            </svg>
+            {t.navAdmin}
+          </Link>
+        </nav>
       </header>
 
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-texture" aria-hidden="true" />
-        <div className="hero-photo">
-          <Image
-            src="/images/children-playing.jpg"
-            alt="A child playing with a rolling tire"
-            fill
-            priority
-            sizes="(max-width: 680px) 100vw, 50vw"
-          />
-        </div>
-        <div className="hero-copy">
-          <p className="hero-kicker">
-            <span /> LISTEN · CONNECT · BUILD PEACE
-          </p>
-          <h1 id="hero-title">
-            Peace
-            <br />
-            <em>starts with us.</em>
-          </h1>
-          <p className="hero-intro">
-            Hear every voice. See the whole picture. Move forward together.
-          </p>
-          <a className="button-light" href="#promise">
-            Our promise <Arrow />
-          </a>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="orbit orbit-three" />
-          <div className="hero-emblem">
-            <PeaceMark />
-          </div>
-          <span className="art-caption caption-one">LISTEN</span>
-          <span className="art-caption caption-two">UNDERSTAND</span>
-          <span className="art-caption caption-three">CONNECT</span>
-        </div>
-        <div className="hero-bottom">
-          <span>PEOPLE · DIGNITY · POSSIBILITY</span>
-          <span>
-            KENYA <i />
-          </span>
-        </div>
-      </section>
-
-      <section className="community-section" id="promise">
-        <div className="community-heading">
-          <div>
-            <span className="section-index">PEOPLE FIRST</span>
-            <h2>
-              Peace is built
-              <br />
-              <em>in everyday life.</em>
-            </h2>
-          </div>
-          <p>
-            In the games we play, the work we share and the care we show each other. Every community
-            deserves to be seen with dignity.
-          </p>
-        </div>
-        <div className="photo-grid">
-          <figure className="photo-card photo-market">
-            <Image
-              src="/images/market-vendor.jpg"
-              alt="Women working at an outdoor food market"
-              fill
-              sizes="(max-width: 680px) 100vw, 30vw"
-            />
-            <figcaption>
-              <span>WORK · COMMUNITY</span>
-              <strong>Everyday strength.</strong>
-            </figcaption>
-          </figure>
-          <figure className="photo-card photo-neighborhood">
-            <Image
-              src="/images/neighborhood-street.jpg"
-              alt="Homes and paths in a close-knit neighborhood"
-              fill
-              sizes="(max-width: 680px) 100vw, 30vw"
-            />
-            <figcaption>
-              <span>HOME · BELONGING</span>
-              <strong>Every voice matters.</strong>
-            </figcaption>
-          </figure>
-        </div>
-        <p className="community-note">Real moments. Shared hopes. A future shaped together.</p>
-      </section>
-
-      <section className="work-section" id="work">
-        <div className="work-intro">
-          <span className="section-index">OUR COMMITMENT</span>
-          <h2>
-            Listen well.
-            <br />
-            <em>Act with care.</em>
-          </h2>
-          <p>
-            KPIP helps people and organisations understand community safety and work together for
-            peace.
-          </p>
-          <Link className="work-mark" href="/workspace">
-            <PeaceMark />
-            <span>
-              EXPLORE
-              <br />
-              THE PLATFORM
+      <main className="task-front-door">
+        <section className="task-hero" aria-labelledby="task-heading">
+          <div className="task-hero-copy">
+            <span className="task-kicker">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.8 20 6v5.2c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3.2Z" />
+                <path d="m8.5 12.2 2.2 2.2 4.8-5" />
+              </svg>
+              {t.kicker}
             </span>
-          </Link>
-        </div>
-        <div className="work-list">
-          {modules.map((module, index) => (
-            <Link className="work-row" href={`/workspace/${module.slug}`} key={module.name}>
-              <span className="work-number">0{index + 1}</span>
-              <div>
-                <h3>{module.name}</h3>
-                <p>{module.detail}</p>
-              </div>
-              <span className="work-arrow" aria-hidden="true">
-                ↗
+            <h1 id="task-heading">{t.heading}</h1>
+            <p>{t.intro}</p>
+            <div className="task-safety-note">
+              <span aria-hidden="true">i</span>
+              <p>
+                {t.safety.split('112')[0]}
+                <a href="tel:112">112</a>
+                {t.safety.split('112')[1]}
+              </p>
+            </div>
+          </div>
+
+          <div className="task-choice-list" aria-label={common.serviceChoices}>
+            {taskPaths.map((task) => (
+              <Link
+                className={`task-choice-link task-choice-${task.tone}`}
+                href={task.href}
+                key={task.href}
+              >
+                <span className="task-choice-number">{task.number}</span>
+                <span className="task-choice-copy">
+                  <strong>{task.label}</strong>
+                  <small>{task.detail}</small>
+                </span>
+                <span className="task-choice-arrow" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="community-home-footer task-footer">
+        <div className="task-footer-grid">
+          <section className="task-footer-about" aria-label={common.aboutLabel}>
+            <Link className="task-footer-brand" href="/">
+              <CivicWatchMark />
+              <span>
+                <strong>CivicWatch</strong>
+                <small>COMMUNITY SAFETY</small>
               </span>
             </Link>
-          ))}
+            <p>{t.about}</p>
+          </section>
+
+          <nav className="task-footer-nav" aria-label={common.footerNavigation}>
+            <h2>{t.navHelp}</h2>
+            <Link href="/workspace/help">{t.emergencyContacts}</Link>
+            <a href="tel:112">112 · {t.emergency}</a>
+          </nav>
+
+          <nav className="task-footer-nav" aria-label={t.choices[2][0]}>
+            <h2>{t.choices[2][0]}</h2>
+            <Link href="/workspace/learn">{getPublicCopy(locale).learn.title}</Link>
+          </nav>
+
+          <nav className="task-footer-nav" aria-label={t.navServices}>
+            <h2>{t.navServices}</h2>
+            <Link href="/workspace">{t.navServices}</Link>
+            <Link href="/workspace/report">{t.choices[1][0]}</Link>
+          </nav>
+
+          <section
+            className="task-footer-preferences"
+            aria-labelledby="task-footer-preferences-heading"
+          >
+            <h2 id="task-footer-preferences-heading">{t.preferences}</h2>
+            <p>{t.preferenceNote}</p>
+            <div className="public-preference-controls">
+              <LanguageSwitcher locale={locale} />
+              <ThemeToggle locale={locale} theme={theme} />
+            </div>
+          </section>
         </div>
-      </section>
 
-      <section className="closing-message">
-        <PeaceMark />
-        <p>
-          Different voices.
-          <br />
-          <em>One peaceful future.</em>
-        </p>
-        <a href="#top" aria-label="Back to top">
-          ↑
-        </a>
-      </section>
-
-      <footer className="site-footer">
-        <a className="footer-brand" href="#top">
-          <PeaceMark />
-          <strong>KPIP</strong>
-        </a>
-        <p>
-          Kenya Peace Intelligence Platform
-          <br />
-          Peace starts with us.
-        </p>
-        <details className="photo-credits">
-          <summary>Photo credits</summary>
-          <div>
-            <span>Children at play: </span>
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Play_is_excercise._Nairobi,_Kenya.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Job Wafula
-            </a>
-            <span> · </span>
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              CC BY-SA 4.0
-            </a>
-            <span>Market: </span>
-            <a
-              href="https://commons.wikimedia.org/wiki/File:A_woman_selling_dough_nuts.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Rotichjosphat
-            </a>
-            <span> · </span>
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              CC BY-SA 4.0
-            </a>
-            <span>Neighbourhood: </span>
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Kibera_rooftops_and_streets.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Genvessel
-            </a>
-            <span> · </span>
-            <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">
-              CC BY 2.0
-            </a>
-          </div>
-        </details>
+        <div className="task-footer-bottom">
+          <span>{t.footer}</span>
+          <span className="task-footer-tagline">{t.footerTagline}</span>
+          <details className="photo-credits task-photo-credits">
+            <summary>{t.photoCredits}</summary>
+            <div>
+              <span>
+                {t.communityGathering}{' '}
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Large_gathering_of_Maasai_women_during_community_session_in_Kajiado_County.jpg"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Mark Myles Mugambi
+                </a>{' '}
+                /{' '}
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  CC BY-SA 4.0
+                </a>
+              </span>
+            </div>
+          </details>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }

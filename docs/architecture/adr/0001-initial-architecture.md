@@ -5,7 +5,7 @@
 
 ## Context
 
-KPIP needs one auditable platform for sensitive reporting, verification, analysis, response coordination and publication. The pilot is initially controlled and geographically limited to Nairobi County. The implementation guidance specifies a TypeScript monorepo, Next.js, NestJS, PostgreSQL/PostGIS, Drizzle, shared contracts/UI, MapLibre and Python analytics.
+CivicWatch needs one auditable platform for sensitive reporting, verification, analysis, response coordination and publication. The pilot is initially controlled and geographically limited to Nairobi County. The implementation guidance specifies a TypeScript monorepo, Next.js, NestJS, PostgreSQL/PostGIS, Drizzle, shared contracts/UI, MapLibre and Python analytics.
 
 ## Decision
 

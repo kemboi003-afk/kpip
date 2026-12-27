@@ -1,9 +1,9 @@
-# KPIP project instructions
+# CivicWatch project instructions
 
 ## Product and safety
 
 - Read `docs/PRD.md` and `docs/CODEX_IMPLEMENTATION_GUIDE.md` before substantive product or architecture work. `docs/CODEX_MASTER_BUILD_SPEC.md` adds execution and documentation requirements.
-- KPIP is an independent, non-partisan peace intelligence platform. Initial pilot geography is Nairobi County.
+- CivicWatch is an independent, non-partisan peace intelligence platform. Initial pilot geography is Nairobi County.
 - Protect people and sources. Privacy, safety, verification, auditability and human review are core requirements.
 - Use synthetic data only in development. Never invent partnerships, legal approvals, datasets, API access, institutional status or outcomes.
 - Never implement political profiling, protected-trait risk scoring, covert surveillance, private-message scraping, individual/community threat labeling, or automated security dispatch.
