@@ -4004,3 +4004,319 @@ html[data-theme='dark']
   background: rgb(26 53 79 / 62%);
   color: #eaf2f7;
 }
+
+/* Carry the blue glass palette through the module contents and controls. */
+.workspace-app.task-shell
+  :is(
+    .admin-overview-card,
+    .admin-service-note,
+    .admin-access-notice,
+    .admin-data-metric,
+    .admin-workflow-card,
+    .admin-analysis-card,
+    .admin-map-card,
+    .admin-area-map,
+    .admin-report-queue,
+    .admin-queue-toolbar,
+    .admin-submission-card,
+    .admin-empty-state,
+    .module-purpose-card,
+    .module-role-card,
+    .capability-card,
+    .module-flow-section,
+    .module-flow-list li,
+    .safeguard-section,
+    .hotspot-status,
+    .admin-workflow,
+    .admin-synthetic-map-section,
+    .report-preview-card,
+    .report-preview-warning,
+    .learning-note,
+    .help-contact-card,
+    .resource-card
+  ) {
+  border-color: rgb(87 149 194 / 34%);
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 66%), rgb(215 235 249 / 48%));
+  background-color: rgb(248 252 255 / 60%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    0 16px 36px rgb(34 73 106 / 10%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+
+.workspace-app.task-shell .admin-overview-intro {
+  color: #f5faff;
+}
+
+.workspace-app.task-shell .admin-overview-intro .workspace-eyebrow {
+  color: #cbeaff;
+}
+
+.workspace-app.task-shell .admin-overview-intro h1,
+.workspace-app.task-shell .admin-overview-intro p {
+  color: #f5faff;
+}
+
+.workspace-app.task-shell .admin-page-heading h1,
+.workspace-app.task-shell .admin-section-heading h2,
+.workspace-app.task-shell .admin-analysis-card h2,
+.workspace-app.task-shell .admin-analysis-card-heading h2,
+.workspace-app.task-shell .admin-queue-heading h2,
+.workspace-app.task-shell .admin-list-heading,
+.workspace-app.task-shell .admin-submission-header h2,
+.workspace-app.task-shell .module-purpose-card h2,
+.workspace-app.task-shell .module-role-card strong,
+.workspace-app.task-shell .safeguard-section h2 {
+  color: #26384b;
+}
+
+.workspace-app.task-shell .admin-page-heading > p,
+.workspace-app.task-shell .admin-section-heading > p,
+.workspace-app.task-shell .admin-workflow-card p,
+.workspace-app.task-shell .admin-analysis-card p,
+.workspace-app.task-shell .admin-area-map-canvas p,
+.workspace-app.task-shell .admin-area-map-footnote,
+.workspace-app.task-shell .admin-submission-description,
+.workspace-app.task-shell .admin-review-caveat,
+.workspace-app.task-shell .admin-empty-state,
+.workspace-app.task-shell .admin-service-note,
+.workspace-app.task-shell .admin-access-notice p,
+.workspace-app.task-shell .module-role-card p,
+.workspace-app.task-shell .module-flow-list li > strong,
+.workspace-app.task-shell .safeguard-section li {
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .admin-workflow-card small,
+.workspace-app.task-shell .admin-data-metric > span,
+.workspace-app.task-shell .admin-submission-reference,
+.workspace-app.task-shell .admin-submission-fields dt,
+.workspace-app.task-shell .admin-queue-count,
+.workspace-app.task-shell .admin-map-status {
+  color: #58758c;
+}
+
+.workspace-app.task-shell .admin-data-metric > strong,
+.workspace-app.task-shell .admin-submission-fields dd,
+.workspace-app.task-shell .admin-area-map-canvas strong,
+.workspace-app.task-shell .admin-workflow-card strong,
+.workspace-app.task-shell .module-flow-list li > strong {
+  color: #26384b;
+}
+
+.workspace-app.task-shell .admin-list-heading span,
+.workspace-app.task-shell .admin-workflow-index {
+  border: 1px solid rgb(95 159 206 / 42%);
+  background: #e3f1fb;
+  color: #286da5;
+}
+
+.workspace-app.task-shell :is(.admin-review-status, .queue-stage, .synthetic-record-badge) {
+  border: 1px solid rgb(208 172 78 / 54%);
+  background: #fff6d9;
+  color: #65521d;
+}
+
+.workspace-app.task-shell .admin-review-link,
+.workspace-app.task-shell .admin-review-link:hover,
+.workspace-app.task-shell .admin-review-link:focus-visible,
+.workspace-app.task-shell .admin-workflow-arrow,
+.workspace-app.task-shell .module-page-footer a {
+  color: #286da5;
+}
+
+.workspace-app.task-shell .admin-data-bar {
+  background: #d6e9f6;
+}
+
+.workspace-app.task-shell .admin-data-bar i {
+  background: linear-gradient(90deg, #83c2e9, #3479b6);
+}
+
+.workspace-app.task-shell .admin-map-status {
+  border-color: rgb(91 151 194 / 32%);
+  background: #eaf5fc;
+}
+
+.workspace-app.task-shell .admin-area-map figcaption,
+.workspace-app.task-shell .admin-submission-fields {
+  border-color: rgb(100 158 197 / 25%);
+}
+
+.workspace-app.task-shell .admin-area-map-canvas {
+  background-color: rgb(233 245 253 / 66%);
+  background-image:
+    linear-gradient(rgb(116 169 203 / 20%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(116 169 203 / 20%) 1px, transparent 1px);
+}
+
+.workspace-app.task-shell .admin-area-map-canvas svg {
+  stroke: #5794bc;
+}
+
+.workspace-app.task-shell .admin-queue-toolbar input {
+  border-color: rgb(87 149 194 / 35%);
+  background: rgb(255 255 255 / 76%);
+  color: #26384b;
+}
+
+.workspace-app.task-shell .admin-queue-toolbar input::placeholder {
+  color: #71869a;
+}
+
+.workspace-app.task-shell .admin-empty-state {
+  border-style: dashed;
+  background: rgb(232 244 252 / 54%);
+}
+
+.workspace-app.task-shell .admin-workflow-card:hover,
+.workspace-app.task-shell .admin-workflow-card:focus-visible,
+.workspace-app.task-shell .admin-overview-card:hover,
+.workspace-app.task-shell .admin-overview-card:focus-visible {
+  border-color: #6aa9d5;
+  background-color: rgb(255 255 255 / 82%);
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-overview-card,
+    .admin-service-note,
+    .admin-access-notice,
+    .admin-data-metric,
+    .admin-workflow-card,
+    .admin-analysis-card,
+    .admin-map-card,
+    .admin-area-map,
+    .admin-report-queue,
+    .admin-queue-toolbar,
+    .admin-submission-card,
+    .admin-empty-state,
+    .module-purpose-card,
+    .module-role-card,
+    .capability-card,
+    .module-flow-section,
+    .module-flow-list li,
+    .safeguard-section,
+    .hotspot-status,
+    .admin-workflow,
+    .admin-synthetic-map-section,
+    .report-preview-card,
+    .report-preview-warning,
+    .learning-note,
+    .help-contact-card,
+    .resource-card
+  ) {
+  border-color: rgb(129 186 224 / 34%);
+  background-image: linear-gradient(135deg, rgb(174 214 243 / 13%), rgb(18 44 69 / 48%));
+  background-color: rgb(28 52 77 / 58%);
+  color: #eaf2f7;
+  box-shadow:
+    inset 0 1px 0 rgb(222 242 255 / 17%),
+    0 18px 42px rgb(4 16 30 / 28%);
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-overview-intro h1,
+    .admin-overview-intro p,
+    .admin-page-heading h1,
+    .admin-section-heading h2,
+    .admin-analysis-card h2,
+    .admin-analysis-card-heading h2,
+    .admin-queue-heading h2,
+    .admin-list-heading,
+    .admin-submission-header h2,
+    .admin-data-metric > strong,
+    .admin-submission-fields dd,
+    .admin-area-map-canvas strong,
+    .admin-workflow-card strong,
+    .module-purpose-card h2,
+    .module-role-card strong,
+    .module-flow-list li > strong,
+    .safeguard-section h2
+  ) {
+  color: #eaf2f7;
+}
+
+html[data-theme='dark']
+  .workspace-app.task-shell
+  :is(
+    .admin-page-heading > p,
+    .admin-section-heading > p,
+    .admin-workflow-card p,
+    .admin-analysis-card p,
+    .admin-area-map-canvas p,
+    .admin-area-map-footnote,
+    .admin-submission-description,
+    .admin-review-caveat,
+    .admin-empty-state,
+    .admin-service-note,
+    .admin-access-notice p,
+    .module-role-card p,
+    .safeguard-section li,
+    .admin-data-metric > span,
+    .admin-submission-reference,
+    .admin-submission-fields dt,
+    .admin-queue-count,
+    .admin-map-status,
+    .admin-workflow-card small
+  ) {
+  color: #b8ccdc;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .admin-queue-toolbar input {
+  border-color: rgb(145 199 236 / 36%);
+  background: rgb(11 31 50 / 52%);
+  color: #eaf2f7;
+}
+
+.admin-login-card {
+  border-color: rgb(172 218 247 / 58%);
+  background: linear-gradient(135deg, rgb(229 244 255 / 18%), rgb(72 123 164 / 20%));
+  color: #eff8ff;
+  -webkit-backdrop-filter: blur(32px) saturate(155%);
+  backdrop-filter: blur(32px) saturate(155%);
+}
+
+.admin-login-brand,
+.admin-login-card h1 {
+  color: #f5faff;
+}
+
+.admin-login-intro,
+.admin-login-status {
+  color: rgb(221 238 250 / 84%);
+}
+
+.admin-login-fields label {
+  color: #d9edfc;
+}
+
+.admin-login-fields input {
+  border-color: rgb(162 207 238 / 48%);
+  background: rgb(235 247 255 / 13%);
+  color: #f7fbff;
+}
+
+.admin-login-fields input:focus-visible {
+  border-color: #a6d8f5;
+  outline: 2px solid rgb(166 216 245 / 45%);
+  outline-offset: 2px;
+}
+
+.admin-login-fields input::placeholder {
+  color: rgb(217 235 248 / 67%);
+}
+
+.admin-login-submit {
+  border-color: #8fc8ee;
+  background: linear-gradient(135deg, #5ca5d8, #3479b6);
+  color: #fff;
+}
+
+.admin-login-back {
+  color: #f2d477;
+}
