@@ -1,6 +1,6 @@
 # Build status
 
-Updated: 2026-12-26
+Updated: 2026-12-27
 
 ## Current stage
 
@@ -25,7 +25,7 @@ Stage 2 - database and identity foundation (in progress).
 - Set up the pinned Node.js 26.13.1 runtime and pnpm 12.18.0 in a git-ignored local tool cache for the current development environment.
 - Added an active state to module navigation and connected the existing API/database readiness indicator in the admin header.
 - Added a homepage development notice and adjusted copy to make clear the prototype does not collect reports or provide live peace/safety information.
-- Rebranded the active website, app workspace, maintained project documents, and pnpm workspace packages to CivicWatch. The full UI palette now uses cool navy/teal neutrals with a coral accent.
+- Rebranded the active website, app workspace, maintained project documents, and pnpm workspace packages to CivicWatch. The shared interface now uses light blue, navy, and soft gold, including the recolored CW logo.
 - Retained existing local PostgreSQL database, role, volume, and migration-ledger identifiers for compatibility; preserved supplied `docs/source/` copies unchanged.
 - Simplified the community portal to three main tasks and moved analyst and governance modules to the separate `/admin` preview.
 - Added a local-only report-form preview with incident category, date and broad-area fields. The image input is disabled, and preview submission creates no record or network request.
@@ -65,6 +65,7 @@ Stage 2 - database and identity foundation (in progress).
 - Report/admin workflow update: Prettier check, focused web ESLint and TypeScript check passed. The dev server returned HTTP 200 for `/workspace/report`, `/admin`, `/admin/reports`, `/admin/incidents`, `/admin/verification`, `/admin/area-analysis`, and `/admin/administration`; removed `/admin/maps` and `/admin/research` routes returned 404. The report page contains the synthetic-map label and expanded taxonomy; the admin queue contains only clearly labeled fictional rows. No tests or production build were run.
 - Community preferences update: English/Kiswahili selection and light/dark theme toggle are available on the homepage and community workspace, with choices remembered in first-party cookies. Community routes and reporting preview copy switch languages; the lamp icon toggles the theme. Web lint, type-check and production build passed. No tests were run.
 - Admin and sitewide design update: Merged incident and source review into one Review module, linked report cards to their review entry, reduced Overview metrics to report count/latest item, removed the unsupported evidence-files row, and clarified that the public form is a preview. Restyled the homepage with transparent, floating glass header/footer/service cards, used the supplied transparent CW monogram at each brand mark, and carried the glass treatment through community/admin workspaces. Areas & trends keeps its clearly disconnected map state. Web lint, type-check, production build, and focused Prettier formatting passed. No tests were run.
+- Theme update: Recolored the shared CW logo to blue with gold highlights while preserving its transparent background. Applied a brighter light-blue, navy, and soft-gold palette to the homepage, community workspace, admin modules and login screen, including dark-theme variants. Glass surfaces retain their translucent blue tint, blur, highlights and floating shadows. Web lint, type-check, production build and focused Prettier formatting passed. No tests were run.
 
 ## Known gaps and risks
 
@@ -74,7 +75,7 @@ Stage 2 - database and identity foundation (in progress).
 - Photo uploads and browser location are disabled. Do not enter real incident details in the preview.
 - Hotspot analysis is not active. No incident data, authoritative boundaries, analysis methodology or public suppression rules are connected.
 - The identity/audit migration has not been applied. No live or personal data belongs in this repository.
-- No identity provider, object storage, map tile source, external dataset, hosting provider or paid service has been selected.
+- No identity provider, object storage, map tile source, external dataset or paid service has been selected. Vercel hosts protected preview deployments; production deployment is not configured.
 - The database service and migration runner have not been exercised against PostgreSQL/PostGIS because Docker is unavailable.
 
 ## Next actions
