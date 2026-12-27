@@ -4487,3 +4487,55 @@ html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-side-labe
 html[data-theme='dark'] .workspace-app.task-shell.admin-app .workspace-top-kicker {
   color: #a9d4f1;
 }
+
+.workspace-app.task-shell .report-safety-panel {
+  border-color: rgb(98 159 200 / 32%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(220 239 251 / 72%));
+  color: #20364b;
+}
+
+.workspace-app.task-shell .report-safety-panel .workspace-eyebrow {
+  color: #287bb7;
+}
+
+.workspace-app.task-shell .report-safety-panel h2,
+.workspace-app.task-shell .report-safety-panel strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .report-safety-panel li,
+.workspace-app.task-shell .report-safety-panel p {
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .report-preview-warning {
+  border-left-color: #287bb7;
+  background: #e6f2fb;
+  color: #526b7f;
+}
+
+.workspace-app.task-shell .report-preview-warning strong {
+  color: #20364b;
+}
+
+.workspace-app.task-shell .admin-service-note,
+.workspace-app.task-shell .admin-queue-empty {
+  border: 1px solid rgb(98 159 200 / 32%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(220 239 251 / 72%));
+  color: #526b7f;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .report-safety-panel,
+html[data-theme='dark'] .workspace-app.task-shell .admin-service-note,
+html[data-theme='dark'] .workspace-app.task-shell .admin-queue-empty {
+  border-color: rgb(133 190 227 / 31%);
+  background: linear-gradient(135deg, rgb(33 63 89 / 91%), rgb(20 46 71 / 88%));
+  color: #bfd2e1;
+}
+
+html[data-theme='dark'] .workspace-app.task-shell .report-safety-panel h2,
+html[data-theme='dark'] .workspace-app.task-shell .report-safety-panel strong,
+html[data-theme='dark'] .workspace-app.task-shell .report-preview-warning strong {
+  color: #eaf4fb;
+}
